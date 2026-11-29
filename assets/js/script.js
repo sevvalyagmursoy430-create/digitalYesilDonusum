@@ -1,0 +1,932 @@
+/* ==========================================================================
+   DIGI-GREEN-YW · Application Logic & Bootstrap 5.3.9 Integration
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const state = {
+    lang: 'tr',
+    ecoMode: false,
+    activeCity: 'bremen',
+    activeTeamInst: 'all',
+    activeToolboxCat: 'all',
+    activeNewsCat: 'all',
+    newsQuery: '',
+    activeGalleryTab: 'all',
+    calYear: 2026,
+    calMonth: 10 // 0-indexed: 10 = November 2026
+  };
+
+  let lightboxModal;
+  let videoModal;
+  let newsDetailModal;
+
+  /**
+   * Escape HTML special characters for safe template insertion.
+   * @param {string} value
+   * @returns {string}
+   */
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /**
+   * Generate a lightweight inline SVG monogram avatar when no participant photo is assigned.
+   * @param {string} initials
+   * @param {'blue'|'green'} tone
+   * @returns {string}
+   */
+  function makeAvatarDataUri(initials, tone) {
+    const bg = tone === 'green' ? '#E2F6EB' : '#DCEAFF';
+    const fg = tone === 'green' ? '#0E7A45' : '#0B2545';
+    const accent = tone === 'green' ? '#22A55B' : '#1769E0';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">` +
+      `<rect width="160" height="160" fill="${bg}"/>` +
+      `<circle cx="132" cy="28" r="18" fill="${accent}" opacity="0.18"/>` +
+      `<text x="80" y="92" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="46" font-weight="800" fill="${fg}">${escapeHtml(initials)}</text>` +
+      `</svg>`;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  }
+
+  /**
+   * Render localized status pill HTML for milestones, timeline, and meetings.
+   * @param {'completed'|'upcoming'|'planned'} status
+   * @returns {string}
+   */
+  function statusBadgeHtml(status) {
+    const dict = DATA.i18n[state.lang];
+    if (status === 'completed') {
+      return `<span class="badge rounded-pill badge-soft-green px-3 py-1">${escapeHtml(dict['badge.completed'])}</span>`;
+    }
+    if (status === 'upcoming') {
+      return `<span class="badge rounded-pill badge-soft-blue px-3 py-1">${escapeHtml(dict['badge.upcoming'])}</span>`;
+    }
+    return `<span class="badge rounded-pill badge-soft-slate px-3 py-1">${escapeHtml(dict['badge.planned'])}</span>`;
+  }
+
+  /**
+   * Shared filter button group renderer to avoid duplicated pill rendering code.
+   * @param {HTMLElement} container
+   * @param {Array<{key: string, label: string}>} items
+   * @param {string} activeKey
+   * @param {'active-blue'|'active-green'} activeClass
+   * @param {(key: string) => void} onSelect
+   */
+  function renderFilterPills(container, items, activeKey, activeClass, onSelect) {
+    if (!container) return;
+    container.innerHTML = items.map((item) => {
+      const isActive = item.key === activeKey;
+      return `
+        <button
+          type="button"
+          data-filter-key="${escapeHtml(item.key)}"
+          class="btn filter-pill ${isActive ? activeClass : ''}"
+          aria-pressed="${isActive}"
+        >
+          ${escapeHtml(item.label)}
+        </button>
+      `;
+    }).join('');
+
+    container.querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        onSelect(btn.getAttribute('data-filter-key'));
+      });
+    });
+  }
+
+  /**
+   * Synchronize all static [data-i18n] nodes, SVG map labels, EU footer emblem,
+   * form placeholders, and language/eco-mode button states.
+   */
+  function renderI18n() {
+    const dict = DATA.i18n[state.lang];
+    document.documentElement.lang = state.lang;
+    document.title = dict['doc.title'];
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+
+    // SVG Map City Labels
+    const svgMapIds = {
+      svgCityBremen: 'map.svgBremen',
+      svgCityBrussels: 'map.svgBrussels',
+      svgCitySamsun: 'map.svgSamsun',
+      svgCityMardin: 'map.svgMardin'
+    };
+    Object.entries(svgMapIds).forEach(([elId, key]) => {
+      const el = document.getElementById(elId);
+      if (el && dict[key]) el.textContent = dict[key];
+    });
+
+    // EU Footer Emblem + Mandatory Disclaimer
+    const euImg = document.getElementById('euFooterImg');
+    if (euImg) {
+      euImg.src = dict['eu.logoSrc'];
+      euImg.alt = dict['eu.logoText'];
+    }
+    const disclaimer = document.getElementById('euDisclaimerText');
+    if (disclaimer) disclaimer.textContent = dict['eu.disclaimer'];
+
+    // Input Placeholders
+    const searchInput = document.getElementById('newsSearchInput');
+    if (searchInput) searchInput.placeholder = dict['news.searchPlaceholder'];
+
+    const cName = document.getElementById('contactNameInput');
+    const cEmail = document.getElementById('contactEmailInput');
+    const cMsg = document.getElementById('contactMsgInput');
+    if (cName) cName.placeholder = dict['contact.namePlaceholder'];
+    if (cEmail) cEmail.placeholder = dict['contact.emailPlaceholder'];
+    if (cMsg) cMsg.placeholder = dict['contact.msgPlaceholder'];
+
+    // Eco-Mode Controls & Footer Carbon Note
+    const ecoBtn = document.getElementById('ecoToggleBtn');
+    const ecoLabel = document.getElementById('ecoBtnLabel');
+    const ecoFootprint = document.getElementById('ecoFootprintInfo');
+    if (ecoBtn && ecoLabel) {
+      ecoLabel.textContent = state.ecoMode ? dict['eco.on'] : dict['eco.off'];
+      ecoBtn.classList.toggle('is-on', state.ecoMode);
+      ecoBtn.setAttribute('aria-pressed', String(state.ecoMode));
+    }
+    if (ecoFootprint) {
+      ecoFootprint.textContent = state.ecoMode ? dict['eco.footprintActive'] : dict['eco.footprintDefault'];
+    }
+
+    // Language Switch Active State
+    const trBtn = document.getElementById('langTrBtn');
+    const enBtn = document.getElementById('langEnBtn');
+    if (trBtn && enBtn) {
+      trBtn.classList.toggle('active', state.lang === 'tr');
+      trBtn.setAttribute('aria-pressed', String(state.lang === 'tr'));
+      enBtn.classList.toggle('active', state.lang === 'en');
+      enBtn.setAttribute('aria-pressed', String(state.lang === 'en'));
+    }
+  }
+
+  /**
+   * Select and highlight a city on the Interactive Route Map and update detail card.
+   * @param {'bremen'|'brussels'|'samsun'|'mardin'} cityKey
+   */
+  function selectRouteCity(cityKey) {
+    const cityObj = DATA.routeCities[cityKey];
+    const entry = cityObj?.[state.lang];
+    if (!entry) return;
+
+    state.activeCity = cityKey;
+
+    document.getElementById('routeCityBadge').textContent = entry.badge;
+    document.getElementById('routeCityOrg').textContent = cityObj.org;
+    document.getElementById('routeCityTitle').textContent = entry.title;
+    document.getElementById('routeCityDesc').textContent = entry.desc;
+
+    document.querySelectorAll('.route-node').forEach((node) => {
+      const isMatch = node.getAttribute('data-city') === cityKey;
+      node.classList.toggle('is-active', isMatch);
+      node.setAttribute('aria-pressed', String(isMatch));
+    });
+
+    const cityBtnItems = Object.entries(DATA.routeCities).map(([key, val]) => ({
+      key,
+      label: val.short[state.lang]
+    }));
+    renderFilterPills(
+      document.getElementById('routeCityButtons'),
+      cityBtnItems,
+      state.activeCity,
+      'active-blue',
+      selectRouteCity
+    );
+  }
+
+  function renderPartners() {
+    const grid = document.getElementById('partnerCardsGrid');
+    grid.innerHTML = DATA.partners.map((p) => {
+      const badgeCls = p.accent === 'green'
+        ? 'badge-soft-green'
+        : p.accent === 'cyan'
+          ? 'badge-soft-cyan'
+          : 'badge-soft-blue';
+
+      return `
+        <div class="col-12 col-md-6 col-lg-4">
+          <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"
+             class="card soft-card partner-card h-100 rounded-4 p-4 d-flex flex-column justify-content-between">
+            <div>
+              <div class="partner-logo-slot mb-3">
+                <img src="${escapeHtml(p.logo)}" alt="${escapeHtml(p.name[state.lang])}" />
+              </div>
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <span class="badge rounded-pill ${badgeCls} px-3 py-1">${escapeHtml(p.role[state.lang])}</span>
+                <span class="small fw-bold text-brand-blue" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="h6 fw-bolder text-brand-navy mb-2">${escapeHtml(p.name[state.lang])}</h3>
+              <p class="small text-brand-slate lh-base mb-3">${escapeHtml(p.desc[state.lang])}</p>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small text-brand-slate">
+              <span class="fw-semibold">${escapeHtml(p.city)}</span>
+              <span class="font-monospace">${escapeHtml(p.oid)}</span>
+            </div>
+          </a>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderTeamByInstitution() {
+    const filterItems = [
+      { key: 'all', label: DATA.i18n[state.lang]['team.allInst'] },
+      ...DATA.teamByInstitution.map((inst) => ({
+        key: inst.id,
+        label: inst.shortLabel[state.lang]
+      }))
+    ];
+
+    renderFilterPills(
+      document.getElementById('teamInstFilterBtns'),
+      filterItems,
+      state.activeTeamInst,
+      'active-green',
+      (key) => {
+        state.activeTeamInst = key;
+        renderTeamByInstitution();
+      }
+    );
+
+    const institutions = state.activeTeamInst === 'all'
+      ? DATA.teamByInstitution
+      : DATA.teamByInstitution.filter((inst) => inst.id === state.activeTeamInst);
+
+    const container = document.getElementById('teamInstitutionsContainer');
+    container.innerHTML = institutions.map((inst) => {
+      const cardsHtml = inst.members.map((m, idx) => {
+        const isRight = idx % 2 === 1;
+        const displayName = typeof m.name === 'string' ? m.name : m.name[state.lang];
+        const fallbackUri = makeAvatarDataUri(m.initials || 'DG', m.tone || 'blue');
+        const imgSrc = m.img || fallbackUri;
+
+        return `
+          <div class="col-12 col-lg-6">
+            <div class="team-member-card h-100 rounded-4 p-3 p-sm-4 d-flex flex-column ${isRight ? 'flex-sm-row-reverse text-sm-end' : 'flex-sm-row text-sm-start'} text-center align-items-center gap-3">
+              <img
+                src="${imgSrc}"
+                onerror="this.onerror=null;this.src='${fallbackUri}'"
+                alt="${escapeHtml(displayName)}"
+                class="organic-portrait"
+              />
+              <div class="flex-grow-1">
+                <span class="badge rounded-pill badge-soft-blue px-3 py-1 mb-2">${escapeHtml(m.role[state.lang])}</span>
+                <h4 class="h6 fw-bolder text-brand-navy mb-1">${escapeHtml(displayName)}</h4>
+                <p class="small text-brand-slate mb-0">${escapeHtml(m.note[state.lang])}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="soft-card rounded-4 p-4">
+          <h3 class="h6 fw-bolder text-brand-navy pb-3 mb-3 border-bottom d-flex align-items-center gap-2">
+            <span class="status-dot-green flex-shrink-0" aria-hidden="true"></span>
+            <span>${escapeHtml(inst.institution[state.lang])}</span>
+          </h3>
+          <div class="row g-3">${cardsHtml}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderActivities() {
+    const tlContainer = document.getElementById('timelineItemsContainer');
+    tlContainer.innerHTML = DATA.timelinePhases.map((phase, idx) => {
+      const alignRight = idx % 2 === 1;
+      return `
+        <div class="timeline-row ${alignRight ? 'flex-md-row-reverse' : ''}">
+          <div class="timeline-card-col">
+            <div class="soft-card rounded-4 p-4">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                <span class="small fw-bolder text-brand-blue">${escapeHtml(phase.period[state.lang])}</span>
+                ${statusBadgeHtml(phase.status)}
+              </div>
+              <h4 class="h6 fw-bolder text-brand-navy mb-2">${escapeHtml(phase.title[state.lang])}</h4>
+              <p class="small text-brand-slate lh-base mb-0">${escapeHtml(phase.desc[state.lang])}</p>
+            </div>
+          </div>
+          <div class="timeline-badge">${escapeHtml(phase.num)}</div>
+          <div class="timeline-spacer-col"></div>
+        </div>
+      `;
+    }).join('');
+
+    const msGrid = document.getElementById('milestonesGrid');
+    msGrid.innerHTML = DATA.milestones0104.map((m) => `
+      <div class="col">
+        <div class="soft-card milestone-card h-100 rounded-4 p-4 d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="fs-4 fw-bolder text-brand-blue opacity-75">${escapeHtml(m.code)}</span>
+              <span class="badge rounded-pill badge-soft-green px-2 py-1">${escapeHtml(m.date[state.lang])}</span>
+            </div>
+            <h4 class="h6 fw-bolder text-brand-navy mb-2">${escapeHtml(m.place[state.lang])}</h4>
+            <p class="small text-brand-slate lh-base mb-3">${escapeHtml(m.desc[state.lang])}</p>
+          </div>
+          <div class="pt-2 border-top small fw-semibold text-brand-blue">
+            ${escapeHtml(m.meta[state.lang])}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    const methodsEl = document.getElementById('learningMethodsList');
+    methodsEl.innerHTML = DATA.learningMethods[state.lang].map((item) => `
+      <span class="badge rounded-3 bg-white border text-brand-navy fw-semibold px-3 py-2">${escapeHtml(item)}</span>
+    `).join('');
+  }
+
+  function renderResultsAndToolbox() {
+    const resGrid = document.getElementById('resultsCardsGrid');
+    resGrid.innerHTML = DATA.results.map((r) => `
+      <div class="col">
+        <div class="soft-card h-100 rounded-4 p-4 position-relative">
+          <div class="pixel-corner" aria-hidden="true">
+            <span class="bg-brand-cyan"></span><span class="bg-brand-green"></span>
+          </div>
+          <span class="badge rounded-pill badge-soft-blue px-3 py-1 mb-2">${escapeHtml(r.tag)}</span>
+          <h3 class="h6 fw-bolder text-brand-navy mb-2">${escapeHtml(r.title[state.lang])}</h3>
+          <p class="small text-brand-slate lh-base mb-0">${escapeHtml(r.desc[state.lang])}</p>
+        </div>
+      </div>
+    `).join('');
+
+    // Outputs & Open Educational Resources Panel
+    const dict = DATA.i18n[state.lang];
+    const outputsPanel = document.getElementById('outputsPanel');
+    outputsPanel.innerHTML = `
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <h3 class="h5 fw-bolder text-brand-navy mb-0">${escapeHtml(dict['results.outputsPanelTitle'])}</h3>
+          <span class="badge rounded-pill badge-soft-green px-3 py-1">${escapeHtml(dict['results.outputsLicenseBadge'])}</span>
+        </div>
+        <a href="https://erasmus-plus.ec.europa.eu/projects" target="_blank" rel="noopener noreferrer" class="small fw-bold text-brand-blue text-decoration-none">
+          ${escapeHtml(dict['results.platformLink'])}
+        </a>
+      </div>
+      <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-xl-4">
+        ${DATA.projectOutputs.map((out) => `
+          <div class="col">
+            <div class="output-item h-100 rounded-3 p-3 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span class="badge rounded-pill badge-soft-cyan">${escapeHtml(out.type)}</span>
+                  <span class="badge rounded-pill badge-soft-slate">${escapeHtml(dict['results.outputsSoon'])}</span>
+                </div>
+                <h4 class="small fw-bolder text-brand-navy mb-1">${escapeHtml(out.title[state.lang])}</h4>
+                <p class="small text-brand-slate mb-0">${escapeHtml(out.desc[state.lang])}</p>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    // Interactive AI Toolbox Filter & Grid
+    const toolboxCats = [
+      { key: 'all', label: state.lang === 'tr' ? 'Tümü' : 'All' },
+      { key: 'content', label: state.lang === 'tr' ? 'İçerik Üretimi' : 'Content Creation' },
+      { key: 'accessibility', label: state.lang === 'tr' ? 'Erişilebilirlik' : 'Accessibility' },
+      { key: 'carbon', label: state.lang === 'tr' ? 'Karbon Hesaplama' : 'Carbon Calculation' },
+      { key: 'presentation', label: state.lang === 'tr' ? 'Sunum' : 'Presentation' }
+    ];
+
+    renderFilterPills(
+      document.getElementById('toolboxFilterBtns'),
+      toolboxCats,
+      state.activeToolboxCat,
+      'active-blue',
+      (key) => {
+        state.activeToolboxCat = key;
+        renderResultsAndToolbox();
+      }
+    );
+
+    const filteredTools = state.activeToolboxCat === 'all'
+      ? DATA.aiToolbox
+      : DATA.aiToolbox.filter((t) => t.cat === state.activeToolboxCat);
+
+    document.getElementById('toolboxGrid').innerHTML = filteredTools.map((t) => `
+      <div class="col">
+        <div class="toolbox-card h-100 rounded-4 p-3 p-sm-4">
+          <span class="badge rounded-pill badge-soft-green px-3 py-1">${escapeHtml(t.catLabel[state.lang])}</span>
+          <h4 class="h6 fw-bolder text-brand-navy mt-2 mb-1">${escapeHtml(t.name[state.lang])}</h4>
+          <p class="small text-brand-slate lh-base mb-0">${escapeHtml(t.tip[state.lang])}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openLightbox(src, caption) {
+    const img = document.getElementById('lightboxImg');
+    img.src = src;
+    img.alt = caption;
+    document.getElementById('lightboxCaption').textContent = caption;
+    lightboxModal.show();
+  }
+
+  function openNewsDetail(itemId) {
+    const item = DATA.newsItems.find((n) => n.id === itemId);
+    if (!item) return;
+
+    const loc = item[state.lang];
+    const dateBadge = document.getElementById('newsModalDateBadge');
+    dateBadge.textContent = item.date;
+    dateBadge.className = item.status === 'completed'
+      ? 'badge rounded-pill bg-brand-green text-white px-3 py-1'
+      : 'badge rounded-pill bg-brand-blue text-white px-3 py-1';
+
+    const imgEl = document.getElementById('newsModalImg');
+    imgEl.src = item.img;
+    imgEl.alt = loc.title;
+
+    document.getElementById('newsModalPlace').textContent = item.place[state.lang];
+    document.getElementById('newsModalCat').textContent = item.catLabel[state.lang];
+    document.getElementById('newsModalTitle').textContent = loc.title;
+    document.getElementById('newsModalBody').textContent = loc.body;
+
+    newsDetailModal.show();
+  }
+
+  function renderCalendar() {
+    const dict = DATA.i18n[state.lang];
+    document.getElementById('calendarMonthTitle').textContent =
+      `${dict['cal.months'][state.calMonth]} ${state.calYear}`;
+
+    document.getElementById('calendarWeekdays').innerHTML = dict['cal.weekdays']
+      .map((day) => `<span>${escapeHtml(day)}</span>`)
+      .join('');
+
+    // Quick-jump milestone pills
+    const quickContainer = document.getElementById('calQuickJumpBtns');
+    quickContainer.innerHTML = `
+      <button type="button" class="btn cal-quick-btn" data-cal-jump="2026-10">${escapeHtml(dict['cal.quickNov'])}</button>
+      <button type="button" class="btn cal-quick-btn" data-cal-jump="2027-1">${escapeHtml(dict['cal.quickFeb'])}</button>
+    `;
+    quickContainer.querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [y, m] = btn.getAttribute('data-cal-jump').split('-').map(Number);
+        state.calYear = y;
+        state.calMonth = m;
+        renderCalendar();
+      });
+    });
+
+    const firstDay = new Date(state.calYear, state.calMonth, 1);
+    const startOffset = (firstDay.getDay() + 6) % 7; // Monday-first
+    const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+
+    const markedMap = {};
+    DATA.newsItems.forEach((n) => {
+      markedMap[n.calendarDate] = { status: n.status, id: n.id };
+    });
+    ['2026-11-26', '2026-11-27', '2026-11-28'].forEach((d) => {
+      if (!markedMap[d]) markedMap[d] = { status: 'completed', id: 'bremen-prep-2026' };
+    });
+    ['2027-02-01', '2027-02-02', '2027-02-03', '2027-02-04', '2027-02-05'].forEach((d) => {
+      if (!markedMap[d]) markedMap[d] = { status: 'upcoming', id: 'bremen-main-activity-2027-02-01' };
+    });
+
+    const calGrid = document.getElementById('calendarDaysGrid');
+    const cells = [];
+    for (let i = 0; i < startOffset; i++) {
+      cells.push('<span></span>');
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+      const mStr = String(state.calMonth + 1).padStart(2, '0');
+      const dStr = String(day).padStart(2, '0');
+      const iso = `${state.calYear}-${mStr}-${dStr}`;
+      const mark = markedMap[iso];
+      if (mark) {
+        const cls = mark.status === 'completed' ? 'cal-day-done' : 'cal-day-todo';
+        cells.push(`<button type="button" class="cal-day ${cls}" data-news-id="${escapeHtml(mark.id)}">${day}</button>`);
+      } else {
+        cells.push(`<span class="cal-day">${day}</span>`);
+      }
+    }
+    calGrid.innerHTML = cells.join('');
+
+    calGrid.querySelectorAll('button[data-news-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openNewsDetail(btn.getAttribute('data-news-id'));
+      });
+    });
+  }
+
+  function renderNewsAndCalendar() {
+    const dict = DATA.i18n[state.lang];
+    const newsCats = [
+      { key: 'all', label: state.lang === 'tr' ? 'Tümü' : 'All' },
+      { key: 'preparatory', label: state.lang === 'tr' ? 'Hazırlık ziyareti' : 'Preparatory visit' },
+      { key: 'main', label: state.lang === 'tr' ? 'Ana faaliyet' : 'Main activity' },
+      { key: 'dissemination', label: state.lang === 'tr' ? 'Yaygınlaştırma' : 'Dissemination' }
+    ];
+
+    renderFilterPills(
+      document.getElementById('newsCategoryBtns'),
+      newsCats,
+      state.activeNewsCat,
+      'active-blue',
+      (key) => {
+        state.activeNewsCat = key;
+        renderNewsAndCalendar();
+      }
+    );
+
+    const q = state.newsQuery.trim().toLowerCase();
+    const clearBtn = document.getElementById('clearNewsSearchBtn');
+    if (clearBtn) clearBtn.classList.toggle('d-none', q.length === 0);
+
+    const filtered = DATA.newsItems.filter((item) => {
+      const matchCat = state.activeNewsCat === 'all' || item.category === state.activeNewsCat;
+      const loc = item[state.lang];
+      const matchText = !q ||
+        loc.title.toLowerCase().includes(q) ||
+        loc.summary.toLowerCase().includes(q) ||
+        loc.body.toLowerCase().includes(q) ||
+        item.place[state.lang].toLowerCase().includes(q) ||
+        item.date.includes(q);
+      return matchCat && matchText;
+    });
+
+    const grid = document.getElementById('newsCardsGrid');
+    const emptyMsg = document.getElementById('newsEmptyMsg');
+
+    if (!filtered.length) {
+      grid.innerHTML = '';
+      emptyMsg.classList.remove('d-none');
+      emptyMsg.textContent = dict['news.empty'];
+    } else {
+      emptyMsg.classList.add('d-none');
+      grid.innerHTML = filtered.map((item) => {
+        const loc = item[state.lang];
+        const dateCls = item.status === 'completed' ? 'bg-brand-green text-white' : 'bg-brand-blue text-white';
+
+        return `
+          <article class="card soft-card news-card rounded-4 overflow-hidden border-0">
+            <div class="row g-0">
+              <div class="col-12 col-sm-5">
+                <div class="zoom-card news-media-wrap position-relative cursor-pointer bg-light"
+                     role="button" tabindex="0" data-open-news="${escapeHtml(item.id)}" aria-label="${escapeHtml(loc.title)}">
+                  <img src="${escapeHtml(item.img)}" alt="${escapeHtml(loc.title)}" class="w-100 h-100 object-fit-cover" />
+                  <span class="badge news-date-pill ${dateCls} px-2 py-1 rounded-3">${escapeHtml(item.date)}</span>
+                  <div class="zoom-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                    <span class="zoom-circle shadow">
+                      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-7">
+                <div class="card-body p-4 h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                      <span class="badge rounded-pill badge-soft-green px-3 py-1">${escapeHtml(item.catLabel[state.lang])}</span>
+                      <button type="button" class="btn btn-link btn-sm p-0 fw-bold text-brand-blue text-decoration-none" data-open-news="${escapeHtml(item.id)}">
+                        ${escapeHtml(item.date)} · ${escapeHtml(item.place[state.lang])}
+                      </button>
+                    </div>
+                    <h3 class="h5 fw-bolder text-brand-navy mb-2">
+                      <button type="button" class="btn btn-link p-0 text-start fw-bolder text-brand-navy text-decoration-none fs-6" data-open-news="${escapeHtml(item.id)}">
+                        ${escapeHtml(loc.title)}
+                      </button>
+                    </h3>
+                    <p class="small text-brand-slate lh-base mb-0">${escapeHtml(loc.summary)}</p>
+                  </div>
+                  <div class="mt-3 pt-2 border-top">
+                    <button type="button" class="btn btn-link btn-sm p-0 fw-bold text-brand-blue text-decoration-none" data-open-news="${escapeHtml(item.id)}">
+                      ${escapeHtml(dict['news.readMore'])}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-news]').forEach((trigger) => {
+        const openFn = () => openNewsDetail(trigger.getAttribute('data-open-news'));
+        trigger.addEventListener('click', openFn);
+        if (trigger.tagName !== 'BUTTON') {
+          trigger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openFn();
+            }
+          });
+        }
+      });
+    }
+
+    renderCalendar();
+  }
+
+  function renderMeetings() {
+    const tbody = document.getElementById('meetingsTableBody');
+    const soonText = DATA.i18n[state.lang]['meetings.reportSoon'];
+
+    tbody.innerHTML = DATA.meetings.map((row) => {
+      const dateVal = typeof row.date === 'string' ? row.date : row.date[state.lang];
+      return `
+        <tr>
+          <td class="py-3 px-4 fw-semibold text-brand-navy text-nowrap">${escapeHtml(dateVal)}</td>
+          <td class="py-3 px-4 text-brand-body">${escapeHtml(row.title[state.lang])}</td>
+          <td class="py-3 px-4 text-brand-slate text-nowrap">${escapeHtml(row.place[state.lang])}</td>
+          <td class="py-3 px-4 text-nowrap">${statusBadgeHtml(row.status)}</td>
+          <td class="py-3 px-4 text-nowrap">
+            <button type="button" disabled class="btn btn-sm btn-light border text-muted fw-semibold px-3">
+              ${escapeHtml(soonText)}
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderGallery() {
+    const tabs = [
+      { key: 'all', label: state.lang === 'tr' ? 'Tümü' : 'All' },
+      { key: 'preparatory', label: state.lang === 'tr' ? 'Hazırlık ziyareti' : 'Preparatory visit' },
+      { key: 'main', label: state.lang === 'tr' ? 'Ana faaliyet' : 'Main activity' },
+      { key: 'dissemination', label: state.lang === 'tr' ? 'Yaygınlaştırma' : 'Dissemination' },
+      { key: 'video', label: 'Video' }
+    ];
+
+    renderFilterPills(
+      document.getElementById('galleryTabs'),
+      tabs,
+      state.activeGalleryTab,
+      'active-green',
+      (key) => {
+        state.activeGalleryTab = key;
+        renderGallery();
+      }
+    );
+
+    const items = state.activeGalleryTab === 'all'
+      ? DATA.galleryItems
+      : DATA.galleryItems.filter((g) => g.cat === state.activeGalleryTab);
+
+    const grid = document.getElementById('galleryGrid');
+    grid.innerHTML = items.map((item, idx) => {
+      const cap = item.label[state.lang];
+      return `
+        <div class="col">
+          <div
+            class="zoom-card soft-card ratio ratio-1x1 rounded-4 overflow-hidden cursor-pointer position-relative"
+            role="button"
+            tabindex="0"
+            data-gallery-idx="${idx}"
+            aria-label="${escapeHtml(cap)}"
+          >
+            <img src="${escapeHtml(item.img)}" alt="${escapeHtml(cap)}" class="w-100 h-100 object-fit-cover" />
+            <div class="zoom-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-2 p-3 text-center">
+              <span class="zoom-circle shadow">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                </svg>
+              </span>
+              <span class="badge rounded-pill bg-brand-navy bg-opacity-75 text-white px-3 py-2 text-wrap">${escapeHtml(cap)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-gallery-idx]').forEach((card) => {
+      const idx = Number(card.getAttribute('data-gallery-idx'));
+      const item = items[idx];
+      const openFn = () => {
+        if (item.isVideo) {
+          videoModal.show();
+        } else {
+          openLightbox(item.img, item.label[state.lang]);
+        }
+      };
+      card.addEventListener('click', openFn);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openFn();
+        }
+      });
+    });
+  }
+
+  function renderAll() {
+    renderI18n();
+    selectRouteCity(state.activeCity);
+    renderPartners();
+    renderTeamByInstitution();
+    renderActivities();
+    renderResultsAndToolbox();
+    renderNewsAndCalendar();
+    renderMeetings();
+    renderGallery();
+  }
+
+  function setupScrollNavigation() {
+    const navLinks = Array.from(document.querySelectorAll('#mainNavbar .nav-link'));
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === id);
+            });
+          }
+        });
+      }, { rootMargin: '-25% 0px -65% 0px' });
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    // Auto-close Bootstrap mobile navbar when clicking a nav link
+    const navCollapseEl = document.getElementById('mainNavbar');
+    if (navCollapseEl) {
+      const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navCollapseEl, { toggle: false });
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          if (navCollapseEl.classList.contains('show')) {
+            bsCollapse.hide();
+          }
+        });
+      });
+    }
+
+    // Back-to-top visibility + subtle floating pixel parallax
+    const backBtn = document.getElementById('backToTopBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: state.ecoMode ? 'auto' : 'smooth' });
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY || 0;
+      if (backBtn) backBtn.classList.toggle('d-none', y < 420);
+
+      if (state.ecoMode) return;
+      document.querySelectorAll('.pixel-float').forEach((el) => {
+        const sp = parseFloat(el.getAttribute('data-speed') || '0.03');
+        el.style.transform = `translateY(${Math.round(y * sp)}px)`;
+      });
+    }, { passive: true });
+  }
+
+  function bindEventListeners() {
+    document.getElementById('langTrBtn').addEventListener('click', () => {
+      state.lang = 'tr';
+      renderAll();
+    });
+
+    document.getElementById('langEnBtn').addEventListener('click', () => {
+      state.lang = 'en';
+      renderAll();
+    });
+
+    document.getElementById('ecoToggleBtn').addEventListener('click', () => {
+      state.ecoMode = !state.ecoMode;
+      document.body.classList.toggle('eco-mode', state.ecoMode);
+      renderI18n();
+    });
+
+    // Interactive SVG Route Map nodes (click, hover, keyboard Enter/Space)
+    document.querySelectorAll('.route-node').forEach((node) => {
+      const city = node.getAttribute('data-city');
+      node.addEventListener('click', () => selectRouteCity(city));
+      node.addEventListener('mouseenter', () => selectRouteCity(city));
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectRouteCity(city);
+        }
+      });
+    });
+
+    // News Search & Clear
+    const searchInput = document.getElementById('newsSearchInput');
+    const clearBtn = document.getElementById('clearNewsSearchBtn');
+    searchInput.addEventListener('input', (e) => {
+      state.newsQuery = e.target.value;
+      renderNewsAndCalendar();
+    });
+    clearBtn.addEventListener('click', () => {
+      state.newsQuery = '';
+      searchInput.value = '';
+      renderNewsAndCalendar();
+      searchInput.focus();
+    });
+
+    // Calendar Navigation
+    document.getElementById('prevMonthBtn').addEventListener('click', () => {
+      state.calMonth -= 1;
+      if (state.calMonth < 0) {
+        state.calMonth = 11;
+        state.calYear -= 1;
+      }
+      renderCalendar();
+    });
+    document.getElementById('nextMonthBtn').addEventListener('click', () => {
+      state.calMonth += 1;
+      if (state.calMonth > 11) {
+        state.calMonth = 0;
+        state.calYear += 1;
+      }
+      renderCalendar();
+    });
+
+    // Static Lightbox Triggers (About & Contact Images)
+    document.querySelectorAll('[data-lightbox-key]').forEach((card) => {
+      const openStaticLightbox = () => {
+        const key = card.getAttribute('data-lightbox-key');
+        const img = card.querySelector('img');
+        const caption = key === 'aboutVisual'
+          ? DATA.i18n[state.lang]['about.visualCaption']
+          : DATA.i18n[state.lang]['contact.visualCaption'];
+        if (img) openLightbox(img.getAttribute('src'), caption);
+      };
+      card.addEventListener('click', openStaticLightbox);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openStaticLightbox();
+        }
+      });
+    });
+
+    // Modern Clipboard Copy with Graceful Fallback
+    document.getElementById('copyPlaceholderBtn').addEventListener('click', async () => {
+      const text = '[proje e-posta adresi]';
+      const feedback = document.getElementById('copyFeedback');
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+        feedback.textContent = DATA.i18n[state.lang]['contact.copied'];
+      } catch (err) {
+        feedback.textContent = text;
+      }
+      feedback.classList.remove('d-none');
+      setTimeout(() => feedback.classList.add('d-none'), 2600);
+    });
+
+    // Bootstrap Client-Side Validated Contact Form
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('contactFormStatus');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!contactForm.checkValidity()) {
+        contactForm.classList.add('was-validated');
+        return;
+      }
+      contactForm.classList.remove('was-validated');
+      contactForm.reset();
+      formStatus.textContent = DATA.i18n[state.lang]['contact.formSuccess'];
+      formStatus.classList.remove('d-none');
+      setTimeout(() => formStatus.classList.add('d-none'), 5000);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    lightboxModal = new bootstrap.Modal(document.getElementById('lightboxModal'));
+    videoModal = new bootstrap.Modal(document.getElementById('videoModal'));
+    newsDetailModal = new bootstrap.Modal(document.getElementById('newsDetailModal'));
+
+    setupScrollNavigation();
+    bindEventListeners();
+    renderAll();
+  });
+})();

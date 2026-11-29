@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DIGI-GREEN-YW · Gençlik çalışmasında dijital ve yeşil dönüşüm için yapay zekâ (Erasmus+ KA153-YOU · 2026-1-TR01-KA153-YOU-000396463 · Samsun Üniversitesi koordinatörlüğünde)." />
+  <title>DIGI-GREEN-YW · Erasmus+ KA153-YOU</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/logo-digigreen.svg" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Local Bootstrap 5.3.9 CSS -->
+  <link rel="stylesheet" href="assets/css/bootstrap-5.3.9-dist/css/bootstrap.min.css" />
+  <!-- Project Custom CSS3 -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#mainContent" data-i18n="a11y.skip">İçeriğe atla</a>
+
+  <!-- Subtle Floating Pixel Accents (Disabled in Eco-Mode) -->
+  <div id="pixel-bg" class="eco-ambient position-fixed top-0 start-0 w-100 h-100 pe-none overflow-hidden" aria-hidden="true">
+    <span class="pixel-float pixel-dot-1" data-speed="0.04"></span>
+    <span class="pixel-float pixel-dot-2" data-speed="-0.03"></span>
+    <span class="pixel-float pixel-dot-3" data-speed="0.05"></span>
+    <span class="pixel-float pixel-dot-4" data-speed="-0.04"></span>
+  </div>
+
+  <!-- 1. TOP STICKY NAVIGATION BAR -->
+  <header class="sticky-top site-header">
+    <nav class="navbar navbar-expand-xl py-2" aria-label="Primary Navigation">
+      <div class="container-xl">
+        <!-- Brand Logo -->
+        <a href="#hero" class="navbar-brand d-flex align-items-center gap-2 me-auto me-xl-3 py-1">
+          <span class="brand-icon-wrap d-inline-flex align-items-center justify-content-center">
+            <img src="assets/logos/logo-digigreen.svg" width="32" height="32" alt="DIGI-GREEN-YW" />
+          </span>
+          <span class="d-flex flex-column lh-1">
+            <span class="brand-wordmark fw-bolder">
+              <span class="text-brand-blue">DIGI</span><span class="text-brand-navy">-</span><span class="text-brand-green">GREEN</span><span class="text-brand-navy">-YW</span>
+            </span>
+            <span class="brand-subtext d-none d-sm-inline">Erasmus+ KA153-YOU</span>
+          </span>
+        </a>
+
+        <!-- Right Controls (Visible at all breakpoints) -->
+        <div class="d-flex align-items-center gap-2 order-xl-3 ms-xl-3">
+          <button
+            id="ecoToggleBtn"
+            type="button"
+            class="btn btn-sm btn-eco rounded-pill d-inline-flex align-items-center gap-2"
+            aria-pressed="false"
+            title="Eco-Mode / Düşük Enerji Modu"
+          >
+            <span class="eco-dot" aria-hidden="true"></span>
+            <span id="ecoBtnLabel">Eko-Mod: Kapalı</span>
+          </button>
+
+          <div class="lang-switch d-inline-flex align-items-center rounded-pill p-1" role="group" aria-label="Language Selector">
+            <button id="langTrBtn" type="button" class="btn btn-sm lang-btn active" aria-pressed="true">TR</button>
+            <button id="langEnBtn" type="button" class="btn btn-sm lang-btn" aria-pressed="false">EN</button>
+          </div>
+
+          <button
+            id="mobileMenuBtn"
+            class="navbar-toggler ms-1"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle Menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <!-- Collapsible Navigation Menu -->
+        <div class="collapse navbar-collapse order-xl-2" id="mainNavbar">
+          <ul class="navbar-nav mx-xl-auto pt-3 pt-xl-0 gap-1 gap-xl-0">
+            <li class="nav-item"><a class="nav-link" href="#hero" data-i18n="nav.home">Ana Sayfa</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about" data-i18n="nav.about">Proje</a></li>
+            <li class="nav-item"><a class="nav-link" href="#partners" data-i18n="nav.partners">Ortaklar</a></li>
+            <li class="nav-item"><a class="nav-link" href="#team" data-i18n="nav.team">Ekip</a></li>
+            <li class="nav-item"><a class="nav-link" href="#activities" data-i18n="nav.activities">Faaliyetler</a></li>
+            <li class="nav-item"><a class="nav-link" href="#results" data-i18n="nav.results">Kazanımlar</a></li>
+            <li class="nav-item"><a class="nav-link" href="#news" data-i18n="nav.news">Haberler</a></li>
+            <li class="nav-item"><a class="nav-link" href="#meetings" data-i18n="nav.meetings">Toplantılar</a></li>
+            <li class="nav-item"><a class="nav-link" href="#gallery" data-i18n="nav.gallery">Galeri</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav.contact">İletişim</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="position-relative z-1">
+
+    <!-- 2. HERO SECTION + METADATA STRIP + LIVE PROGRESS -->
+    <section id="hero" class="py-4 py-lg-5">
+      <div class="container-xl">
+        <div class="hero-shell position-relative overflow-hidden rounded-4 text-white shadow-lg">
+          <img
+            src="assets/img/hero-bremen.svg"
+            alt=""
+            aria-hidden="true"
+            class="hero-bg-img position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+          />
+          <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100" aria-hidden="true"></div>
+
+          <!-- Pixel Corner Accent inside Hero -->
+          <div class="pixel-corner pixel-corner-hero eco-ambient d-none d-sm-grid" aria-hidden="true">
+            <span class="bg-brand-cyan"></span>
+            <span class="bg-brand-blue"></span>
+            <span class="bg-brand-green"></span>
+            <span class="bg-brand-blue"></span>
+            <span class="bg-brand-green"></span>
+            <span class="bg-brand-cyan"></span>
+          </div>
+
+          <div class="hero-content position-relative z-2 px-3 px-sm-5 py-5 text-center d-flex flex-column align-items-center justify-content-center">
+            <span class="hero-badge badge rounded-pill px-3 py-2 fw-semibold" data-i18n="hero.badge">
+              Erasmus+ KA153-YOU · Gençlik Çalışanlarının Hareketliliği
+            </span>
+
+            <h1 class="hero-title fw-bolder mt-3 mb-0 mx-auto" data-i18n="hero.title">
+              Gençlik çalışmasında dijital ve yeşil dönüşüm için yapay zekâ
+            </h1>
+
+            <p class="hero-subtitle mt-3 mb-0 mx-auto" data-i18n="hero.subtitle">
+              Türkiye, Almanya ve Belçika'dan beş kurum, gençlerle çalışan eğitimcilerin yapay zekâyı etik, kapsayıcı ve çevreye duyarlı biçimde kullanmasını destekliyor.
+            </p>
+
+            <!-- 3 Symmetric Glassmorphism Feature Cards -->
+            <div class="row g-3 row-cols-1 row-cols-md-3 w-100 hero-cards-wrap mt-4 text-start">
+              <div class="col">
+                <div class="glass-card h-100 rounded-4 p-3 p-sm-4">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="glass-pill glass-pill-ai">AI</span>
+                    <h2 class="h6 fw-bold text-white mb-0" data-i18n="hero.card1Title">Dijital &amp; Yapay Zekâ</h2>
+                  </div>
+                  <p class="small text-white-75 mb-0" data-i18n="hero.card1Desc">
+                    Öğrenme, ölçme ve gençlik atölyelerinde etik ve kapsayıcı AI araçları.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col">
+                <div class="glass-card h-100 rounded-4 p-3 p-sm-4">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="glass-pill glass-pill-eco">ECO</span>
+                    <h2 class="h6 fw-bold text-white mb-0" data-i18n="hero.card2Title">Yeşil Dönüşüm</h2>
+                  </div>
+                  <p class="small text-white-75 mb-0" data-i18n="hero.card2Desc">
+                    Çevreye duyarlı dijital alışkanlıklar ve düşük karbonlu uygulamalar.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col">
+                <div class="glass-card h-100 rounded-4 p-3 p-sm-4">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="glass-pill glass-pill-eu">EU</span>
+                    <h2 class="h6 fw-bold text-white mb-0" data-i18n="hero.card3Title">Avrupa Ortaklığı</h2>
+                  </div>
+                  <p class="small text-white-75 mb-0" data-i18n="hero.card3Desc">
+                    Samsun, Mardin, Bremen ve Brüksel hattında 5 kurumla ortak öğrenme.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action CTAs -->
+            <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 gap-sm-3 mt-4">
+              <button
+                id="openIntroVideoBtn"
+                type="button"
+                class="btn btn-brand-blue d-inline-flex align-items-center gap-2 px-4 py-2.5 fw-bold rounded-3 shadow"
+                data-bs-toggle="modal"
+                data-bs-target="#videoModal"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span data-i18n="hero.ctaVideo">Kısa Tanıtım Videosu</span>
+              </button>
+
+              <a href="#about" class="btn btn-brand-green px-4 py-2.5 fw-bold rounded-3" data-i18n="hero.ctaAbout">
+                Projeyi tanıyın
+              </a>
+
+              <a href="#activities" class="btn btn-hero-outline px-4 py-2.5 fw-semibold rounded-3" data-i18n="hero.ctaActivities">
+                Faaliyetler
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metadata Strip (Künye Şeridi) -->
+        <div class="meta-strip rounded-4 text-white p-3 p-sm-4 mt-4 shadow-sm">
+          <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4 align-items-center">
+            <div class="col meta-cell">
+              <div class="meta-label text-sky" data-i18n="meta.durationLabel">Süre</div>
+              <div class="meta-value fw-bold mt-1" data-i18n="meta.durationVal">12 ay · 01.09.2026 – 31.08.2027</div>
+            </div>
+            <div class="col meta-cell">
+              <div class="meta-label text-mint" data-i18n="meta.partnershipLabel">Ortaklık</div>
+              <div class="meta-value fw-bold mt-1" data-i18n="meta.partnershipVal">5 kurum · 3 ülke</div>
+            </div>
+            <div class="col meta-cell">
+              <div class="meta-label text-sky" data-i18n="meta.venueLabel">Faaliyet yeri</div>
+              <div class="meta-value fw-bold mt-1" data-i18n="meta.venueVal">Bremen, Almanya</div>
+            </div>
+            <div class="col meta-cell border-0">
+              <div class="meta-label text-mint" data-i18n="meta.projectNoLabel">Proje no</div>
+              <div class="meta-value fw-bold mt-1 font-monospace text-break">2026-1-TR01-KA153-YOU-000396463</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Project Progress Card -->
+        <div class="surface-card rounded-4 p-3 p-sm-4 mt-3">
+          <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="status-dot-green flex-shrink-0" aria-hidden="true"></span>
+              <h3 class="h6 fw-bold text-brand-navy mb-0" data-i18n="progress.title">
+                Canlı Proje Yolculuğu (28 Kasım 2026 İtibarıyla)
+              </h3>
+            </div>
+            <span class="badge badge-wrap rounded-pill badge-soft-green align-self-start align-self-md-center px-3 py-2 text-start text-md-center" data-i18n="progress.statusPill">
+              Hazırlık Ziyareti Tamamlandı · Sırada Bremen Ana Faaliyeti
+            </span>
+          </div>
+
+          <div class="progress journey-progress mb-3" role="progressbar" aria-label="Project progress" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar journey-progress-bar" style="width: 32%"></div>
+          </div>
+
+          <div class="row g-2 row-cols-1 row-cols-sm-2 row-cols-lg-4">
+            <div class="col">
+              <div class="journey-step step-done h-100 rounded-3 p-2 p-sm-3 d-flex align-items-center justify-content-between gap-2">
+                <span class="small fw-semibold text-brand-navy" data-i18n="progress.s1">Eylül–Ekim 2026 · Başlangıç</span>
+                <span class="badge rounded-pill badge-soft-green flex-shrink-0" data-i18n="badge.completed">Tamamlandı</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="journey-step step-done h-100 rounded-3 p-2 p-sm-3 d-flex align-items-center justify-content-between gap-2">
+                <span class="small fw-semibold text-brand-navy" data-i18n="progress.s2">26–28 Kas 2026 · Bremen Ziyareti</span>
+                <span class="badge rounded-pill badge-soft-green flex-shrink-0" data-i18n="badge.completed">Tamamlandı</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="journey-step step-upcoming h-100 rounded-3 p-2 p-sm-3 d-flex align-items-center justify-content-between gap-2">
+                <span class="small fw-semibold text-brand-navy" data-i18n="progress.s3">1–5 Şub 2027 · Ana Faaliyet</span>
+                <span class="badge rounded-pill badge-soft-blue flex-shrink-0" data-i18n="badge.upcoming">Sıradaki Adım</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="journey-step step-planned h-100 rounded-3 p-2 p-sm-3 d-flex align-items-center justify-content-between gap-2">
+                <span class="small fw-semibold text-brand-navy" data-i18n="progress.s4">Mart–Ağu 2027 · Yaygınlaştırma</span>
+                <span class="badge rounded-pill badge-soft-slate flex-shrink-0" data-i18n="badge.planned">Planlandı</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT & 4 GOALS -->
+    <section id="about" class="section-surface py-5">
+      <div class="container-xl">
+        <div class="mb-4 pb-1">
+          <h2 class="section-heading fw-bolder mb-0" data-i18n="about.heading">Proje hakkında</h2>
+          <div class="section-underline"></div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-lg-7">
+            <div class="soft-card h-100 rounded-4 p-4 p-sm-5 position-relative d-flex flex-column justify-content-between">
+              <div class="pixel-corner" aria-hidden="true">
+                <span class="bg-brand-cyan"></span><span class="bg-brand-green"></span><span class="bg-brand-cyan opacity-50"></span>
+                <span class="bg-brand-green opacity-75"></span><span class="bg-brand-cyan"></span><span class="bg-brand-green"></span>
+              </div>
+
+              <div>
+                <p class="text-brand-body lh-lg mb-3" data-i18n="about.p1">
+                  DIGI-GREEN-YW, Samsun Üniversitesi koordinasyonunda yürütülen bir Erasmus+ gençlik alanı projesidir. Gençlerle çalışan akademisyenler, gençlik çalışanları ve öğrenci danışmanları yapay zekâ destekli öğrenme araçlarını yerinde tanıyor.
+                </p>
+                <p class="text-brand-body lh-lg mb-4" data-i18n="about.p2">
+                  Katılımcılar Bremen'de sivil toplum kuruluşlarını, bir üniversiteyi ve bir şirketi ziyaret ederek iyi uygulamaları gözlemliyor, öğrendiklerini kendi kurumlarında paylaşıyor.
+                </p>
+              </div>
+
+              <div
+                class="zoom-card ratio ratio-16x9 rounded-4 overflow-hidden border cursor-pointer bg-light"
+                role="button"
+                tabindex="0"
+                data-lightbox-key="aboutVisual"
+                aria-label="Atölye görselini büyüt"
+              >
+                <img
+                  src="assets/img/atolye-tanitim.svg"
+                  alt="DIGI-GREEN-YW atölye anı ve tanıtım görseli"
+                  class="w-100 h-100 object-fit-cover"
+                />
+                <div class="zoom-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                  <span class="zoom-circle shadow">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5 d-flex flex-column gap-3">
+            <div class="soft-card rounded-4 p-3 p-sm-4">
+              <h3 class="h5 fw-bolder text-brand-navy mb-0 d-flex align-items-center gap-2">
+                <span class="goal-heading-dot" aria-hidden="true"></span>
+                <span data-i18n="about.goalsHeading">Amaçlarımız</span>
+              </h3>
+            </div>
+
+            <div class="soft-card goal-card goal-blue flex-fill rounded-4 p-3 p-sm-4 position-relative d-flex flex-column justify-content-center">
+              <div class="pixel-corner" aria-hidden="true">
+                <span class="bg-brand-cyan"></span><span class="bg-brand-blue opacity-50"></span>
+              </div>
+              <span class="small fw-bolder text-brand-blue">01</span>
+              <p class="fw-semibold text-brand-navy mb-0 mt-1" data-i18n="about.g1">
+                Gençlik çalışanlarının yapay zekâ ve dijital araçlarda yetkinliğini artırmak
+              </p>
+            </div>
+
+            <div class="soft-card goal-card goal-cyan flex-fill rounded-4 p-3 p-sm-4 d-flex flex-column justify-content-center">
+              <span class="small fw-bolder text-brand-cyan">02</span>
+              <p class="fw-semibold text-brand-navy mb-0 mt-1" data-i18n="about.g2">
+                Teknolojinin etik, kapsayıcı ve toplumsal cinsiyete duyarlı kullanımını tartışmak
+              </p>
+            </div>
+
+            <div class="soft-card goal-card goal-green flex-fill rounded-4 p-3 p-sm-4 position-relative d-flex flex-column justify-content-center">
+              <div class="pixel-corner" aria-hidden="true">
+                <span class="bg-brand-green"></span><span class="bg-brand-cyan"></span>
+              </div>
+              <span class="small fw-bolder text-brand-green-dark">03</span>
+              <p class="fw-semibold text-brand-navy mb-0 mt-1" data-i18n="about.g3">
+                Dijital ve yeşil dönüşümü gençlik çalışmasıyla buluşturmak
+              </p>
+            </div>
+
+            <div class="soft-card goal-card goal-navy flex-fill rounded-4 p-3 p-sm-4 d-flex flex-column justify-content-center">
+              <span class="small fw-bolder text-brand-navy">04</span>
+              <p class="fw-semibold text-brand-navy mb-0 mt-1" data-i18n="about.g4">
+                Avrupa'daki kurumlarla kalıcı iş birlikleri kurmak
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PARTNERS & INTERACTIVE ROUTE MAP -->
+    <section id="partners" class="py-5">
+      <div class="container-xl">
+        <div class="mb-4 pb-1">
+          <h2 class="section-heading fw-bolder mb-0" data-i18n="partners.heading">Ortaklar</h2>
+          <div class="section-underline"></div>
+          <p class="text-brand-slate mt-3 mb-0" data-i18n="partners.sub">
+            Üç ülkeden üniversite, sivil toplum ve eğitim kuruluşları birlikte çalışıyor.
+          </p>
+        </div>
+
+        <!-- Interactive Route Map -->
+        <div class="surface-card rounded-4 p-3 p-sm-4 mb-4">
+          <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+            <div>
+              <h3 class="h5 fw-bold text-brand-navy mb-1" data-i18n="map.title">İnteraktif Dijital &amp; Yeşil Dönüşüm Rota Haritası</h3>
+              <p class="small text-brand-slate mb-0" data-i18n="map.hint">Şehir noktalarına tıklayarak ilgili faaliyetleri ve yaygınlaştırma duraklarını inceleyin.</p>
+            </div>
+            <span class="badge rounded-pill badge-soft-blue align-self-start align-self-md-center px-3 py-2" data-i18n="map.countriesBadge">
+              Türkiye · Almanya · Belçika
+            </span>
+          </div>
+
+          <!-- Quick City Pills (Helpful on Touch Devices) -->
+          <div id="routeCityButtons" class="d-flex flex-wrap gap-2 mb-3"></div>
+
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-lg-7">
+              <div class="bg-white rounded-4 border p-2 p-sm-3 shadow-xs">
+                <svg viewBox="0 0 640 270" class="w-100 h-auto d-block" role="img" aria-label="Samsun Mardin Bremen Brussels route map">
+                  <rect x="0" y="0" width="640" height="270" rx="14" fill="#F8FBFF" />
+                  <!-- Subtle coordinate grid -->
+                  <g stroke="#E2ECF7" stroke-width="1">
+                    <path d="M0 68H640M0 135H640M0 202H640" />
+                    <path d="M160 0V270M320 0V270M480 0V270" />
+                  </g>
+                  <!-- Stylized soft continent curves -->
+                  <path d="M75 65 Q 190 38 335 72 T 580 148 L 580 235 Q 370 220 120 185 Z" fill="#EDF4FC" opacity="0.7" />
+
+                  <!-- Corridor Paths -->
+                  <path d="M 150 82 Q 235 58 310 116" fill="none" stroke="#1769E0" stroke-width="2.5" stroke-dasharray="6 4" />
+                  <path d="M 310 116 Q 410 132 486 150" fill="none" stroke="#22A55B" stroke-width="2.5" />
+                  <path d="M 486 150 Q 528 175 554 204" fill="none" stroke="#12B0E8" stroke-width="2.5" />
+
+                  <!-- Node 1: Bremen -->
+                  <g class="route-node" data-city="bremen" transform="translate(150, 82)" role="button" tabindex="0" aria-label="Bremen">
+                    <circle class="node-halo" r="20" fill="#1769E0" fill-opacity="0.16" />
+                    <circle class="node-core" r="9" fill="#1769E0" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svgCityBremen" x="0" y="-24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0B2545">Bremen (DE)</text>
+                  </g>
+
+                  <!-- Node 2: Brussels -->
+                  <g class="route-node" data-city="brussels" transform="translate(310, 116)" role="button" tabindex="0" aria-label="Brussels">
+                    <circle class="node-halo" r="19" fill="#12B0E8" fill-opacity="0.18" />
+                    <circle class="node-core" r="8.5" fill="#12B0E8" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svgCityBrussels" x="0" y="-23" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0B2545">Brüksel (BE)</text>
+                  </g>
+
+                  <!-- Node 3: Samsun -->
+                  <g class="route-node" data-city="samsun" transform="translate(486, 150)" role="button" tabindex="0" aria-label="Samsun">
+                    <circle class="node-halo" r="21" fill="#22A55B" fill-opacity="0.18" />
+                    <circle class="node-core" r="9.5" fill="#22A55B" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svgCitySamsun" x="0" y="-25" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0B2545">Samsun (TR)</text>
+                  </g>
+
+                  <!-- Node 4: Mardin -->
+                  <g class="route-node" data-city="mardin" transform="translate(554, 204)" role="button" tabindex="0" aria-label="Mardin">
+                    <circle class="node-halo" r="18" fill="#22A55B" fill-opacity="0.16" />
+                    <circle class="node-core" r="8.5" fill="#0E7A45" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svgCityMardin" x="-14" y="27" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0B2545">Mardin (TR)</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-5">
+              <div id="routeCityCard" class="soft-card rounded-4 p-4 h-100">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <span id="routeCityBadge" class="badge rounded-pill badge-soft-blue px-3 py-2">Bremen, Almanya</span>
+                  <span id="routeCityOrg" class="small fw-bold text-brand-green-dark">FusionLearnX</span>
+                </div>
+                <h4 id="routeCityTitle" class="h5 fw-bolder text-brand-navy mt-1"></h4>
+                <p id="routeCityDesc" class="small text-brand-slate lh-lg mb-0 mt-2"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Symmetric Partner Cards (Centered 3+2 on Desktop) -->
+        <div id="partnerCardsGrid" class="row g-4 justify-content-center"></div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECT TEAM BY INSTITUTION -->
+    <section id="team" class="section-surface py-5">
+      <div class="container-xl">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
+          <div>
+            <h2 class="section-heading fw-bolder mb-0" data-i18n="team.heading">Kurumlara Göre Proje Ekibi</h2>
+            <div class="section-underline"></div>
+            <p class="text-brand-slate mt-3 mb-0" data-i18n="team.sub">
+              Beş ortak kurumun ekipleri ayrı bölümlerde, kartlar sağlı-sollu simetrik olacak şekilde listelenmektedir.
+            </p>
+          </div>
+          <span class="soft-note-pill small text-brand-slate bg-white border rounded-3 px-3 py-2" data-i18n="team.consentNote">
+            Not: KVKK/GDPR uyarınca onaylı katılımcı görselleri ve bilgileri kullanılmalıdır.
+          </span>
+        </div>
+
+        <div id="teamInstFilterBtns" class="d-flex flex-wrap gap-2 mb-4"></div>
+        <div id="teamInstitutionsContainer" class="d-flex flex-column gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 6. ACTIVITIES, MILESTONES & LEARNING METHODS -->
+    <section id="activities" class="py-5">
+      <div class="container-xl">
+        <div class="mb-5">
+          <h2 class="section-heading fw-bolder mb-0" data-i18n="activities.heading">Faaliyetler</h2>
+          <div class="section-underline"></div>
+          <p class="text-brand-slate mt-3 mb-0" data-i18n="activities.sub">
+            Proje hazırlık, uygulama ve yaygınlaştırma olmak üzere üç aşamada ilerliyor.
+          </p>
+        </div>
+
+        <!-- Vertical Numbered Timeline (Responsive Spine on Mobile & Desktop) -->
+        <div class="timeline-wrapper position-relative mx-auto mb-5">
+          <div class="timeline-spine" aria-hidden="true"></div>
+          <div id="timelineItemsContainer" class="d-flex flex-column gap-4"></div>
+        </div>
+
+        <!-- 01-04 Key Dates & Venues Strip -->
+        <div class="mb-4">
+          <h3 class="h5 fw-bolder text-brand-navy mb-3" data-i18n="milestones.heading">Tarihlerde Nerelere Gidilecek ve Neler Yapılacak?</h3>
+          <div id="milestonesGrid" class="row g-4 row-cols-1 row-cols-sm-2 row-cols-xl-4"></div>
+        </div>
+
+        <!-- Learning Methods -->
+        <div class="surface-card rounded-4 p-4">
+          <h3 class="h6 fw-bolder text-brand-navy mb-3" data-i18n="activities.methodsTitle">Öğrenme yöntemleri</h3>
+          <div id="learningMethodsList" class="d-flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RESULTS, OUTPUTS & INTERACTIVE AI TOOLBOX -->
+    <section id="results" class="section-surface py-5">
+      <div class="container-xl">
+        <div class="mb-4 pb-1">
+          <h2 class="section-heading fw-bolder mb-0" data-i18n="results.heading">Kazanımlar ve çıktılar</h2>
+          <div class="section-underline"></div>
+          <p class="text-brand-slate mt-3 mb-0" data-i18n="results.outputsNote">
+            Proje çıktıları (sunumlar, videolar, raporlar) hazırlandıkça açık lisansla bu bölüme eklenecektir.
+          </p>
+        </div>
+
+        <!-- 4 Result Cards -->
+        <div id="resultsCardsGrid" class="row g-4 row-cols-1 row-cols-sm-2 row-cols-xl-4 mb-4"></div>
+
+        <!-- Project Outputs & Open Educational Resources Panel -->
+        <div id="outputsPanel" class="soft-card rounded-4 p-4 mb-4"></div>
+
+        <!-- Interactive AI Toolbox -->
+        <div class="soft-card rounded-4 p-4">
+          <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
+            <div>
+              <span class="small fw-bold text-uppercase text-brand-blue tracking-wide" data-i18n="toolbox.kicker">Etkileşimli Rehber</span>
+              <h3 class="h5 fw-bolder text-brand-navy mt-1 mb-0" data-i18n="toolbox.title">
+                Gençlik Çalışanları İçin Etik &amp; Çevre Dostu AI Araç Kutusu
+              </h3>
+            </div>
+            <div id="toolboxFilterBtns" class="d-flex flex-wrap gap-2"></div>
+          </div>
+          <div id="toolboxGrid" class="row g-3 row-cols-1 row-cols-md-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. NEWS, VISITED PLACES & INTERACTIVE CALENDAR -->
+    <section id="news" class="py-5">
+      <div class="container-xl">
+        <div class="mb-4 pb-1">
+          <h2 class="section-heading fw-bolder mb-0" data-i18n="news.heading">Haberler ve Gidilen Yerler</h2>
+          <div class="section-underline"></div>
+          <p class="text-brand-slate mt-3 mb-0" data-i18n="news.sub">
+            Gidilen yerler ve güncel gelişmeler haber kartları olarak listelenir. Tarihe, görsele veya başlığa tıklayarak detayı açabilirsiniz.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <!-- Left Sidebar: Search, Categories, Interactive Calendar -->
+          <aside class="col-12 col-lg-4">
+            <div class="surface-card rounded-4 p-3 p-sm-4 d-flex flex-column gap-4">
+              <div>
+                <label for="newsSearchInput" class="form-label small fw-bold text-uppercase text-brand-navy mb-2" data-i18n="news.searchLabel">
+                  Haber İçeriğinde Ara
+                </label>
+                <div class="input-group">
+                  <input
+                    id="newsSearchInput"
+                    type="text"
+                    class="form-control rounded-start-3"
+                    placeholder="Anahtar kelime yazın..."
+                  />
+                  <button id="clearNewsSearchBtn" type="button" class="btn btn-outline-secondary d-none" aria-label="Clear search">✕</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="small fw-bold text-uppercase text-brand-navy mb-2" data-i18n="news.catLabel">Kategoriler</div>
+                <div id="newsCategoryBtns" class="d-flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- Interactive Monthly Calendar -->
+              <div class="bg-white rounded-4 p-3 border shadow-xs">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <button id="prevMonthBtn" type="button" class="btn btn-sm btn-light fw-bold" aria-label="Previous Month">&lt;</button>
+                  <div id="calendarMonthTitle" class="small fw-bolder text-brand-navy"></div>
+                  <button id="nextMonthBtn" type="button" class="btn btn-sm btn-light fw-bold" aria-label="Next Month">&gt;</button>
+                </div>
+
+                <!-- Quick Jump to Milestone Months -->
+                <div id="calQuickJumpBtns" class="d-flex flex-wrap justify-content-center gap-1 mb-3"></div>
+
+                <div id="calendarWeekdays" class="calendar-grid calendar-weekdays text-center mb-1"></div>
+                <div id="calendarDaysGrid" class="calendar-grid text-center"></div>
+
+                <div class="mt-3 pt-2 border-top d-flex flex-wrap gap-3 small fw-semibold">
+                  <span class="d-inline-flex align-items-center gap-2 text-brand-green-dark">
+                    <span class="cal-legend-dot bg-brand-green"></span>
+                    <span data-i18n="cal.done">Yapılan / Gerçekleşen</span>
+                  </span>
+                  <span class="d-inline-flex align-items-center gap-2 text-brand-blue">
+                    <span class="cal-legend-dot bg-brand-blue"></span>
+                    <span data-i18n="cal.todo">Yapılacak / Planlanan</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right News Feed -->
+          <div class="col-12 col-lg-8">
+            <div id="newsCardsGrid" class="d-flex flex-column gap-4"></div>
+            <div id="newsEmptyMsg" class="d-none surface-card rounded-4 p-5 text-center text-brand-slate"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. MEETINGS TABLE -->
+    <section id="meetings" class="section-surface py-5">
+      <div class="container-xl">
+        <div class="mb-4 pb-1">
+          <h2 class="section-heading fw-bolder mb-0" data-i18n="meetings.heading">Toplantılar</h2>
+          <div class="section-underline"></div>
+        </div>
+
+        <div class="soft-card rounded-4 overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 meetings-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="py-3 px-4" data-i18n="meetings.colDate">Tarih</th>
+                  <th scope="col" class="py-3 px-4" data-i18n="meetings.colMeeting">Toplantı</th>
+                  <th scope="col" class="py-3 px-4" data-i18n="meetings.colPlace">Yer</th>
+                  <th scope="col" class="py-3 px-4" data-i18n="meetings.colStatus">Durum</th>
+                  <th scope="col" class="py-3 px-4" data-i18n="meetings.colDoc">Belge</th>
+                </tr>
+              </thead>
+              <tbody id="meetingsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. GALLERY -->
+    <section id="gallery" class="py-5">
+      <div class="container-xl">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+          <div>
+            <h2 class="section-heading fw-bolder mb-0" data-i18n="gallery.heading">Galeri</h2>
+            <div class="section-underline"></div>
+            <p class="text-brand-slate mt-3 mb-0" data-i18n="gallery.sub">Faaliyetlerimizden fotoğraf ve videolar.</p>
+          </div>
+          <div id="galleryTabs" class="d-flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="galleryGrid" class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-3"></div>
+      </div>
+    </section>
+
+    <!-- 11. CONTACT SECTION -->
+    <section id="contact" class="section-surface py-5 border-top">
+      <div class="container-xl">
+        <div class="mb-4 pb-1">
+          <h2 class="section-heading fw-bolder mb-0" data-i18n="contact.heading">İletişim</h2>
+          <div class="section-underline"></div>
+          <p class="text-brand-slate mt-3 mb-0" data-i18n="contact.sub">
+            Proje hakkında bilgi almak için koordinatör kurumla iletişime geçebilirsiniz.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-lg-7">
+            <div class="soft-card h-100 rounded-4 p-4 p-sm-5 d-flex flex-column justify-content-between gap-4">
+              <div>
+                <h3 class="h5 fw-bolder text-brand-navy mb-2" data-i18n="contact.coordTitle">Samsun Üniversitesi · Proje Koordinatörlüğü</h3>
+                <p class="small text-brand-slate mb-3" data-i18n="contact.address">Zafer Mah. Cumhuriyet Cad. No:33, İlkadım, Samsun</p>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                  <span class="small fw-semibold text-brand-navy" data-i18n="contact.emailLabel">E-posta: [proje e-posta adresi]</span>
+                  <button id="copyPlaceholderBtn" type="button" class="btn btn-sm badge-soft-blue rounded-3 fw-bold">
+                    <span data-i18n="contact.copyBtn">Etiketi Kopyala</span>
+                  </button>
+                  <span id="copyFeedback" class="small fw-semibold text-brand-green-dark d-none" aria-live="polite"></span>
+                </div>
+
+                <div class="pt-3 border-top">
+                  <div class="small fw-bold text-uppercase text-brand-slate mb-2" data-i18n="contact.followUs">Bizi takip edin</div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a
+                      href="https://erasmus-plus.ec.europa.eu/projects"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-sm btn-surface-pill fw-bold"
+                    >
+                      Erasmus+ Projects Platform ↗
+                    </a>
+                    <span class="btn btn-sm btn-surface-pill-muted fw-semibold" data-i18n="contact.socialSoon">
+                      Instagram · LinkedIn · YouTube (Yakında)
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Client-Side Validated Message Form -->
+              <form id="contactForm" class="pt-3 border-top needs-validation" novalidate>
+                <div class="small fw-bold text-uppercase text-brand-navy mb-2" data-i18n="contact.formTitle">Hızlı Mesaj Gönder</div>
+                <div class="row g-2">
+                  <div class="col-12 col-sm-6">
+                    <input id="contactNameInput" type="text" class="form-control form-control-sm rounded-3" required placeholder="Ad Soyad" />
+                    <div class="invalid-feedback" data-i18n="contact.errName">Lütfen adınızı girin.</div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <input id="contactEmailInput" type="email" class="form-control form-control-sm rounded-3" required placeholder="E-posta" />
+                    <div class="invalid-feedback" data-i18n="contact.errEmail">Geçerli bir e-posta girin.</div>
+                  </div>
+                  <div class="col-12">
+                    <textarea id="contactMsgInput" rows="2" class="form-control form-control-sm rounded-3" required placeholder="Mesajınız..."></textarea>
+                    <div class="invalid-feedback" data-i18n="contact.errMsg">Lütfen mesajınızı yazın.</div>
+                  </div>
+                  <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2">
+                    <button type="submit" class="btn btn-sm btn-brand-blue px-3 py-2 fw-bold rounded-3" data-i18n="contact.sendBtn">
+                      Mesajı Hazırla
+                    </button>
+                    <span id="contactFormStatus" class="small fw-semibold text-brand-green-dark d-none" aria-live="polite"></span>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="soft-card h-100 rounded-4 p-4 d-flex flex-column justify-content-between gap-3">
+              <div
+                class="zoom-card ratio ratio-16x10 rounded-4 overflow-hidden border cursor-pointer position-relative bg-light"
+                role="button"
+                tabindex="0"
+                data-lightbox-key="contactVisual"
+                aria-label="Kampüs ve Bremen görselini büyüt"
+              >
+                <img
+                  src="assets/img/iletisim-kampus.svg"
+                  alt="Samsun Kampüs veya Bremen manzarası"
+                  class="w-100 h-100 object-fit-cover"
+                />
+                <div class="zoom-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                  <span class="zoom-circle shadow">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="surface-card rounded-3 p-3 d-flex flex-column gap-1">
+                <span class="small fw-bold text-brand-navy" data-i18n="contact.visualCaption">Samsun Kampüs ve Bremen görünümü (16:10)</span>
+                <span class="small text-brand-slate" data-i18n="meta.venueVal">Bremen, Almanya</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. MANDATORY FOOTER WITH OFFICIAL EU CO-FUNDED EMBLEM & DISCLAIMER -->
+  <footer class="site-footer text-white pt-5 pb-4">
+    <div class="container-xl">
+      <div class="row g-4 align-items-center pb-4 border-bottom border-white border-opacity-10">
+        <div class="col-12 col-lg-5">
+          <div class="d-flex flex-column align-items-start gap-2">
+            <span class="small fw-bold text-uppercase text-amber">Erasmus+ KA153-YOU</span>
+            <img
+              id="euFooterImg"
+              src="assets/logos/eu-cofunded-tr.svg"
+              alt="Avrupa Birliği tarafından ortak finanse edilmiştir"
+              class="eu-footer-emblem shadow-sm"
+            />
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <p id="euDisclaimerText" class="small text-footer-muted lh-lg mb-0">
+            Avrupa Birliği tarafından ortak finanse edilmiştir. Ancak burada yer alan görüş ve düşünceler yalnızca yazar(lar)a aittir ve Avrupa Birliği'nin veya Türkiye Ulusal Ajansı'nın görüşlerini yansıtmayabilir. Avrupa Birliği veya hibeyi veren makam bunlardan sorumlu tutulamaz.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-4 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 small text-footer-muted">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <span>DIGI-GREEN-YW · Erasmus+ KA153-YOU · 2026-1-TR01-KA153-YOU-000396463</span>
+          <button
+            id="openLegalModalBtn"
+            type="button"
+            class="btn btn-link btn-sm p-0 text-sky text-decoration-none fw-semibold"
+            data-bs-toggle="modal"
+            data-bs-target="#legalModal"
+            data-i18n="footer.legalBtn"
+          >
+            KVKK/GDPR · Çerezsiz Tasarım &amp; Açık Lisans
+          </button>
+        </div>
+        <div class="d-inline-flex align-items-center gap-2 text-mint fw-medium">
+          <span class="status-dot-green" aria-hidden="true"></span>
+          <span id="ecoFootprintInfo">Düşük Karbonlu Web Tasarımı · ~0.18g CO₂ (~%70 daha az veri)</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button
+    id="backToTopBtn"
+    type="button"
+    class="btn btn-brand-navy back-to-top shadow d-none"
+    aria-label="Yukarı Çık"
+  >
+    ↑
+  </button>
+
+  <!-- BOOTSTRAP 5.3.9 MODAL: IMAGE LIGHTBOX -->
+  <div class="modal fade" id="lightboxModal" tabindex="-1" aria-labelledby="lightboxCaption" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-dark border-0 rounded-4 overflow-hidden shadow-lg">
+        <div class="modal-header border-bottom border-white border-opacity-10">
+          <p id="lightboxCaption" class="modal-title small fw-semibold text-white mb-0"></p>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-3 p-sm-4 text-center bg-black bg-opacity-50">
+          <img id="lightboxImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/%3E" alt="" class="img-fluid rounded-3 lightbox-img" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOTSTRAP 5.3.9 MODAL: SHORT INTRO VIDEO -->
+  <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+        <div class="modal-header bg-brand-navy text-white border-0">
+          <h3 id="videoModalTitle" class="modal-title h6 fw-bold mb-0" data-i18n="videoModal.title">
+            DIGI-GREEN-YW · Kısa Tanıtım Videosu Önizlemesi
+          </h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="ratio ratio-16x9 rounded-4 bg-brand-navy text-white overflow-hidden">
+            <div class="d-flex flex-column align-items-center justify-content-center text-center p-4">
+              <span class="badge rounded-pill badge-soft-cyan mb-3 px-3 py-2">00:00 – 01:15 · KA153-YOU Preview</span>
+              <p class="fw-bold fs-6 mb-0 px-sm-4" data-i18n="videoModal.desc">
+                Kısa tanıtım videonuzu buraya ekleyebilir veya YouTube üzerinden düşük karbonlu (lazy-load) oynatıcı olarak gömebilirsiniz.
+              </p>
+            </div>
+          </div>
+          <p class="small text-brand-slate mt-3 mb-0" data-i18n="videoModal.euNote">
+            Videolarda da "Avrupa Birliği tarafından ortak finanse edilmiştir / Co-funded by the European Union" görünürlük kuralı korunmalıdır.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOTSTRAP 5.3.9 MODAL: NEWS / VISITED PLACE DETAIL -->
+  <div class="modal fade" id="newsDetailModal" tabindex="-1" aria-labelledby="newsModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+        <div class="modal-header bg-brand-navy text-white border-0">
+          <span id="newsModalDateBadge" class="badge rounded-pill"></span>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="ratio ratio-16x9 rounded-4 overflow-hidden border mb-3 bg-light">
+            <img id="newsModalImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/%3E" alt="" class="w-100 h-100 object-fit-cover" />
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2 small fw-semibold text-brand-slate mb-2">
+            <span id="newsModalPlace"></span>
+            <span aria-hidden="true">·</span>
+            <span id="newsModalCat" class="badge rounded-pill badge-soft-blue"></span>
+          </div>
+          <h3 id="newsModalTitle" class="h4 fw-bolder text-brand-navy"></h3>
+          <p id="newsModalBody" class="text-brand-body lh-lg mb-0 mt-2"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOTSTRAP 5.3.9 MODAL: KVKK / GDPR, COOKIE-FREE & OPEN LICENSE -->
+  <div class="modal fade" id="legalModal" tabindex="-1" aria-labelledby="legalModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+        <div class="modal-header bg-brand-navy text-white border-0">
+          <h3 id="legalModalTitle" class="modal-title h6 fw-bold mb-0" data-i18n="legal.title">
+            KVKK/GDPR, Çerez Politikası ve Açık Lisans Bildirimi
+          </h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 d-flex flex-column gap-3">
+          <div class="surface-card rounded-3 p-3">
+            <h4 class="h6 fw-bold text-brand-navy mb-1" data-i18n="legal.kvkkTitle">KVKK &amp; GDPR (Katılımcı Gizliliği)</h4>
+            <p class="small text-brand-slate mb-0" data-i18n="legal.kvkkDesc">
+              Sitede yalnızca katılımcı onayı (ortaklık protokolü ve KVKK/GDPR Madde 15) alınmış fotoğraf, isim ve kurumsal bilgiler yayımlanır.
+            </p>
+          </div>
+          <div class="surface-card rounded-3 p-3">
+            <h4 class="h6 fw-bold text-brand-navy mb-1" data-i18n="legal.cookieTitle">Çerezsiz &amp; Takipsiz Düşük Karbonlu Yapı</h4>
+            <p class="small text-brand-slate mb-0" data-i18n="legal.cookieDesc">
+              Bu web sitesi üçüncü taraf izleme çerezi veya analitik betiği kullanmaz; böylece hem ziyaretçi gizliliği korunur hem de veri transferi en aza indirilir.
+            </p>
+          </div>
+          <div class="surface-card rounded-3 p-3">
+            <h4 class="h6 fw-bold text-brand-navy mb-1" data-i18n="legal.licenseTitle">Açık Eğitim Kaynakları ve Lisans (Sözleşme Ek 5 §7.2)</h4>
+            <p class="small text-brand-slate mb-0" data-i18n="legal.licenseDesc">
+              Proje kapsamında üretilen eğitim materyalleri, sunumlar ve raporlar Creative Commons (CC BY 4.0) açık lisansı ve Erasmus+ görünürlük kuralları çerçevesinde ücretsiz paylaşılır.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Bootstrap 5.3.9 JS Bundle + Modular App Scripts -->
+  <script src="assets/css/bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/texts.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

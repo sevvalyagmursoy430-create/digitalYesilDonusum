@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none" role="img" aria-label="Bremen Ana Faaliyet">
+  <rect width="960" height="600" fill="#E0F2FE"/>
+  <rect x="48" y="48" width="864" height="504" rx="28" fill="#FFFFFF"/>
+  <rect x="96" y="96" width="225" height="42" rx="21" fill="#1769E0"/>
+  <text x="208" y="123" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800">1–5 Şubat 2027</text>
+  <rect x="120" y="185" width="220" height="230" rx="20" fill="#F3F7FB" stroke="#1769E0" stroke-width="2"/>
+  <rect x="370" y="185" width="220" height="230" rx="20" fill="#F0FAF4" stroke="#22A55B" stroke-width="2"/>
+  <rect x="620" y="185" width="220" height="230" rx="20" fill="#F3F7FB" stroke="#12B0E8" stroke-width="2"/>
+  <text x="230" y="295" text-anchor="middle" fill="#1769E0" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="800">14</text>
+  <text x="230" y="330" text-anchor="middle" fill="#0B2545" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700">Katılımcı</text>
+  <text x="480" y="295" text-anchor="middle" fill="#22A55B" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="800">5 Gün</text>
+  <text x="480" y="330" text-anchor="middle" fill="#0B2545" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700">Bremen Atölye</text>
+  <text x="730" y="295" text-anchor="middle" fill="#12B0E8" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="800">AI+ECO</text>
+  <text x="730" y="330" text-anchor="middle" fill="#0B2545" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700">Mikro Öğretim</text>
+  <text x="480" y="496" text-anchor="middle" fill="#0B2545" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">Mesleki Gelişim Faaliyeti · Bremen</text>
+</svg>

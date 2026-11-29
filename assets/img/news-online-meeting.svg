@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none" role="img" aria-label="İlk Ortaklar Toplantısı">
+  <rect width="960" height="600" fill="#E2F6EB"/>
+  <rect x="48" y="48" width="864" height="504" rx="28" fill="#FFFFFF" opacity="0.94"/>
+  <rect x="96" y="96" width="210" height="42" rx="21" fill="#1769E0"/>
+  <text x="201" y="123" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800">12.11.2026</text>
+  <!-- 5 connected online meeting tiles -->
+  <rect x="130" y="185" width="210" height="125" rx="18" fill="#F3F7FB" stroke="#1769E0" stroke-width="2"/>
+  <rect x="375" y="185" width="210" height="125" rx="18" fill="#F3F7FB" stroke="#12B0E8" stroke-width="2"/>
+  <rect x="620" y="185" width="210" height="125" rx="18" fill="#F3F7FB" stroke="#22A55B" stroke-width="2"/>
+  <rect x="252" y="334" width="210" height="125" rx="18" fill="#F3F7FB" stroke="#1769E0" stroke-width="2"/>
+  <rect x="498" y="334" width="210" height="125" rx="18" fill="#F3F7FB" stroke="#22A55B" stroke-width="2"/>
+  <circle cx="235" cy="240" r="24" fill="#1769E0" opacity="0.2"/>
+  <circle cx="480" cy="240" r="24" fill="#12B0E8" opacity="0.25"/>
+  <circle cx="725" cy="240" r="24" fill="#22A55B" opacity="0.22"/>
+  <circle cx="357" cy="390" r="24" fill="#1769E0" opacity="0.2"/>
+  <circle cx="603" cy="390" r="24" fill="#22A55B" opacity="0.22"/>
+  <text x="480" y="516" text-anchor="middle" fill="#0B2545" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">5 Kurum Çevrim İçi Ortaklar Toplantısı</text>
+</svg>

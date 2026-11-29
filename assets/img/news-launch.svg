@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none" role="img" aria-label="DIGI-GREEN-YW Başladı">
+  <rect width="960" height="600" fill="#E8F1FC"/>
+  <rect x="48" y="48" width="864" height="504" rx="28" fill="#0B2545"/>
+  <rect x="96" y="96" width="210" height="42" rx="21" fill="#22A55B"/>
+  <text x="201" y="123" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800">08.10.2026</text>
+  <rect x="390" y="165" width="38" height="38" rx="8" fill="#12B0E8"/>
+  <rect x="436" y="165" width="38" height="38" rx="8" fill="#1769E0"/>
+  <rect x="390" y="211" width="38" height="38" rx="8" fill="#1769E0"/>
+  <path d="M484 162C540 185 570 238 564 290C558 328 525 352 484 358V162Z" fill="#22A55B"/>
+  <text x="480" y="432" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">DIGI-GREEN-YW</text>
+  <text x="480" y="476" text-anchor="middle" fill="#93C5FD" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600">Erasmus+ KA153-YOU · 2026-1-TR01-KA153-YOU-000396463</text>
+</svg>

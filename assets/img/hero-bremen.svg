@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" role="img" aria-label="DIGI-GREEN-YW Hero Visual">
+  <defs>
+    <linearGradient id="hBg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071933"/>
+      <stop offset="55%" stop-color="#0B2545"/>
+      <stop offset="100%" stop-color="#0D3B46"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0.25" cy="0.28" r="0.48">
+      <stop offset="0%" stop-color="#1769E0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1769E0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="0.8" cy="0.72" r="0.45">
+      <stop offset="0%" stop-color="#22A55B" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#22A55B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#hBg)"/>
+  <rect width="1600" height="900" fill="url(#glowBlue)"/>
+  <rect width="1600" height="900" fill="url(#glowGreen)"/>
+  <!-- Subtle geometric grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600"/>
+    <path d="M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900"/>
+  </g>
+  <!-- Connected AI & Sustainability network nodes -->
+  <g stroke="#12B0E8" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="6 6">
+    <path d="M180 260 Q 480 140 820 340 T 1420 260"/>
+    <path d="M220 680 Q 640 500 980 650 T 1390 540"/>
+  </g>
+  <circle cx="180" cy="260" r="10" fill="#12B0E8" fill-opacity="0.45"/>
+  <circle cx="820" cy="340" r="14" fill="#22A55B" fill-opacity="0.4"/>
+  <circle cx="1420" cy="260" r="10" fill="#1769E0" fill-opacity="0.5"/>
+  <circle cx="220" cy="680" r="12" fill="#22A55B" fill-opacity="0.38"/>
+  <circle cx="980" cy="650" r="11" fill="#12B0E8" fill-opacity="0.4"/>
+  <!-- Pixel mosaic accents -->
+  <g opacity="0.28">
+    <rect x="86" y="88" width="22" height="22" rx="4" fill="#12B0E8"/>
+    <rect x="116" y="88" width="22" height="22" rx="4" fill="#1769E0"/>
+    <rect x="86" y="118" width="22" height="22" rx="4" fill="#1769E0"/>
+    <rect x="1430" y="720" width="24" height="24" rx="5" fill="#22A55B"/>
+    <rect x="1462" y="720" width="24" height="24" rx="5" fill="#12B0E8"/>
+    <rect x="1462" y="752" width="24" height="24" rx="5" fill="#22A55B"/>
+  </g>
+</svg>

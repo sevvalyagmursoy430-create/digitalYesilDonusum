@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="Atölye ve tanıtım görseli">
+  <defs>
+    <linearGradient id="wBg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDF4FD"/>
+      <stop offset="55%" stop-color="#F6FAFF"/>
+      <stop offset="100%" stop-color="#EAF7F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#wBg)"/>
+  <!-- Soft decorative blobs -->
+  <circle cx="210" cy="180" r="180" fill="#1769E0" fill-opacity="0.07"/>
+  <circle cx="1070" cy="540" r="210" fill="#22A55B" fill-opacity="0.09"/>
+  <!-- Digital workshop board -->
+  <rect x="220" y="130" width="840" height="440" rx="28" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="2"/>
+  <rect x="260" y="170" width="380" height="24" rx="12" fill="#E8F1FC"/>
+  <rect x="260" y="216" width="260" height="14" rx="7" fill="#DCE7F3"/>
+  <!-- Left AI & Pixel card -->
+  <rect x="260" y="260" width="350" height="250" rx="20" fill="#F3F7FB" stroke="#DCE7F3" stroke-width="1.5"/>
+  <rect x="292" y="294" width="36" height="36" rx="8" fill="#1769E0"/>
+  <rect x="336" y="294" width="36" height="36" rx="8" fill="#12B0E8"/>
+  <rect x="292" y="338" width="36" height="36" rx="8" fill="#12B0E8" opacity="0.6"/>
+  <rect x="336" y="338" width="36" height="36" rx="8" fill="#22A55B"/>
+  <rect x="292" y="400" width="250" height="14" rx="7" fill="#0B2545" opacity="0.16"/>
+  <rect x="292" y="428" width="190" height="12" rx="6" fill="#5A6B7D" opacity="0.22"/>
+  <rect x="292" y="456" width="120" height="26" rx="13" fill="#1769E0" opacity="0.18"/>
+  <!-- Right Eco leaf & collaboration -->
+  <rect x="646" y="260" width="374" height="250" rx="20" fill="#F0FAF4" stroke="#CBEAD8" stroke-width="1.5"/>
+  <path d="M833 305C882 325 912 372 908 422C904 456 875 480 833 485L833 305Z" fill="#22A55B"/>
+  <path d="M833 305C784 325 754 372 758 422C762 456 791 480 833 485L833 305Z" fill="#1769E0" opacity="0.88"/>
+  <line x1="833" y1="322" x2="833" y2="498" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <rect x="740" y="170" width="280" height="44" rx="22" fill="#0B2545"/>
+  <text x="880" y="198" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700">16:9 · Atölye / Workshop</text>
+  <!-- Caption bar -->
+  <rect x="350" y="608" width="580" height="48" rx="24" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="1.5"/>
+  <text x="640" y="638" text-anchor="middle" fill="#0B2545" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">DIGI-GREEN-YW · AI &amp; Yeşil Dönüşüm Atölyeleri</text>
+</svg>

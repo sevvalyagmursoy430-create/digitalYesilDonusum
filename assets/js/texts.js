@@ -140,10 +140,7 @@ const DATA = {
       'eu.logoSrc': 'assets/logos/eu-cofunded-tr.svg',
       'eu.disclaimer': "Avrupa Birliği tarafından ortak finanse edilmiştir. Ancak burada yer alan görüş ve düşünceler yalnızca yazar(lar)a aittir ve Avrupa Birliği'nin veya Türkiye Ulusal Ajansı'nın görüşlerini yansıtmayabilir. Avrupa Birliği veya hibeyi veren makam bunlardan sorumlu tutulamaz.",
 
-      'eco.on': 'Eko-Mod: Açık',
-      'eco.off': 'Eko-Mod: Kapalı',
-      'eco.footprintDefault': 'Düşük Karbonlu Web Tasarımı · ~0.18g CO₂ (~%70 daha az veri)',
-      'eco.footprintActive': 'Eko-Mod Aktif · Animasyonlar ve arka plan efektleri kapatıldı',
+
 
       'footer.legalBtn': 'KVKK/GDPR · Çerezsiz Tasarım & Açık Lisans',
       'legal.title': 'KVKK/GDPR, Çerez Politikası ve Açık Lisans Bildirimi',

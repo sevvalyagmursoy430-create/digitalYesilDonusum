@@ -147,18 +147,6 @@
     if (cEmail) cEmail.placeholder = dict['contact.emailPlaceholder'];
     if (cMsg) cMsg.placeholder = dict['contact.msgPlaceholder'];
 
-    // Eco-Mode Controls & Footer Carbon Note
-    const ecoBtn = document.getElementById('ecoToggleBtn');
-    const ecoLabel = document.getElementById('ecoBtnLabel');
-    const ecoFootprint = document.getElementById('ecoFootprintInfo');
-    if (ecoBtn && ecoLabel) {
-      ecoLabel.textContent = state.ecoMode ? dict['eco.on'] : dict['eco.off'];
-      ecoBtn.classList.toggle('is-on', state.ecoMode);
-      ecoBtn.setAttribute('aria-pressed', String(state.ecoMode));
-    }
-    if (ecoFootprint) {
-      ecoFootprint.textContent = state.ecoMode ? dict['eco.footprintActive'] : dict['eco.footprintDefault'];
-    }
 
     // Language Switch Active State
     const trBtn = document.getElementById('langTrBtn');

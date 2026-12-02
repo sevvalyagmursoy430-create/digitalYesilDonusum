@@ -20,8 +20,8 @@
 <body>
   <a class="visually-hidden-focusable skip-link" href="#mainContent" data-i18n="a11y.skip">İçeriğe atla</a>
 
-  <!-- Subtle Floating Pixel Accents (Disabled in Eco-Mode) -->
-  <div id="pixel-bg" class="eco-ambient position-fixed top-0 start-0 w-100 h-100 pe-none overflow-hidden" aria-hidden="true">
+  <!-- Subtle Floating Pixel Accents -->
+  <div id="pixel-bg" class="position-fixed top-0 start-0 w-100 h-100 pe-none overflow-hidden" aria-hidden="true">
     <span class="pixel-float pixel-dot-1" data-speed="0.04"></span>
     <span class="pixel-float pixel-dot-2" data-speed="-0.03"></span>
     <span class="pixel-float pixel-dot-3" data-speed="0.05"></span>
@@ -47,17 +47,6 @@
 
         <!-- Right Controls (Visible at all breakpoints) -->
         <div class="d-flex align-items-center gap-2 order-xl-3 ms-xl-3">
-          <button
-            id="ecoToggleBtn"
-            type="button"
-            class="btn btn-sm btn-eco rounded-pill d-inline-flex align-items-center gap-2"
-            aria-pressed="false"
-            title="Eco-Mode / Düşük Enerji Modu"
-          >
-            <span class="eco-dot" aria-hidden="true"></span>
-            <span id="ecoBtnLabel">Eko-Mod: Kapalı</span>
-          </button>
-
           <div class="lang-switch d-inline-flex align-items-center rounded-pill p-1" role="group" aria-label="Language Selector">
             <button id="langTrBtn" type="button" class="btn btn-sm lang-btn active" aria-pressed="true">TR</button>
             <button id="langEnBtn" type="button" class="btn btn-sm lang-btn" aria-pressed="false">EN</button>
@@ -111,7 +100,7 @@
           <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100" aria-hidden="true"></div>
 
           <!-- Pixel Corner Accent inside Hero -->
-          <div class="pixel-corner pixel-corner-hero eco-ambient d-none d-sm-grid" aria-hidden="true">
+          <div class="pixel-corner pixel-corner-hero d-none d-sm-grid" aria-hidden="true">
             <span class="bg-brand-cyan"></span>
             <span class="bg-brand-blue"></span>
             <span class="bg-brand-green"></span>
@@ -798,7 +787,7 @@
         </div>
         <div class="d-inline-flex align-items-center gap-2 text-mint fw-medium">
           <span class="status-dot-green" aria-hidden="true"></span>
-          <span id="ecoFootprintInfo">Düşük Karbonlu Web Tasarımı · ~0.18g CO₂ (~%70 daha az veri)</span>
+          <span data-i18n="footer.footprint">Düşük Karbonlu Web Tasarımı · ~0.18g CO₂ (~%70 daha az veri)</span>
         </div>
       </div>
     </div>

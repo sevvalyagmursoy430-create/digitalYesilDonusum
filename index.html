@@ -766,14 +766,16 @@
       </div>
     </section>
 
-    <!-- 10. GALLERY (Centered 3+2 Symmetry) -->
+    <!-- 10. CURATED EDITORIAL GALLERY -->
     <section id="gallery" class="section-pad">
       <div class="container-xl">
-        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
           <div>
-            <h2 class="section-heading mb-0" data-i18n="gallery.heading">Galeri</h2>
+            <h2 class="section-heading mb-0" data-i18n="gallery.heading">Fotoğraf Galerisi</h2>
             <div class="section-underline"></div>
-            <p class="text-muted-calm mt-3 mb-0" data-i18n="gallery.sub">Faaliyetlerimizden fotoğraflar.</p>
+            <p class="text-muted-calm mt-3 mb-0" data-i18n="gallery.sub">
+              Bremen hazırlık ziyaretinden ve proje faaliyetlerinden seçkin kareler; büyük görünüm ve açıklamalar için fotoğraflara tıklayın.
+            </p>
           </div>
           <div id="galleryTabs" class="d-flex flex-wrap gap-2"></div>
         </div>
@@ -943,16 +945,25 @@
     ↑
   </button>
 
-  <!-- BOOTSTRAP 5.3.9 MODAL: IMAGE LIGHTBOX -->
+  <!-- BOOTSTRAP 5.3.9 MODAL: ENHANCED IMAGE LIGHTBOX WITH PREV/NEXT -->
   <div class="modal fade" id="lightboxModal" tabindex="-1" aria-labelledby="lightboxCaption" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
       <div class="modal-content modal-dark border-0 rounded-4 overflow-hidden shadow-lg">
-        <div class="modal-header border-bottom border-white border-opacity-10">
-          <p id="lightboxCaption" class="modal-title small fw-semibold text-white mb-0"></p>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-header border-bottom border-white border-opacity-10 align-items-start gap-3">
+          <div>
+            <div id="lightboxMeta" class="small text-white-50 fw-semibold mb-1"></div>
+            <p id="lightboxCaption" class="modal-title small fw-semibold text-white mb-0"></p>
+          </div>
+          <button type="button" class="btn-close btn-close-white flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-3 p-sm-4 text-center bg-black bg-opacity-50">
+        <div class="modal-body p-3 p-sm-4 text-center bg-black bg-opacity-50 position-relative d-flex align-items-center justify-content-center gap-2 gap-sm-3">
+          <button id="lightboxPrevBtn" type="button" class="btn lightbox-nav-btn flex-shrink-0" aria-label="Önceki fotoğraf">
+            ←
+          </button>
           <img id="lightboxImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/%3E" alt="" class="img-fluid rounded-3 lightbox-img" />
+          <button id="lightboxNextBtn" type="button" class="btn lightbox-nav-btn flex-shrink-0" aria-label="Sonraki fotoğraf">
+            →
+          </button>
         </div>
       </div>
     </div>
@@ -976,7 +987,7 @@
             <span id="newsModalCat" class="badge rounded-pill badge-soft-blue"></span>
           </div>
           <h3 id="newsModalTitle" class="h4 fw-bold text-ink"></h3>
-          <p id="newsModalBody" class="text-body-calm lh-lg mb-0 mt-2"></p>
+          <div id="newsModalBody" class="text-body-calm lh-lg mt-2"></div>
         </div>
       </div>
     </div>

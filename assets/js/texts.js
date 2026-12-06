@@ -133,8 +133,8 @@ const DATA = {
       'meetings.colDoc': 'Belge',
       'meetings.reportSoon': 'Yakında',
 
-      'gallery.heading': 'Galeri',
-      'gallery.sub': 'Faaliyetlerimizden fotoğraflar.',
+      'gallery.heading': 'Fotoğraf Galerisi',
+      'gallery.sub': 'Bremen hazırlık ziyaretinden ve proje faaliyetlerinden seçkin kareler; büyük görünüm ve açıklamalar için fotoğraflara tıklayın.',
 
       'contact.heading': 'İletişim',
       'contact.sub': 'Proje hakkında bilgi almak için koordinatör kurumla iletişime geçebilirsiniz.',
@@ -299,8 +299,8 @@ const DATA = {
       'meetings.colDoc': 'Document',
       'meetings.reportSoon': 'Coming soon',
 
-      'gallery.heading': 'Gallery',
-      'gallery.sub': 'Photos from our activities.',
+      'gallery.heading': 'Photo Gallery',
+      'gallery.sub': 'Curated moments from the Bremen preparatory visit and project activities; click any photo for full view and details.',
 
       'contact.heading': 'Contact',
       'contact.sub': 'For more information about the project, please contact the coordinating organisation.',
@@ -767,10 +767,146 @@ const DATA = {
   ],
 
   galleryItems: [
-    { cat: 'preparatory', label: { tr: 'Hazırlık ziyareti · Bremen (26–28 Kas 2026)', en: 'Preparatory visit · Bremen (26–28 Nov 2026)' }, img: 'assets/img/gallery-prep-1.svg' },
-    { cat: 'preparatory', label: { tr: 'Hazırlık ziyareti · Kurum görüşmeleri', en: 'Preparatory visit · Host meetings' }, img: 'assets/img/gallery-prep-2.svg' },
-    { cat: 'main', label: { tr: 'Ana faaliyet · Uygulamalı AI atölyesi (1–5 Şub 2027)', en: 'Main activity · Hands-on AI workshop (1–5 Feb 2027)' }, img: 'assets/img/gallery-main-1.svg' },
-    { cat: 'main', label: { tr: 'Ana faaliyet · Yeşil dönüşüm oturumu', en: 'Main activity · Green transformation session' }, img: 'assets/img/gallery-main-2.svg' },
-    { cat: 'dissemination', label: { tr: 'Yaygınlaştırma · Samsun, Mardin & Brüksel', en: 'Dissemination · Samsun, Mardin & Brussels' }, img: 'assets/img/gallery-dissemination.svg' }
+    {
+      cat: 'preparatory',
+      chapter: { tr: '01 · İlk Gün Buluşması', en: '01 · First Day & Planning' },
+      date: { tr: '26 Kasım 2026', en: '26 November 2026' },
+      label: {
+        tr: 'İlk gün buluşması: heyet, ertesi günkü kurum görüşmelerine yönelik ön bilgilendirme ve planlama çalışması yaptı.',
+        en: 'First-day gathering: the delegation held a briefing and planning session ahead of institutional meetings.'
+      },
+      img: 'assets/img/gallery/prep-01.jpg'
+    },
+    {
+      cat: 'preparatory',
+      chapter: { tr: '01 · İlk Gün Buluşması', en: '01 · First Day & Planning' },
+      date: { tr: '26 Kasım 2026', en: '26 November 2026' },
+      label: {
+        tr: "Heyet, Bremen'in simgelerinden Bremen Mızıkacıları heykeli önünde.",
+        en: 'The project delegation in front of the iconic Bremen Town Musicians statue.'
+      },
+      img: 'assets/img/gallery/prep-02.jpg'
+    },
+    {
+      cat: 'preparatory',
+      chapter: { tr: '02 · ServiceBureau & Gewitterziegen', en: '02 · ServiceBureau & Gewitterziegen' },
+      date: { tr: '27 Kasım 2026', en: '27 November 2026' },
+      label: {
+        tr: "Gewitterziegen e.V.'nin toplantı odasında iki kurumla yapılan ortak görüşme.",
+        en: 'Joint meeting with ServiceBureau Jugendinformation and Gewitterziegen e.V. in Bremen.'
+      },
+      img: 'assets/img/gallery/prep-03.jpg'
+    },
+    {
+      cat: 'preparatory',
+      chapter: { tr: '02 · ServiceBureau & Gewitterziegen', en: '02 · ServiceBureau & Gewitterziegen' },
+      date: { tr: '27 Kasım 2026', en: '27 November 2026' },
+      label: {
+        tr: "Gewitterziegen e.V.'nin pedagojik yaklaşımının sunumu.",
+        en: 'Presentation of Gewitterziegen e.V.’s inclusive pedagogical approach.'
+      },
+      img: 'assets/img/gallery/prep-04.jpg'
+    },
+    {
+      cat: 'preparatory',
+      chapter: { tr: '02 · ServiceBureau & Gewitterziegen', en: '02 · ServiceBureau & Gewitterziegen' },
+      date: { tr: '27 Kasım 2026', en: '27 November 2026' },
+      label: {
+        tr: "ServiceBureau Jugendinformation'ın uluslararası gençlik çalışması sunumu.",
+        en: 'Presentation on international and digital youth work by ServiceBureau Jugendinformation.'
+      },
+      img: 'assets/img/gallery/prep-05.jpg'
+    },
+    {
+      cat: 'preparatory',
+      chapter: { tr: '03 · JUS Jugendhilfe', en: '03 · JUS Jugendhilfe' },
+      date: { tr: '27 Kasım 2026', en: '27 November 2026' },
+      label: {
+        tr: 'JUS ziyareti: kurumun sürdürülebilirlik atölyeleri ve Klimanetz Vahr çalışmaları tanıtıldı.',
+        en: 'Visit to JUS Jugendhilfe und Soziale Arbeit gGmbH: sustainability workshops and Klimanetz Vahr initiatives.'
+      },
+      img: 'assets/img/gallery/prep-06.jpg'
+    },
+    {
+      cat: 'preparatory',
+      chapter: { tr: '03 · JUS Jugendhilfe', en: '03 · JUS Jugendhilfe' },
+      date: { tr: '27 Kasım 2026', en: '27 November 2026' },
+      label: {
+        tr: 'Kurum yetkilisi, hibe kapsamında yürütülen atölye çalışmalarını anlattı.',
+        en: 'Host representative presenting community sustainability workshops funded by local grants.'
+      },
+      img: 'assets/img/gallery/prep-07.jpg'
+    },
+    {
+      cat: 'preparatory',
+      chapter: { tr: '03 · JUS Jugendhilfe', en: '03 · JUS Jugendhilfe' },
+      date: { tr: '27 Kasım 2026', en: '27 November 2026' },
+      label: {
+        tr: 'Şubat 2027 ana faaliyeti için ortak oturum fikirleri görüşüldü.',
+        en: 'Collaborative planning of joint workshop sessions for the February 2027 main activity.'
+      },
+      img: 'assets/img/gallery/prep-08.jpg'
+    },
+    {
+      cat: 'preparatory',
+      chapter: { tr: '04 · Sertifika Takdimi', en: '04 · Certificate Ceremony' },
+      date: { tr: '27 Kasım 2026', en: '27 November 2026' },
+      label: {
+        tr: 'Dr. Gökhan Demirdöken (FusionLearnX) sertifikasını aldı.',
+        en: 'Dr. Gökhan Demirdöken (FusionLearnX) receiving his participation certificate.'
+      },
+      img: 'assets/img/gallery/prep-09.jpg'
+    },
+    {
+      cat: 'preparatory',
+      chapter: { tr: '04 · Sertifika Takdimi', en: '04 · Certificate Ceremony' },
+      date: { tr: '27 Kasım 2026', en: '27 November 2026' },
+      label: {
+        tr: 'Öğr. Gör. Zuhal Kardeşler ve Öğr. Gör. Müberra Genç (Samsun Üniversitesi) sertifikalarını aldı.',
+        en: 'Lecturer Zuhal Kardeşler and Lecturer Müberra Genç (Samsun University) receiving their certificates.'
+      },
+      img: 'assets/img/gallery/prep-10.jpg'
+    },
+    {
+      cat: 'preparatory',
+      chapter: { tr: '04 · Sertifika Takdimi', en: '04 · Certificate Ceremony' },
+      date: { tr: '27 Kasım 2026', en: '27 November 2026' },
+      label: {
+        tr: 'Öğr. Gör. Hanife Yeşilyurt (Mardin Artuklu Üniversitesi) sertifikasını aldı.',
+        en: 'Lecturer Hanife Yeşilyurt (Mardin Artuklu University) receiving her participation certificate.'
+      },
+      img: 'assets/img/gallery/prep-11.jpg'
+    },
+    {
+      cat: 'preparatory',
+      chapter: { tr: '04 · Sertifika Takdimi', en: '04 · Certificate Ceremony' },
+      date: { tr: '27 Kasım 2026', en: '27 November 2026' },
+      label: {
+        tr: 'İlker Makine (Tekno-Family) sertifikasını aldı.',
+        en: 'İlker Makine (Tekno-Family) receiving his participation certificate.'
+      },
+      img: 'assets/img/gallery/prep-12.jpg'
+    },
+    {
+      cat: 'main',
+      chapter: { tr: 'Ana Faaliyet · Bremen', en: 'Main Activity · Bremen' },
+      date: { tr: '1–5 Şubat 2027', en: '1–5 February 2027' },
+      label: { tr: 'Ana faaliyet · Uygulamalı AI atölyesi (1–5 Şub 2027)', en: 'Main activity · Hands-on AI workshop (1–5 Feb 2027)' },
+      img: 'assets/img/gallery-main-1.svg'
+    },
+    {
+      cat: 'main',
+      chapter: { tr: 'Ana Faaliyet · Bremen', en: 'Main Activity · Bremen' },
+      date: { tr: '1–5 Şubat 2027', en: '1–5 February 2027' },
+      label: { tr: 'Ana faaliyet · Yeşil dönüşüm oturumu', en: 'Main activity · Green transformation session' },
+      img: 'assets/img/gallery-main-2.svg'
+    },
+    {
+      cat: 'dissemination',
+      chapter: { tr: 'Yaygınlaştırma', en: 'Dissemination' },
+      date: { tr: 'Mart–Ağustos 2027', en: 'March–August 2027' },
+      label: { tr: 'Yaygınlaştırma · Samsun, Mardin & Brüksel', en: 'Dissemination · Samsun, Mardin & Brussels' },
+      img: 'assets/img/gallery-dissemination.svg'
+    }
   ]
 };

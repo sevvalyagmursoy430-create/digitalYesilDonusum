@@ -12,7 +12,9 @@
     activeToolboxCat: 'all',
     activeNewsCat: 'all',
     newsQuery: '',
-    activeGalleryTab: 'all',
+    activeGalleryTab: 'preparatory',
+    lightboxList: [],
+    lightboxIndex: -1,
     calYear: 2026,
     calMonth: 10 // 0-indexed: 10 = November 2026
   };
@@ -506,12 +508,43 @@
     `).join('');
   }
 
-  function openLightbox(src, caption) {
+  function renderLightboxItem() {
+    const item = state.lightboxList[state.lightboxIndex];
+    if (!item) return;
     const img = document.getElementById('lightboxImg');
-    img.src = src;
-    img.alt = caption;
-    document.getElementById('lightboxCaption').textContent = caption;
+    img.src = item.src;
+    img.alt = item.caption;
+    document.getElementById('lightboxCaption').textContent = item.caption;
+
+    const metaEl = document.getElementById('lightboxMeta');
+    const prevBtn = document.getElementById('lightboxPrevBtn');
+    const nextBtn = document.getElementById('lightboxNextBtn');
+    const hasMulti = state.lightboxList.length > 1;
+    if (metaEl) {
+      metaEl.textContent = hasMulti
+        ? `${state.lightboxIndex + 1} / ${state.lightboxList.length}${item.meta ? ' · ' + item.meta : ''}`
+        : (item.meta || '');
+    }
+    if (prevBtn) prevBtn.classList.toggle('d-none', !hasMulti);
+    if (nextBtn) nextBtn.classList.toggle('d-none', !hasMulti);
+  }
+
+  function openLightbox(src, caption, list = null, index = 0) {
+    if (Array.isArray(list) && list.length > 0) {
+      state.lightboxList = list;
+      state.lightboxIndex = Math.max(0, Math.min(index, list.length - 1));
+    } else {
+      state.lightboxList = [{ src, caption, meta: '' }];
+      state.lightboxIndex = 0;
+    }
+    renderLightboxItem();
     lightboxModal.show();
+  }
+
+  function stepLightbox(delta) {
+    if (state.lightboxList.length <= 1) return;
+    state.lightboxIndex = (state.lightboxIndex + delta + state.lightboxList.length) % state.lightboxList.length;
+    renderLightboxItem();
   }
 
   function openNewsDetail(itemId) {
@@ -774,11 +807,12 @@
   }
 
   function renderGallery() {
+    const prepCount = DATA.galleryItems.filter((g) => g.cat === 'preparatory').length;
     const tabs = [
-      { key: 'all', label: state.lang === 'tr' ? 'Tümü' : 'All' },
-      { key: 'preparatory', label: state.lang === 'tr' ? 'Hazırlık ziyareti' : 'Preparatory visit' },
+      { key: 'preparatory', label: state.lang === 'tr' ? `Hazırlık ziyareti (${prepCount})` : `Preparatory visit (${prepCount})` },
+      { key: 'all', label: state.lang === 'tr' ? `Tümü (${DATA.galleryItems.length})` : `All (${DATA.galleryItems.length})` },
       { key: 'main', label: state.lang === 'tr' ? 'Ana faaliyet' : 'Main activity' },
-      { key: 'dissemination', label: state.lang === 'tr' ? 'Yaygınlaştırma' : 'Dissemination' },
+      { key: 'dissemination', label: state.lang === 'tr' ? 'Yaygınlaştırma' : 'Dissemination' }
     ];
 
     renderFilterPills(
@@ -796,37 +830,50 @@
       ? DATA.galleryItems
       : DATA.galleryItems.filter((g) => g.cat === state.activeGalleryTab);
 
+    const lightboxPayload = items.map((item) => ({
+      src: item.img,
+      caption: item.label[state.lang],
+      meta: `${item.chapter[state.lang]} · ${item.date[state.lang]}`
+    }));
+
     const grid = document.getElementById('galleryGrid');
     grid.innerHTML = items.map((item, idx) => {
       const cap = item.label[state.lang];
+      const chapter = item.chapter[state.lang];
+      const dateStr = item.date[state.lang];
       return `
         <div class="col">
-          <div
-            class="zoom-card soft-card ratio ratio-1x1 rounded-4 overflow-hidden cursor-pointer position-relative"
+          <article
+            class="gallery-card zoom-card cursor-pointer"
             role="button"
             tabindex="0"
             data-gallery-idx="${idx}"
             aria-label="${escapeHtml(cap)}"
           >
-            <img src="${escapeHtml(item.img)}" alt="${escapeHtml(cap)}" class="w-100 h-100 object-fit-cover" />
-            <div class="zoom-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-2 p-3 text-center">
-              <span class="zoom-circle shadow">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-                </svg>
-              </span>
-              <span class="badge rounded-pill bg-brand-navy bg-opacity-75 text-white px-3 py-2 text-wrap">${escapeHtml(cap)}</span>
+            <div class="gallery-photo-frame">
+              <img src="${escapeHtml(item.img)}" alt="${escapeHtml(cap)}" loading="lazy" />
+              <span class="gallery-chapter-pill">${escapeHtml(chapter)}</span>
+              <span class="gallery-date-tag">${escapeHtml(dateStr)}</span>
+              <div class="zoom-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                <span class="zoom-circle shadow">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                  </svg>
+                </span>
+              </div>
             </div>
-          </div>
+            <div class="gallery-caption-body">
+              <p class="small text-body-calm lh-base mb-0">${escapeHtml(cap)}</p>
+            </div>
+          </article>
         </div>
       `;
     }).join('');
 
     grid.querySelectorAll('[data-gallery-idx]').forEach((card) => {
       const idx = Number(card.getAttribute('data-gallery-idx'));
-      const item = items[idx];
       const openFn = () => {
-        openLightbox(item.img, item.label[state.lang]);
+        openLightbox(lightboxPayload[idx].src, lightboxPayload[idx].caption, lightboxPayload, idx);
       };
       card.addEventListener('click', openFn);
       card.addEventListener('keydown', (e) => {
@@ -959,7 +1006,20 @@
       renderCalendar();
     });
 
-    // Static Lightbox Triggers (About & Contact Images)
+    // Lightbox Prev / Next Navigation + Keyboard Arrows
+    const lbPrev = document.getElementById('lightboxPrevBtn');
+    const lbNext = document.getElementById('lightboxNextBtn');
+    const lbModalEl = document.getElementById('lightboxModal');
+    if (lbPrev) lbPrev.addEventListener('click', () => stepLightbox(-1));
+    if (lbNext) lbNext.addEventListener('click', () => stepLightbox(1));
+    if (lbModalEl) {
+      lbModalEl.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+    }
+
+    // Static Lightbox Triggers (About Image)
     document.querySelectorAll('[data-lightbox-key]').forEach((card) => {
       const openStaticLightbox = () => {
         const key = card.getAttribute('data-lightbox-key');

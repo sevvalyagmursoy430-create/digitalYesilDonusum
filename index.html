@@ -16,6 +16,15 @@
   <link rel="stylesheet" href="assets/css/bootstrap-5.3.9-dist/css/bootstrap.min.css" />
   <!-- Project Custom CSS3 -->
   <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('digigreen_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="is-preloading">
   <!-- 0. CIRCULAR ENERGY PRELOADER (DIGITAL + SUSTAINABLE + GREEN TRANSFORMATION) -->
@@ -25,42 +34,42 @@
       <svg class="preloader-svg" viewBox="0 0 132 132" fill="none">
         <defs>
           <linearGradient id="preTealArc" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0F6B7A" />
-            <stop offset="55%" stop-color="#2A7B5B" />
-            <stop offset="100%" stop-color="#C2883A" stop-opacity="0.2" />
+            <stop offset="0%" stop-color="#146C94" />
+            <stop offset="55%" stop-color="#168A66" />
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.3" />
           </linearGradient>
           <linearGradient id="preGreenArc" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2A7B5B" />
-            <stop offset="70%" stop-color="#0F6B7A" stop-opacity="0.7" />
-            <stop offset="100%" stop-color="#2A7B5B" stop-opacity="0" />
+            <stop offset="0%" stop-color="#168A66" />
+            <stop offset="70%" stop-color="#1794A6" stop-opacity="0.75" />
+            <stop offset="100%" stop-color="#168A66" stop-opacity="0" />
           </linearGradient>
         </defs>
         <!-- Subtle circular energy track -->
-        <circle cx="66" cy="66" r="56" stroke="#162B24" stroke-opacity="0.08" stroke-width="2" />
-        <circle cx="66" cy="66" r="42" stroke="#162B24" stroke-opacity="0.07" stroke-width="1.5" stroke-dasharray="4 5" />
+        <circle cx="66" cy="66" r="56" stroke="currentColor" stroke-opacity="0.11" stroke-width="2" />
+        <circle cx="66" cy="66" r="42" stroke="currentColor" stroke-opacity="0.09" stroke-width="1.5" stroke-dasharray="4 5" />
 
         <!-- Outer rotating digital energy stream + orbital nodes -->
         <g class="orbit-ring-outer">
           <circle cx="66" cy="66" r="56" stroke="url(#preTealArc)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="145 210" />
-          <circle cx="66" cy="10" r="4.5" fill="#0F6B7A" />
-          <circle cx="114.5" cy="94" r="3.5" fill="#C2883A" />
+          <circle cx="66" cy="10" r="4.5" fill="#146C94" />
+          <circle cx="114.5" cy="94" r="3.5" fill="#C5872A" />
         </g>
 
         <!-- Inner counter-rotating sustainable green energy stream -->
         <g class="orbit-ring-inner">
           <circle cx="66" cy="66" r="42" stroke="url(#preGreenArc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="110 155" />
-          <circle cx="24" cy="66" r="3.5" fill="#2A7B5B" />
+          <circle cx="24" cy="66" r="3.5" fill="#168A66" />
         </g>
 
         <!-- Central pulsing Digital-Leaf Core -->
         <g class="orbit-leaf-core">
-          <circle cx="66" cy="66" r="24" fill="#FFFFFF" fill-opacity="0.92" stroke="#2A7B5B" stroke-opacity="0.18" stroke-width="1.5" />
+          <circle class="preloader-core-disk" cx="66" cy="66" r="24" fill="#FFFFFF" fill-opacity="0.94" stroke="#168A66" stroke-opacity="0.22" stroke-width="1.5" />
           <!-- Organic botanical leaf + digital circuit vein -->
-          <path d="M55 74C55 61 63 54 77 53C76 66 70 76 58 76C56.5 76 55.6 75.2 55 74Z" fill="#2A7B5B" fill-opacity="0.16" stroke="#2A7B5B" stroke-width="2" stroke-linejoin="round" />
-          <path d="M55 75L71 59" stroke="#0F6B7A" stroke-width="2" stroke-linecap="round" />
-          <circle cx="71" cy="59" r="2.2" fill="#0F6B7A" />
-          <rect x="57" y="61" width="3.5" height="3.5" rx="0.8" fill="#0F6B7A" />
-          <rect x="64" y="69" width="3.5" height="3.5" rx="0.8" fill="#C2883A" />
+          <path d="M55 74C55 61 63 54 77 53C76 66 70 76 58 76C56.5 76 55.6 75.2 55 74Z" fill="#168A66" fill-opacity="0.18" stroke="#168A66" stroke-width="2" stroke-linejoin="round" />
+          <path d="M55 75L71 59" stroke="#146C94" stroke-width="2" stroke-linecap="round" />
+          <circle cx="71" cy="59" r="2.2" fill="#146C94" />
+          <rect x="57" y="61" width="3.5" height="3.5" rx="0.8" fill="#146C94" />
+          <rect x="64" y="69" width="3.5" height="3.5" rx="0.8" fill="#C5872A" />
         </g>
       </svg>
     </div>
@@ -82,8 +91,25 @@
           <img id="navEuLogoImg" src="assets/logos/ab-logo.png" alt="Avrupa Birliği tarafından ortak finanse edilmiştir" />
         </a>
 
-        <!-- Right Corner Controls: Language Switch + Mobile Toggler + Project Logo (Far Right) -->
-        <div class="nav-right-group d-flex align-items-center gap-2 gap-xl-3 order-2 order-xl-3">
+        <!-- Right Corner Controls: Theme Toggle + Language Switch + Mobile Toggler + Project Logo (Far Right) -->
+        <div class="nav-right-group d-flex align-items-center gap-1 gap-sm-2 order-2 order-xl-3">
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="btn theme-toggle-btn"
+            aria-pressed="false"
+            aria-label="Karanlık Mod"
+            title="Karanlık Mod"
+          >
+            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+
           <div class="lang-switch d-inline-flex align-items-center rounded-pill p-1" role="group" aria-label="Language Selector">
             <button id="langTrBtn" type="button" class="btn btn-sm lang-btn active" aria-pressed="true">TR</button>
             <button id="langEnBtn" type="button" class="btn btn-sm lang-btn" aria-pressed="false">EN</button>
@@ -505,47 +531,47 @@
           <div class="row g-4 align-items-center">
             <div class="col-12 col-lg-7">
               <div class="soft-card rounded-4 p-2 p-sm-3">
-                <svg viewBox="0 0 640 270" class="w-100 h-auto d-block" role="img" aria-label="Samsun Mardin Bremen Brussels route map">
-                  <rect x="0" y="0" width="640" height="270" rx="14" fill="#FAF8F2" />
+                <svg viewBox="0 0 640 270" class="w-100 h-auto d-block route-map-svg" role="img" aria-label="Samsun Mardin Bremen Brussels route map">
+                  <rect class="route-map-bg" x="0" y="0" width="640" height="270" rx="14" fill="#F6FAFC" />
                   <!-- Subtle coordinate grid -->
-                  <g stroke="#E5EDE7" stroke-width="1">
+                  <g class="route-map-grid" stroke="#DFECF2" stroke-width="1">
                     <path d="M0 68H640M0 135H640M0 202H640" />
                     <path d="M160 0V270M320 0V270M480 0V270" />
                   </g>
                   <!-- Stylized soft continent silhouette -->
-                  <path d="M75 65 Q 190 38 335 72 T 580 148 L 580 235 Q 370 220 120 185 Z" fill="#E7F0EA" opacity="0.82" />
+                  <path class="route-map-land" d="M75 65 Q 190 38 335 72 T 580 148 L 580 235 Q 370 220 120 185 Z" fill="#E3F0F5" opacity="0.85" />
 
                   <!-- Corridor Paths -->
-                  <path d="M 150 82 Q 235 58 310 116" fill="none" stroke="#0F6B7A" stroke-width="2.2" stroke-dasharray="6 4" />
-                  <path d="M 310 116 Q 410 132 486 150" fill="none" stroke="#2A7B5B" stroke-width="2.2" />
-                  <path d="M 486 150 Q 528 175 554 204" fill="none" stroke="#C2883A" stroke-width="2.2" />
+                  <path d="M 150 82 Q 235 58 310 116" fill="none" stroke="#146C94" stroke-width="2.2" stroke-dasharray="6 4" />
+                  <path d="M 310 116 Q 410 132 486 150" fill="none" stroke="#168A66" stroke-width="2.2" />
+                  <path d="M 486 150 Q 528 175 554 204" fill="none" stroke="#C5872A" stroke-width="2.2" />
 
                   <!-- Node 1: Bremen -->
                   <g class="route-node" data-city="bremen" transform="translate(150, 82)" role="button" tabindex="0" aria-label="Bremen">
-                    <circle class="node-halo" r="20" fill="#0F6B7A" fill-opacity="0.16" />
-                    <circle class="node-core" r="8.5" fill="#0F6B7A" stroke="#FFFFFF" stroke-width="2.5" />
-                    <text id="svgCityBremen" x="0" y="-24" text-anchor="middle" font-size="12" font-weight="700" fill="#162B24">Bremen (DE)</text>
+                    <circle class="node-halo" r="20" fill="#146C94" fill-opacity="0.18" />
+                    <circle class="node-core" r="8.5" fill="#146C94" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svgCityBremen" class="route-map-label" x="0" y="-24" text-anchor="middle" font-size="12" font-weight="700" fill="#0F243D">Bremen (DE)</text>
                   </g>
 
                   <!-- Node 2: Brussels -->
                   <g class="route-node" data-city="brussels" transform="translate(310, 116)" role="button" tabindex="0" aria-label="Brussels">
-                    <circle class="node-halo" r="19" fill="#2C8C82" fill-opacity="0.18" />
-                    <circle class="node-core" r="8" fill="#2C8C82" stroke="#FFFFFF" stroke-width="2.5" />
-                    <text id="svgCityBrussels" x="0" y="-23" text-anchor="middle" font-size="12" font-weight="700" fill="#162B24">Brüksel (BE)</text>
+                    <circle class="node-halo" r="19" fill="#1794A6" fill-opacity="0.19" />
+                    <circle class="node-core" r="8" fill="#1794A6" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svgCityBrussels" class="route-map-label" x="0" y="-23" text-anchor="middle" font-size="12" font-weight="700" fill="#0F243D">Brüksel (BE)</text>
                   </g>
 
                   <!-- Node 3: Samsun -->
                   <g class="route-node" data-city="samsun" transform="translate(486, 150)" role="button" tabindex="0" aria-label="Samsun">
-                    <circle class="node-halo" r="21" fill="#2A7B5B" fill-opacity="0.18" />
-                    <circle class="node-core" r="9" fill="#2A7B5B" stroke="#FFFFFF" stroke-width="2.5" />
-                    <text id="svgCitySamsun" x="0" y="-25" text-anchor="middle" font-size="12" font-weight="700" fill="#162B24">Samsun (TR)</text>
+                    <circle class="node-halo" r="21" fill="#168A66" fill-opacity="0.19" />
+                    <circle class="node-core" r="9" fill="#168A66" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svgCitySamsun" class="route-map-label" x="0" y="-25" text-anchor="middle" font-size="12" font-weight="700" fill="#0F243D">Samsun (TR)</text>
                   </g>
 
                   <!-- Node 4: Mardin -->
                   <g class="route-node" data-city="mardin" transform="translate(554, 204)" role="button" tabindex="0" aria-label="Mardin">
-                    <circle class="node-halo" r="18" fill="#C2883A" fill-opacity="0.18" />
-                    <circle class="node-core" r="8" fill="#C2883A" stroke="#FFFFFF" stroke-width="2.5" />
-                    <text id="svgCityMardin" x="-14" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#162B24">Mardin (TR)</text>
+                    <circle class="node-halo" r="18" fill="#C5872A" fill-opacity="0.2" />
+                    <circle class="node-core" r="8" fill="#C5872A" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svgCityMardin" class="route-map-label" x="-14" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#0F243D">Mardin (TR)</text>
                   </g>
                 </svg>
               </div>

@@ -7,6 +7,7 @@
 
   const state = {
     lang: 'tr',
+    theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
     activeCity: 'bremen',
     activeTeamInst: 'all',
     activeToolboxCat: 'all',
@@ -81,7 +82,7 @@
       return;
     }
 
-    const minDelay = 650;
+    const minDelay = 5000;
     const startTs = performance.now();
     const finishWhenReady = () => {
       const elapsed = performance.now() - startTs;
@@ -95,7 +96,35 @@
       window.addEventListener('load', finishWhenReady, { once: true });
     }
     // Failsafe so slow external iframes or fonts can never block page reveal
-    setTimeout(hidePreloader, 1800);
+    setTimeout(hidePreloader, 5800);
+  }
+
+  /**
+   * Apply light or midnight-navy dark theme and synchronize navbar toggle state.
+   * @param {'light'|'dark'} theme
+   */
+  function applyTheme(theme) {
+    state.theme = theme === 'dark' ? 'dark' : 'light';
+    if (state.theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    try {
+      localStorage.setItem('digigreen_theme', state.theme);
+    } catch (e) {}
+    syncThemeToggleA11y();
+  }
+
+  function syncThemeToggleA11y() {
+    const btn = document.getElementById('themeToggleBtn');
+    if (!btn) return;
+    const dict = DATA.i18n[state.lang];
+    const isDark = state.theme === 'dark';
+    const label = isDark ? dict['theme.toLight'] : dict['theme.toDark'];
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
   }
 
   /**
@@ -204,6 +233,7 @@
       enBtn.classList.toggle('active', state.lang === 'en');
       enBtn.setAttribute('aria-pressed', String(state.lang === 'en'));
     }
+    syncThemeToggleA11y();
   }
 
   /**
@@ -951,6 +981,13 @@
   }
 
   function bindEventListeners() {
+    const themeBtn = document.getElementById('themeToggleBtn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+    }
+
     document.getElementById('langTrBtn').addEventListener('click', () => {
       state.lang = 'tr';
       renderAll();

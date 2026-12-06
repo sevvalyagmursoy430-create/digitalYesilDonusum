@@ -353,40 +353,42 @@
 
       return `
         <div class="col">
-          <article class="team-person-card h-100 d-flex flex-column">
-            <div class="team-portrait-box" tabindex="0">
-              <img
-                src="${escapeHtml(imgSrc)}"
-                onerror="this.onerror=null;this.src='${fallbackUri}'"
-                alt="${escapeHtml(displayName)}"
-                class="team-portrait-img"
-                loading="lazy"
-              />
-              <div class="team-hover-overlay">
-                <a
-                  href="mailto:${escapeHtml(m.email)}"
-                  class="team-action-btn"
-                  title="${escapeHtml(m.email)}"
-                  aria-label="${escapeHtml(displayName)} - ${escapeHtml(dict['team.mailLabel'])}"
-                >
-                  ${mailIconSvg}
-                  <span>${escapeHtml(dict['team.mailLabel'])}</span>
-                </a>
-                <a
-                  href="${escapeHtml(m.profileUrl)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="team-action-btn action-profile"
-                  title="${escapeHtml(profileLabel)}"
-                  aria-label="${escapeHtml(displayName)} - ${escapeHtml(profileLabel)}"
-                >
-                  ${profileIcon}
-                  <span>${escapeHtml(profileLabel)} ↗</span>
-                </a>
+          <article class="team-person-card h-100 d-flex flex-column text-center">
+            <div class="team-avatar-stage">
+              <div class="team-avatar-ring" tabindex="0">
+                <div class="team-avatar-inner">
+                  <img
+                    src="${escapeHtml(imgSrc)}"
+                    onerror="this.onerror=null;this.src='${fallbackUri}'"
+                    alt="${escapeHtml(displayName)}"
+                    class="team-portrait-img"
+                    loading="lazy"
+                  />
+                  <div class="team-hover-overlay">
+                    <a
+                      href="mailto:${escapeHtml(m.email)}"
+                      class="team-circle-action"
+                      title="${escapeHtml(m.email)}"
+                      aria-label="${escapeHtml(displayName)} - ${escapeHtml(dict['team.mailLabel'])}"
+                    >
+                      ${mailIconSvg}
+                    </a>
+                    <a
+                      href="${escapeHtml(m.profileUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="team-circle-action action-profile"
+                      title="${escapeHtml(profileLabel)}"
+                      aria-label="${escapeHtml(displayName)} - ${escapeHtml(profileLabel)}"
+                    >
+                      ${profileIcon}
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="p-3 p-sm-4 d-flex flex-column justify-content-between flex-grow-1 gap-3">
+            <div class="px-4 pt-3 pb-4 d-flex flex-column justify-content-between flex-grow-1 gap-3">
               <div>
                 <span class="badge rounded-pill ${m.tone === 'green' ? 'badge-soft-green' : 'badge-soft-blue'} px-3 py-1 mb-2">
                   ${escapeHtml(m.role[state.lang])}
@@ -395,16 +397,27 @@
                 <p class="small text-muted-calm mb-0">${escapeHtml(m.institutionLabel)}</p>
               </div>
 
-              <div class="pt-2 border-top d-flex align-items-center justify-content-between gap-2">
-                <span class="small text-muted-calm text-truncate" title="${escapeHtml(m.email)}">${escapeHtml(m.email)}</span>
-                <div class="d-inline-flex align-items-center gap-1 flex-shrink-0">
-                  <a href="mailto:${escapeHtml(m.email)}" class="team-quick-icon" title="${escapeHtml(m.email)}" aria-label="${escapeHtml(displayName)} ${escapeHtml(dict['team.mailLabel'])}">
-                    ${mailIconSvg}
-                  </a>
-                  <a href="${escapeHtml(m.profileUrl)}" target="_blank" rel="noopener noreferrer" class="team-quick-icon" title="${escapeHtml(profileLabel)}" aria-label="${escapeHtml(displayName)} ${escapeHtml(profileLabel)}">
-                    ${profileIcon}
-                  </a>
-                </div>
+              <div class="pt-3 border-top d-flex flex-wrap align-items-center justify-content-center gap-2">
+                <a
+                  href="mailto:${escapeHtml(m.email)}"
+                  class="team-link-pill pill-green"
+                  title="${escapeHtml(m.email)}"
+                  aria-label="${escapeHtml(displayName)} ${escapeHtml(dict['team.mailLabel'])}"
+                >
+                  ${mailIconSvg}
+                  <span>${escapeHtml(dict['team.mailLabel'])}</span>
+                </a>
+                <a
+                  href="${escapeHtml(m.profileUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="team-link-pill"
+                  title="${escapeHtml(profileLabel)}"
+                  aria-label="${escapeHtml(displayName)} ${escapeHtml(profileLabel)}"
+                >
+                  ${profileIcon}
+                  <span>${escapeHtml(profileLabel)} ↗</span>
+                </a>
               </div>
             </div>
           </article>

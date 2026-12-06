@@ -56,7 +56,7 @@
   }
 
   /**
-   * Circular Energy Preloader graceful exit lifecycle (with reduced-motion & failsafe).
+   * Circular Energy Preloader graceful ~5-second lifecycle (with failsafe).
    */
   function initPreloader() {
     const preloader = document.getElementById('sitePreloader');
@@ -76,12 +76,6 @@
       }, 600);
     };
 
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
-      hidePreloader();
-      return;
-    }
-
     const minDelay = 5000;
     const startTs = performance.now();
     const finishWhenReady = () => {
@@ -95,8 +89,8 @@
     } else {
       window.addEventListener('load', finishWhenReady, { once: true });
     }
-    // Failsafe so slow external iframes or fonts can never block page reveal
-    setTimeout(hidePreloader, 5800);
+    // Failsafe so slow external iframes or fonts can never block page reveal beyond ~5.6s
+    setTimeout(hidePreloader, 5600);
   }
 
   /**

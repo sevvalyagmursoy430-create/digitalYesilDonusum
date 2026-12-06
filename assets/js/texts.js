@@ -97,16 +97,12 @@ const DATA = {
       'team.companyLabel': 'Kurum Sayfası',
 
       'activities.heading': 'Faaliyetler',
-      'activities.sub': 'Proje hazırlık, uygulama ve yaygınlaştırma olmak üzere üç aşamada ilerliyor.',
+      'activities.sub': 'Proje hazırlık, uygulama ve yaygınlaştırma olmak üzere dört planlı aşamada ilerliyor.',
       'activities.methodsTitle': 'Öğrenme yöntemleri',
-      'milestones.heading': 'Tarihlerde Nerelere Gidilecek ve Neler Yapılacak?',
+      'activities.methodsSub': 'Uygulamalı, katılımcı ve yansıtıcı öğrenme yaklaşımı',
 
-      'results.heading': 'Kazanımlar ve çıktılar',
-      'results.outputsNote': 'Proje sunumları ve raporları hazırlandıkça açık lisansla bu bölüme eklenecektir.',
-      'results.outputsPanelTitle': 'Proje Çıktıları ve Açık Eğitim Kaynakları',
-      'results.outputsLicenseBadge': 'Açık Lisans · CC BY 4.0',
-      'results.outputsSoon': 'Yakında',
-      'results.platformLink': 'Erasmus+ Proje Sonuçları Platformu ↗',
+      'results.heading': 'Kazanımlar',
+      'results.outputsNote': 'Bremen hareketliliği ve yerel yaygınlaştırma faaliyetleriyle gençlik çalışanlarının edineceği temel yetkinlikler ve etik yapay zekâ uygulamaları.',
       'toolbox.kicker': 'Etkileşimli Rehber',
       'toolbox.title': 'Gençlik Çalışanları İçin Etik & Çevre Dostu AI Araç Kutusu',
 
@@ -276,16 +272,12 @@ const DATA = {
       'team.companyLabel': 'Company Site',
 
       'activities.heading': 'Activities',
-      'activities.sub': 'The project runs in three phases: preparation, implementation and dissemination.',
+      'activities.sub': 'The project progresses through four structured stages from preparation to dissemination.',
       'activities.methodsTitle': 'Learning methods',
-      'milestones.heading': 'Where Will We Go & What Will Happen on Key Dates?',
+      'activities.methodsSub': 'Hands-on, participatory and reflective learning approach',
 
-      'results.heading': 'Results and outputs',
-      'results.outputsNote': 'Project presentations and reports will be added here under open licences as they become available.',
-      'results.outputsPanelTitle': 'Project Outputs & Open Educational Resources',
-      'results.outputsLicenseBadge': 'Open Licence · CC BY 4.0',
-      'results.outputsSoon': 'Coming soon',
-      'results.platformLink': 'Erasmus+ Project Results Platform ↗',
+      'results.heading': 'Results',
+      'results.outputsNote': 'Core competencies and ethical AI practices gained by youth workers through the Bremen mobility and local dissemination activities.',
       'toolbox.kicker': 'Interactive Guide',
       'toolbox.title': 'Ethical & Eco-Friendly AI Toolbox for Youth Workers',
 
@@ -579,63 +571,40 @@ const DATA = {
 
   timelinePhases: [
     {
-      num: '1',
+      num: '01',
       period: { tr: 'Eylül – Ekim 2026', en: 'September – October 2026' },
       title: { tr: 'Başlangıç ve planlama', en: 'Kick-off and planning' },
+      place: { tr: 'Çevrim İçi & Ortak Kurumlar', en: 'Online & Partner Sites' },
+      meta: { tr: '5 Ortak Kurum', en: '5 Partner Institutions' },
       desc: { tr: 'Ortaklık protokolü imzalandı, ortak çalışma alanı kuruldu, çevrim içi toplantılarla görevler paylaşıldı.', en: 'The partnership protocol was signed, a shared workspace was set up and tasks were agreed in online meetings.' },
       status: 'completed'
     },
     {
-      num: '2',
+      num: '02',
       period: { tr: '26 – 28 Kasım 2026', en: '26 – 28 November 2026' },
       title: { tr: 'Hazırlık ziyareti · Bremen', en: 'Preparatory visit · Bremen' },
-      desc: { tr: 'Ortak kurum temsilcileri Bremen’de bir araya geldi, ziyaret edilecek kurumlarla görüştü ve ana faaliyetin programını netleştirdi.', en: 'Partner representatives met in Bremen, talked to the host organisations and finalised the programme of the main activity.' },
+      place: { tr: 'Bremen, Almanya', en: 'Bremen, Germany' },
+      meta: { tr: 'A1 · 7 Kişi', en: 'A1 · 7 People' },
+      desc: { tr: 'Ortak kurum temsilcileri Bremen’de bir araya geldi, ziyaret edilecek gençlik kuruluşlarıyla görüştü ve ana faaliyetin programını netleştirdi.', en: 'Partner representatives met in Bremen, talked to the host youth organisations and finalised the programme of the main activity.' },
       status: 'completed'
     },
     {
-      num: '3',
+      num: '03',
       period: { tr: '1 – 5 Şubat 2027', en: '1 – 5 February 2027' },
       title: { tr: 'Mesleki gelişim faaliyeti · Bremen', en: 'Professional development activity · Bremen' },
+      place: { tr: 'Bremen (STK, Üni, Şirket)', en: 'Bremen (NGO, Uni, Co.)' },
+      meta: { tr: 'A2 · 14 Katılımcı', en: 'A2 · 14 Participants' },
       desc: { tr: '14 katılımcı beş gün boyunca uzman sunumları, kurum ziyaretleri, uygulamalı atölyeler, mikro öğretim ve yansıtma oturumlarına katılır.', en: 'Over five days, 14 participants take part in expert talks, field visits, hands-on workshops, micro-teaching and reflection sessions.' },
       status: 'upcoming'
     },
     {
-      num: '4',
+      num: '04',
       period: { tr: 'Mart – Ağustos 2027', en: 'March – August 2027' },
       title: { tr: 'Yaygınlaştırma ve değerlendirme', en: 'Dissemination and evaluation' },
-      desc: { tr: 'Ortak kurumlarda atölyeler, çevrim içi webinar ve yerel paydaş toplantıları düzenlenir. Proje nihai değerlendirmeyle kapanır.', en: 'Workshops at partner organisations, an online webinar and meetings with local stakeholders are held. The project closes with a final evaluation.' },
-      status: 'planned'
-    }
-  ],
-
-  milestones0104: [
-    {
-      code: '01',
-      date: { tr: 'Eyl–Ekim 2026', en: 'Sept–Oct 2026' },
-      place: { tr: 'Çevrim İçi & Kurumlar', en: 'Online & Partner Sites' },
-      meta: { tr: '5 Ortak Kurum', en: '5 Partner Institutions' },
-      desc: { tr: 'Protokol imzası, dijital çalışma alanı ve görev dağılımı yapılır.', en: 'Protocol signing, shared workspace setup, and task allocation.' }
-    },
-    {
-      code: '02',
-      date: { tr: '26–28 Kas 2026', en: '26–28 Nov 2026' },
-      place: { tr: 'Bremen, Almanya', en: 'Bremen, Germany' },
-      meta: { tr: 'A1 · 7 Kişi (6 Katılımcı)', en: 'A1 · 7 People (6 Funded)' },
-      desc: { tr: 'Hazırlık ziyareti: ev sahibi kurumlarla görüşmeler ve program netleşmesi.', en: 'Preparatory visit: meetings with host organisations and finalising programme.' }
-    },
-    {
-      code: '03',
-      date: { tr: '1–5 Şub 2027', en: '1–5 Feb 2027' },
-      place: { tr: 'Bremen (STK, Üni, Şirket)', en: 'Bremen (NGO, Uni, Co.)' },
-      meta: { tr: 'A2 · 14 Kişi (TR, BE, DE)', en: 'A2 · 14 People (TR, BE, DE)' },
-      desc: { tr: '14 katılımcıyla uzman sunumları, kurum ziyaretleri, atölyeler ve mikro öğretim.', en: '14 participants: expert talks, site visits, hands-on workshops & micro-teaching.' }
-    },
-    {
-      code: '04',
-      date: { tr: 'Mart–Ağu 2027', en: 'Mar–Aug 2027' },
       place: { tr: 'Samsun, Mardin, Brüksel', en: 'Samsun, Mardin, Brussels' },
       meta: { tr: 'Yerel & Çevrim İçi', en: 'Local & Online' },
-      desc: { tr: 'Yerel atölyeler, webinar, paydaş toplantıları ve kapanış.', en: 'Local workshops, webinar, stakeholder meetings & closing.' }
+      desc: { tr: 'Ortak kurumlarda atölyeler, çevrim içi webinar ve yerel paydaş toplantıları düzenlenir. Proje nihai değerlendirmeyle kapanır.', en: 'Workshops at partner organisations, an online webinar and meetings with local stakeholders are held. The project closes with a final evaluation.' },
+      status: 'planned'
     }
   ],
 
@@ -649,12 +618,6 @@ const DATA = {
     { title: { tr: 'İyi uygulamalar', en: 'Good practice' }, desc: { tr: "Bremen'deki kurumlardan edinilen deneyimler kısa notlar ve sunumlarla paylaşılır.", en: 'Lessons from the Bremen organisations are shared in short notes and presentations.' }, tag: 'Bremen' },
     { title: { tr: 'Atölyeler', en: 'Workshops' }, desc: { tr: "Samsun, Mardin ve Brüksel'de akademisyen, gençlik çalışanı ve öğrencilere yönelik atölyeler düzenlenir.", en: 'Workshops in Samsun, Mardin and Brussels for academics, youth workers and students.' }, tag: 'Dissemination' },
     { title: { tr: 'Belgeler', en: 'Certificates' }, desc: { tr: 'Katılımcılar Europass Mobility belgesi, isteyenler Youthpass alır.', en: 'Participants receive Europass Mobility documents, and a Youthpass on request.' }, tag: 'Europass / Youthpass' }
-  ],
-
-  projectOutputs: [
-    { type: 'PDF / Slides', title: { tr: 'Bremen İyi Uygulama Sunumları', en: 'Bremen Good Practice Presentations' }, desc: { tr: 'Ana faaliyet sonrası açık erişime açılacak sunum dosyaları.', en: 'Slide decks to be published open-access after the main activity.' } },
-    { type: 'Briefs', title: { tr: 'Etik & Yeşil AI Uygulama Notları', en: 'Ethical & Green AI Practice Notes' }, desc: { tr: 'Gençlik çalışanları için kısa rehberler ve kontrol listeleri.', en: 'Short practical guides and checklists for youth workers.' } },
-    { type: 'Report', title: { tr: 'Nihai Değerlendirme ve Yaygınlaştırma Raporu', en: 'Final Evaluation & Dissemination Report' }, desc: { tr: 'Ağustos 2027 kapanış değerlendirmesiyle yayımlanır.', en: 'Published upon August 2027 project closing evaluation.' } }
   ],
 
   aiToolbox: [

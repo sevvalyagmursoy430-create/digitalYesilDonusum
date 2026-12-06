@@ -427,20 +427,35 @@
   }
 
   function renderActivities() {
+    const pinIconSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
     const tlContainer = document.getElementById('timelineItemsContainer');
     tlContainer.innerHTML = DATA.timelinePhases.map((phase, idx) => {
       const alignRight = idx % 2 === 1;
+      const phaseTone = phase.status === 'completed'
+        ? 'phase-done'
+        : phase.status === 'planned'
+          ? 'phase-planned'
+          : '';
       return `
         <div class="timeline-row ${alignRight ? 'flex-md-row-reverse' : ''}">
           <div class="timeline-card-col">
-            <div class="soft-card rounded-4 p-4">
+            <article class="soft-card timeline-phase-card ${phaseTone} rounded-4 p-4">
               <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                <span class="small fw-bolder text-brand-blue">${escapeHtml(phase.period[state.lang])}</span>
+                <span class="small fw-bold text-accent-blue">${escapeHtml(phase.period[state.lang])}</span>
                 ${statusBadgeHtml(phase.status)}
               </div>
-              <h4 class="h6 fw-bolder text-brand-navy mb-2">${escapeHtml(phase.title[state.lang])}</h4>
-              <p class="small text-brand-slate lh-base mb-0">${escapeHtml(phase.desc[state.lang])}</p>
-            </div>
+              <h3 class="h6 fw-bold text-ink mb-2">${escapeHtml(phase.title[state.lang])}</h3>
+              <p class="small text-muted-calm lh-base mb-3">${escapeHtml(phase.desc[state.lang])}</p>
+              <div class="pt-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span class="small fw-semibold text-ink d-inline-flex align-items-center gap-1">
+                  ${pinIconSvg}
+                  <span>${escapeHtml(phase.place[state.lang])}</span>
+                </span>
+                <span class="badge rounded-pill ${phase.status === 'completed' ? 'badge-soft-green' : 'badge-soft-blue'} px-2 py-1">
+                  ${escapeHtml(phase.meta[state.lang])}
+                </span>
+              </div>
+            </article>
           </div>
           <div class="timeline-badge">${escapeHtml(phase.num)}</div>
           <div class="timeline-spacer-col"></div>
@@ -448,28 +463,12 @@
       `;
     }).join('');
 
-    const msGrid = document.getElementById('milestonesGrid');
-    msGrid.innerHTML = DATA.milestones0104.map((m) => `
-      <div class="col">
-        <div class="soft-card milestone-card h-100 rounded-4 p-4 d-flex flex-column justify-content-between">
-          <div>
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-              <span class="fs-4 fw-bolder text-brand-blue opacity-75">${escapeHtml(m.code)}</span>
-              <span class="badge rounded-pill badge-soft-green px-2 py-1">${escapeHtml(m.date[state.lang])}</span>
-            </div>
-            <h4 class="h6 fw-bolder text-brand-navy mb-2">${escapeHtml(m.place[state.lang])}</h4>
-            <p class="small text-brand-slate lh-base mb-3">${escapeHtml(m.desc[state.lang])}</p>
-          </div>
-          <div class="pt-2 border-top small fw-semibold text-brand-blue">
-            ${escapeHtml(m.meta[state.lang])}
-          </div>
-        </div>
-      </div>
-    `).join('');
-
     const methodsEl = document.getElementById('learningMethodsList');
     methodsEl.innerHTML = DATA.learningMethods[state.lang].map((item) => `
-      <span class="badge rounded-3 bg-white border text-brand-navy fw-semibold px-3 py-2">${escapeHtml(item)}</span>
+      <span class="method-chip">
+        <span class="method-chip-dot" aria-hidden="true"></span>
+        <span>${escapeHtml(item)}</span>
+      </span>
     `).join('');
   }
 
@@ -479,42 +478,11 @@
       <div class="col">
         <div class="soft-card h-100 rounded-4 p-4">
           <span class="badge rounded-pill badge-soft-blue px-3 py-1 mb-2">${escapeHtml(r.tag)}</span>
-          <h3 class="h6 fw-bold text-brand-navy mb-2">${escapeHtml(r.title[state.lang])}</h3>
-          <p class="small text-brand-slate lh-base mb-0">${escapeHtml(r.desc[state.lang])}</p>
+          <h3 class="h6 fw-bold text-ink mb-2">${escapeHtml(r.title[state.lang])}</h3>
+          <p class="small text-muted-calm lh-base mb-0">${escapeHtml(r.desc[state.lang])}</p>
         </div>
       </div>
     `).join('');
-
-    // Outputs & Open Educational Resources Panel (Symmetric 3 Columns)
-    const dict = DATA.i18n[state.lang];
-    const outputsPanel = document.getElementById('outputsPanel');
-    outputsPanel.innerHTML = `
-      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <h3 class="h5 fw-bold text-brand-navy mb-0">${escapeHtml(dict['results.outputsPanelTitle'])}</h3>
-          <span class="badge rounded-pill badge-soft-green px-3 py-1">${escapeHtml(dict['results.outputsLicenseBadge'])}</span>
-        </div>
-        <a href="https://erasmus-plus.ec.europa.eu/projects" target="_blank" rel="noopener noreferrer" class="small fw-bold text-brand-blue text-decoration-none">
-          ${escapeHtml(dict['results.platformLink'])}
-        </a>
-      </div>
-      <div class="row g-3 row-cols-1 row-cols-md-3">
-        ${DATA.projectOutputs.map((out) => `
-          <div class="col">
-            <div class="output-item h-100 rounded-3 p-3 d-flex flex-column justify-content-between">
-              <div>
-                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                  <span class="badge rounded-pill badge-soft-cyan">${escapeHtml(out.type)}</span>
-                  <span class="badge rounded-pill badge-soft-slate">${escapeHtml(dict['results.outputsSoon'])}</span>
-                </div>
-                <h4 class="small fw-bolder text-brand-navy mb-1">${escapeHtml(out.title[state.lang])}</h4>
-                <p class="small text-brand-slate mb-0">${escapeHtml(out.desc[state.lang])}</p>
-              </div>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `;
 
     // Interactive AI Toolbox Filter & Grid
     const toolboxCats = [

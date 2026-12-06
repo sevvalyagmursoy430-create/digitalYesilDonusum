@@ -114,6 +114,9 @@ const DATA = {
       'news.catLabel': 'Kategoriler',
       'news.readMore': 'Detayı görüntüle →',
       'news.empty': 'Aramanızla eşleşen haber bulunamadı.',
+      'socialNews.title': 'Sosyal Medya Haberleri',
+      'socialNews.sub': 'Sosyal medya haberlerine gitmek için bağlantıları ayrı ayrı açabilirsiniz.',
+      'socialNews.cta': 'Habere Git ↗',
 
       'cal.done': 'Yapılan / Gerçekleşen',
       'cal.todo': 'Yapılacak / Planlanan',
@@ -277,6 +280,9 @@ const DATA = {
       'news.catLabel': 'Categories',
       'news.readMore': 'Read details →',
       'news.empty': 'No matching news items found.',
+      'socialNews.title': 'Social Media News',
+      'socialNews.sub': 'Click each link below to open our social media and institutional news separately.',
+      'socialNews.cta': 'Open ↗',
 
       'cal.done': 'Completed / Past',
       'cal.todo': 'Upcoming / Planned',
@@ -632,6 +638,44 @@ const DATA = {
     { cat: 'presentation', catLabel: { tr: 'Sunum', en: 'Presentation' }, name: { tr: 'Görsel & Mikro Öğretim Akış Planlayıcı', en: 'Visual & Micro-Teaching Flow Planner' }, tip: { tr: 'Bremen sonrası yerel atölyeler için modüler sunum ve yansıtma şablonları.', en: 'Modular slide and reflection templates for post-Bremen local workshops.' } }
   ],
 
+  socialNews: [
+    {
+      platform: 'web',
+      title: { tr: 'Samsun Üniversitesi · Basın Haberi', en: 'Samsun University · Press Release' },
+      handle: 'samsun.edu.tr',
+      desc: { tr: 'Bremen hazırlık ziyareti resmi haberi', en: 'Official Bremen preparatory visit report' },
+      url: 'https://samsun.edu.tr/haber/universitemiz-koordinatorlugunde-yurutulen-dijital-ve-yesil-donusum-projesinin-hazirlik-ziyareti-bremende-gerceklestirildi/'
+    },
+    {
+      platform: 'instagram',
+      title: { tr: 'Instagram · Samsun Üniversitesi', en: 'Instagram · Samsun University' },
+      handle: '@samsun.univ',
+      desc: { tr: 'Proje ve hazırlık ziyareti paylaşımları', en: 'Project & preparatory visit posts' },
+      url: 'https://www.instagram.com/samsun.univ/'
+    },
+    {
+      platform: 'linkedin',
+      title: { tr: 'LinkedIn · Samsun Üniversitesi', en: 'LinkedIn · Samsun University' },
+      handle: 'Samsun Üniversitesi',
+      desc: { tr: 'Erasmus+ KA153 ortaklık duyuruları', en: 'Erasmus+ KA153 partnership updates' },
+      url: 'https://www.linkedin.com/school/samsununiversitesi/'
+    },
+    {
+      platform: 'x',
+      title: { tr: 'X · Samsun Üniversitesi', en: 'X · Samsun University' },
+      handle: '@samsun_univ',
+      desc: { tr: 'Güncel proje akışı ve duyurular', en: 'Live project updates and announcements' },
+      url: 'https://x.com/samsun_univ'
+    },
+    {
+      platform: 'instagram',
+      title: { tr: 'Instagram · Tekno-Family', en: 'Instagram · Tekno-Family' },
+      handle: '@tekno.family.off',
+      desc: { tr: 'Belçika ortağı gençlik ve AI haberleri', en: 'Belgian partner youth & AI highlights' },
+      url: 'https://www.instagram.com/tekno.family.off/'
+    }
+  ],
+
   newsItems: [
     {
       id: 'bremen-prep-2026',
@@ -641,16 +685,16 @@ const DATA = {
       category: 'preparatory',
       catLabel: { tr: 'Hazırlık ziyareti', en: 'Preparatory visit' },
       place: { tr: 'Bremen, Almanya', en: 'Bremen, Germany' },
-      img: 'assets/img/news-bremen-prep.svg',
+      img: 'assets/img/gallery/prep-03.jpg',
       tr: {
-        title: "Bremen'de hazırlık ziyareti",
-        summary: "Ortak kurum temsilcileri 26–28 Kasım'da Bremen'de bir araya geldi. Ana faaliyette ziyaret edilecek kurumlarla görüşüldü ve programın son hâli birlikte planlandı.",
-        body: "26–28 Kasım 2026 tarihlerinde Bremen'de gerçekleştirilen hazırlık ziyaretinde ortak kurum temsilcileri bir araya gelerek 1–5 Şubat 2027 mesleki gelişim faaliyeti kapsamında ziyaret edilecek STK, üniversite ve kurumlarla görüşmeler yaptı. Günlük atölye akışı, mikro öğretim oturumları ve yansıtma yöntemleri ortaklaşa netleştirildi."
+        title: "DIGI-GREEN-YW Hazırlık Ziyareti Bremen'de Gerçekleştirildi",
+        summary: "26–28 Kasım 2026 tarihlerinde Almanya'nın Bremen şehrinde FusionLearnX ev sahipliğinde yapılan hazırlık ziyaretinde üç gençlik kuruluşuyla görüşülerek 1–5 Şubat 2027 ana faaliyet programı planlandı.",
+        body: "Samsun Üniversitesi koordinatörlüğünde yürütülen Erasmus+ KA153 Gençlik Çalışanlarının Hareketliliği projesi “Gençlik Çalışmalarında Dijital ve Yeşil Dönüşüm için Yapay Zekâ (DIGI-GREEN-YW)” (Proje No: 2026-1-TR01-KA153-YOU-000396463) kapsamında hazırlık ziyareti, 26–28 Kasım 2026 tarihlerinde Almanya'nın Bremen şehrinde gerçekleştirilmiştir.\n\nZiyarete Samsun Üniversitesi'ni temsilen proje koordinatörleri Öğr. Gör. Zuhal Kardeşler ve Öğr. Gör. Müberra Genç, Ondokuz Mayıs Üniversitesi'ni temsilen Prof. Dr. Emrah Ekmekçi, Mardin Artuklu Üniversitesi'ni temsilen Öğr. Gör. Hanife Yeşilyurt ve Tekno-Family kurumunu temsilen İlker Makine katılmıştır. Ziyarete, projenin kolaylaştırıcı ortağı Dr. Gökhan Demirdöken'in kurumu FusionLearnX ev sahipliği yapmıştır.\n\nZiyaret kapsamında Bremen'de gençlik alanında çalışan üç kuruluşla görüşmeler yapılmıştır: uluslararası gençlik çalışması ve dijital gençlik çalışmaları yürüten ServiceBureau Jugendinformation, genç kız ve kadınlara yönelik kapsayıcı çalışmalar yapan Gewitterziegen e.V. ve sürdürülebilirlik alanında yerel halk ve gençlerle atölyeler düzenleyen JUS Jugendhilfe und Soziale Arbeit gGmbH. Kurumlar kendi faaliyet alanlarını tanıtmış ve iyi uygulamalarını paylaşmışlardır.\n\nGörüşmeler sonucunda, 1–5 Şubat 2027 tarihlerinde Bremen'de yapılacak ana faaliyet için somut iş birliği adımları belirlenmiş, gençlerle yürütülen çalışmaların yerinde gözlemleneceği günlük etkinlikler ve sürdürülebilirlik temalı uygulamalı bir atölye planlamaları yapılmıştır. Ortaklar ayrıca ileride birlikte geliştirilebilecek yeni proje fikirlerini değerlendirmiş olup, ziyaret, katılımcılara sertifikalarının takdim edildiği proje akşam yemeğiyle sona ermiştir.\n\nProje ortakları olarak, programın hazırlanmasında ve ziyaretin başarıyla gerçekleşmesinde büyük emeği bulunan kolaylaştırıcı ortak FusionLearnX'e, kurucusu Dr. Gökhan Demirdöken'e ve proje katılımcılarına kurumlarını tanıtan merkezlere teşekkür ederiz."
       },
       en: {
-        title: 'Preparatory visit in Bremen',
-        summary: 'Partner representatives met in Bremen on 26–28 November. They met the organisations to be visited during the main activity and finalised the programme together.',
-        body: 'During the preparatory visit in Bremen on 26–28 November 2026, partner representatives met host organisations, universities and civil society actors for the 1–5 February 2027 activity, finalising the schedule, field visits, hands-on workshops and reflection sessions.'
+        title: 'DIGI-GREEN-YW Preparatory Visit Held in Bremen',
+        summary: 'Hosted by FusionLearnX in Bremen on 26–28 November 2026, partner representatives met three local youth organisations and finalised the 1–5 February 2027 main activity programme.',
+        body: 'Within the scope of the Erasmus+ KA153 Mobility of Youth Workers project “AI for Digital and Green Transformation in Youth Work (DIGI-GREEN-YW)” (Project No: 2026-1-TR01-KA153-YOU-000396463), coordinated by Samsun University, the preparatory visit took place in Bremen, Germany, on 26–28 November 2026.\n\nThe visit was attended by project coordinators Lecturer Zuhal Kardeşler and Lecturer Müberra Genç representing Samsun University, Prof. Dr. Emrah Ekmekçi representing Ondokuz Mayıs University, Lecturer Hanife Yeşilyurt representing Mardin Artuklu University, and İlker Makine representing Tekno-Family. The visit was hosted by FusionLearnX, the facilitating partner founded by Dr. Gökhan Demirdöken.\n\nDuring the visit, meetings were held with three Bremen-based youth organisations: ServiceBureau Jugendinformation, specialising in international and digital youth work; Gewitterziegen e.V., advancing inclusive initiatives for girls and young women; and JUS Jugendhilfe und Soziale Arbeit gGmbH, organising sustainability workshops for local communities and youth. Each organisation presented its activities and shared good practices.\n\nAs a result of these meetings, concrete collaboration steps were established for the main mobility activity scheduled for 1–5 February 2027 in Bremen, including field observations of youth work and a hands-on sustainability workshop. Partners also discussed future joint project ideas, concluding the visit with a project dinner and certificate ceremony.\n\nAs project partners, we thank facilitating partner FusionLearnX, its founder Dr. Gökhan Demirdöken, and all host centres in Bremen for their dedication and hospitality.'
       }
     },
     {

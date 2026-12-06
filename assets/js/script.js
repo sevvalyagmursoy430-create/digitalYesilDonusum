@@ -7,7 +7,6 @@
 
   const state = {
     lang: 'tr',
-    ecoMode: false,
     activeCity: 'bremen',
     activeTeamInst: 'all',
     activeToolboxCat: 'all',
@@ -19,7 +18,6 @@
   };
 
   let lightboxModal;
-  let videoModal;
   let newsDetailModal;
 
   /**
@@ -43,13 +41,13 @@
    * @returns {string}
    */
   function makeAvatarDataUri(initials, tone) {
-    const bg = tone === 'green' ? '#E2F6EB' : '#DCEAFF';
-    const fg = tone === 'green' ? '#0E7A45' : '#0B2545';
-    const accent = tone === 'green' ? '#22A55B' : '#1769E0';
+    const bg = tone === 'green' ? '#E6F7EF' : '#EAF2FF';
+    const fg = tone === 'green' ? '#0D6B43' : '#10243C';
+    const accent = tone === 'green' ? '#169B62' : '#1D63DC';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">` +
       `<rect width="160" height="160" fill="${bg}"/>` +
-      `<circle cx="132" cy="28" r="18" fill="${accent}" opacity="0.18"/>` +
-      `<text x="80" y="92" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="46" font-weight="800" fill="${fg}">${escapeHtml(initials)}</text>` +
+      `<circle cx="132" cy="28" r="18" fill="${accent}" opacity="0.16"/>` +
+      `<text x="80" y="92" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-size="44" font-weight="800" fill="${fg}">${escapeHtml(initials)}</text>` +
       `</svg>`;
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   }
@@ -103,7 +101,7 @@
 
   /**
    * Synchronize all static [data-i18n] nodes, SVG map labels, EU footer emblem,
-   * form placeholders, and language/eco-mode button states.
+   * form placeholders, and language button states.
    */
   function renderI18n() {
     const dict = DATA.i18n[state.lang];
@@ -127,7 +125,11 @@
       if (el && dict[key]) el.textContent = dict[key];
     });
 
-    // EU Footer Emblem + Mandatory Disclaimer
+    // EU Navbar & Footer Emblem + Mandatory Disclaimer
+    const navEuImg = document.getElementById('navEuLogoImg');
+    if (navEuImg) {
+      navEuImg.alt = dict['eu.logoText'];
+    }
     const euImg = document.getElementById('euFooterImg');
     if (euImg) {
       euImg.src = dict['eu.logoSrc'];
@@ -146,7 +148,6 @@
     if (cName) cName.placeholder = dict['contact.namePlaceholder'];
     if (cEmail) cEmail.placeholder = dict['contact.emailPlaceholder'];
     if (cMsg) cMsg.placeholder = dict['contact.msgPlaceholder'];
-
 
     // Language Switch Active State
     const trBtn = document.getElementById('langTrBtn');
@@ -342,31 +343,28 @@
     const resGrid = document.getElementById('resultsCardsGrid');
     resGrid.innerHTML = DATA.results.map((r) => `
       <div class="col">
-        <div class="soft-card h-100 rounded-4 p-4 position-relative">
-          <div class="pixel-corner" aria-hidden="true">
-            <span class="bg-brand-cyan"></span><span class="bg-brand-green"></span>
-          </div>
+        <div class="soft-card h-100 rounded-4 p-4">
           <span class="badge rounded-pill badge-soft-blue px-3 py-1 mb-2">${escapeHtml(r.tag)}</span>
-          <h3 class="h6 fw-bolder text-brand-navy mb-2">${escapeHtml(r.title[state.lang])}</h3>
+          <h3 class="h6 fw-bold text-brand-navy mb-2">${escapeHtml(r.title[state.lang])}</h3>
           <p class="small text-brand-slate lh-base mb-0">${escapeHtml(r.desc[state.lang])}</p>
         </div>
       </div>
     `).join('');
 
-    // Outputs & Open Educational Resources Panel
+    // Outputs & Open Educational Resources Panel (Symmetric 3 Columns)
     const dict = DATA.i18n[state.lang];
     const outputsPanel = document.getElementById('outputsPanel');
     outputsPanel.innerHTML = `
       <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <h3 class="h5 fw-bolder text-brand-navy mb-0">${escapeHtml(dict['results.outputsPanelTitle'])}</h3>
+          <h3 class="h5 fw-bold text-brand-navy mb-0">${escapeHtml(dict['results.outputsPanelTitle'])}</h3>
           <span class="badge rounded-pill badge-soft-green px-3 py-1">${escapeHtml(dict['results.outputsLicenseBadge'])}</span>
         </div>
         <a href="https://erasmus-plus.ec.europa.eu/projects" target="_blank" rel="noopener noreferrer" class="small fw-bold text-brand-blue text-decoration-none">
           ${escapeHtml(dict['results.platformLink'])}
         </a>
       </div>
-      <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-xl-4">
+      <div class="row g-3 row-cols-1 row-cols-md-3">
         ${DATA.projectOutputs.map((out) => `
           <div class="col">
             <div class="output-item h-100 rounded-3 p-3 d-flex flex-column justify-content-between">
@@ -654,7 +652,6 @@
       { key: 'preparatory', label: state.lang === 'tr' ? 'Hazırlık ziyareti' : 'Preparatory visit' },
       { key: 'main', label: state.lang === 'tr' ? 'Ana faaliyet' : 'Main activity' },
       { key: 'dissemination', label: state.lang === 'tr' ? 'Yaygınlaştırma' : 'Dissemination' },
-      { key: 'video', label: 'Video' }
     ];
 
     renderFilterPills(
@@ -702,11 +699,7 @@
       const idx = Number(card.getAttribute('data-gallery-idx'));
       const item = items[idx];
       const openFn = () => {
-        if (item.isVideo) {
-          videoModal.show();
-        } else {
-          openLightbox(item.img, item.label[state.lang]);
-        }
+        openLightbox(item.img, item.label[state.lang]);
       };
       card.addEventListener('click', openFn);
       card.addEventListener('keydown', (e) => {
@@ -764,24 +757,23 @@
       });
     }
 
-    // Back-to-top visibility + subtle floating pixel parallax
+    // Fixed header elevation + back-to-top visibility on scroll
+    const siteHeader = document.getElementById('siteHeader');
     const backBtn = document.getElementById('backToTopBtn');
     if (backBtn) {
       backBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: state.ecoMode ? 'auto' : 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
 
-    window.addEventListener('scroll', () => {
+    const handleScroll = () => {
       const y = window.scrollY || 0;
+      if (siteHeader) siteHeader.classList.toggle('is-scrolled', y > 12);
       if (backBtn) backBtn.classList.toggle('d-none', y < 420);
+    };
 
-      if (state.ecoMode) return;
-      document.querySelectorAll('.pixel-float').forEach((el) => {
-        const sp = parseFloat(el.getAttribute('data-speed') || '0.03');
-        el.style.transform = `translateY(${Math.round(y * sp)}px)`;
-      });
-    }, { passive: true });
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
   }
 
   function bindEventListeners() {
@@ -793,12 +785,6 @@
     document.getElementById('langEnBtn').addEventListener('click', () => {
       state.lang = 'en';
       renderAll();
-    });
-
-    document.getElementById('ecoToggleBtn').addEventListener('click', () => {
-      state.ecoMode = !state.ecoMode;
-      document.body.classList.toggle('eco-mode', state.ecoMode);
-      renderI18n();
     });
 
     // Interactive SVG Route Map nodes (click, hover, keyboard Enter/Space)
@@ -910,7 +896,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     lightboxModal = new bootstrap.Modal(document.getElementById('lightboxModal'));
-    videoModal = new bootstrap.Modal(document.getElementById('videoModal'));
     newsDetailModal = new bootstrap.Modal(document.getElementById('newsDetailModal'));
 
     setupScrollNavigation();

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" fill="none" role="img" aria-label="Samsun Üniversitesi">
-  <circle cx="26" cy="28" r="20" fill="#0B2E59"/>
-  <circle cx="26" cy="28" r="16.5" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.45"/>
-  <path d="M18 32C21 29 24 29 26 31C28 29 31 29 34 32V24C31 22 28 22 26 24C24 22 21 22 18 24V32Z" fill="#FFFFFF" opacity="0.92"/>
-  <path d="M26 16L28.5 20.5H23.5L26 16Z" fill="#12B0E8"/>
-  <text x="56" y="25" fill="#0B2E59" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="800">Samsun</text>
-  <text x="56" y="42" fill="#1769E0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="600">Üniversitesi</text>
-</svg>

@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    DIGI-GREEN-YW · Bilingual Content & Structured Project Data (TR / EN)
    All text updates from Web_Sitesi_Metinleri_TR_EN.docx should be made here.
    ========================================================================== */
@@ -28,7 +28,6 @@ const DATA = {
       'hero.card2Desc': 'Çevreye duyarlı dijital alışkanlıklar ve düşük karbonlu uygulamalar.',
       'hero.card3Title': 'Avrupa Ortaklığı',
       'hero.card3Desc': 'Samsun, Mardin, Bremen ve Brüksel hattında 5 kurumla ortak öğrenme.',
-      'hero.ctaVideo': 'Kısa Tanıtım Videosu',
       'hero.ctaAbout': 'Projeyi tanıyın',
       'hero.ctaActivities': 'Faaliyetler',
 
@@ -82,7 +81,7 @@ const DATA = {
       'milestones.heading': 'Tarihlerde Nerelere Gidilecek ve Neler Yapılacak?',
 
       'results.heading': 'Kazanımlar ve çıktılar',
-      'results.outputsNote': 'Proje çıktıları (sunumlar, videolar, raporlar) hazırlandıkça açık lisansla bu bölüme eklenecektir.',
+      'results.outputsNote': 'Proje sunumları ve raporları hazırlandıkça açık lisansla bu bölüme eklenecektir.',
       'results.outputsPanelTitle': 'Proje Çıktıları ve Açık Eğitim Kaynakları',
       'results.outputsLicenseBadge': 'Açık Lisans · CC BY 4.0',
       'results.outputsSoon': 'Yakında',
@@ -114,7 +113,7 @@ const DATA = {
       'meetings.reportSoon': 'Yakında',
 
       'gallery.heading': 'Galeri',
-      'gallery.sub': 'Faaliyetlerimizden fotoğraf ve videolar.',
+      'gallery.sub': 'Faaliyetlerimizden fotoğraflar.',
 
       'contact.heading': 'İletişim',
       'contact.sub': 'Proje hakkında bilgi almak için koordinatör kurumla iletişime geçebilirsiniz.',
@@ -124,7 +123,7 @@ const DATA = {
       'contact.copyBtn': 'Etiketi Kopyala',
       'contact.copied': 'Kopyalandı',
       'contact.followUs': 'Bizi takip edin',
-      'contact.socialSoon': 'Instagram · LinkedIn · YouTube (Yakında)',
+      'contact.socialSoon': 'Instagram · LinkedIn (Yakında)',
       'contact.visualCaption': 'Samsun Kampüs ve Bremen görünümü (16:10)',
       'contact.formTitle': 'Hızlı Mesaj Gönder',
       'contact.namePlaceholder': 'Ad Soyad',
@@ -137,11 +136,10 @@ const DATA = {
       'contact.formSuccess': 'Mesaj taslağınız doğrulandı! Resmi proje e-postası tanımlandığında doğrudan gönderime hazır olacaktır.',
 
       'eu.logoText': 'Avrupa Birliği tarafından ortak finanse edilmiştir',
-      'eu.logoSrc': 'assets/logos/eu-cofunded-tr.svg',
+      'eu.logoSrc': 'assets/logos/ab-logo.jpg',
       'eu.disclaimer': "Avrupa Birliği tarafından ortak finanse edilmiştir. Ancak burada yer alan görüş ve düşünceler yalnızca yazar(lar)a aittir ve Avrupa Birliği'nin veya Türkiye Ulusal Ajansı'nın görüşlerini yansıtmayabilir. Avrupa Birliği veya hibeyi veren makam bunlardan sorumlu tutulamaz.",
 
-
-
+      'footer.footprint': 'Düşük Karbonlu Web Tasarımı · ~0.18g CO₂ (~%70 daha az veri)',
       'footer.legalBtn': 'KVKK/GDPR · Çerezsiz Tasarım & Açık Lisans',
       'legal.title': 'KVKK/GDPR, Çerez Politikası ve Açık Lisans Bildirimi',
       'legal.kvkkTitle': 'KVKK & GDPR (Katılımcı Gizliliği)',
@@ -149,11 +147,7 @@ const DATA = {
       'legal.cookieTitle': 'Çerezsiz & Takipsiz Düşük Karbonlu Yapı',
       'legal.cookieDesc': 'Bu web sitesi üçüncü taraf izleme çerezi veya analitik betiği kullanmaz; böylece hem ziyaretçi gizliliği korunur hem de veri transferi en aza indirilir.',
       'legal.licenseTitle': 'Açık Eğitim Kaynakları ve Lisans (Sözleşme Ek 5 §7.2)',
-      'legal.licenseDesc': 'Proje kapsamında üretilen eğitim materyalleri, sunumlar ve raporlar Creative Commons (CC BY 4.0) açık lisansı ve Erasmus+ görünürlük kuralları çerçevesinde ücretsiz paylaşılır.',
-
-      'videoModal.title': 'DIGI-GREEN-YW · Kısa Tanıtım Videosu Önizlemesi',
-      'videoModal.desc': 'Kısa tanıtım videonuzu buraya ekleyebilir veya YouTube üzerinden düşük karbonlu (lazy-load) oynatıcı olarak gömebilirsiniz.',
-      'videoModal.euNote': 'Videolarda da "Avrupa Birliği tarafından ortak finanse edilmiştir / Co-funded by the European Union" görünürlük kuralı korunmalıdır.'
+      'legal.licenseDesc': 'Proje kapsamında üretilen eğitim materyalleri, sunumlar ve raporlar Creative Commons (CC BY 4.0) açık lisansı ve Erasmus+ görünürlük kuralları çerçevesinde ücretsiz paylaşılır.'
     },
 
     en: {
@@ -179,7 +173,6 @@ const DATA = {
       'hero.card2Desc': 'Environmentally conscious digital habits and low-carbon practices.',
       'hero.card3Title': 'European Cooperation',
       'hero.card3Desc': 'Collaborative learning across 5 organisations in Samsun, Mardin, Bremen and Brussels.',
-      'hero.ctaVideo': 'Short Intro Video',
       'hero.ctaAbout': 'About the project',
       'hero.ctaActivities': 'Activities',
 
@@ -233,7 +226,7 @@ const DATA = {
       'milestones.heading': 'Where Will We Go & What Will Happen on Key Dates?',
 
       'results.heading': 'Results and outputs',
-      'results.outputsNote': 'Project outputs (presentations, videos, reports) will be added here under open licences as they become available.',
+      'results.outputsNote': 'Project presentations and reports will be added here under open licences as they become available.',
       'results.outputsPanelTitle': 'Project Outputs & Open Educational Resources',
       'results.outputsLicenseBadge': 'Open Licence · CC BY 4.0',
       'results.outputsSoon': 'Coming soon',
@@ -265,7 +258,7 @@ const DATA = {
       'meetings.reportSoon': 'Coming soon',
 
       'gallery.heading': 'Gallery',
-      'gallery.sub': 'Photos and videos from our activities.',
+      'gallery.sub': 'Photos from our activities.',
 
       'contact.heading': 'Contact',
       'contact.sub': 'For more information about the project, please contact the coordinating organisation.',
@@ -275,7 +268,7 @@ const DATA = {
       'contact.copyBtn': 'Copy Placeholder',
       'contact.copied': 'Copied',
       'contact.followUs': 'Follow us',
-      'contact.socialSoon': 'Instagram · LinkedIn · YouTube (Coming soon)',
+      'contact.socialSoon': 'Instagram · LinkedIn (Coming soon)',
       'contact.visualCaption': 'Samsun Campus and Bremen view (16:10)',
       'contact.formTitle': 'Send a Quick Inquiry',
       'contact.namePlaceholder': 'Full Name',
@@ -288,14 +281,10 @@ const DATA = {
       'contact.formSuccess': 'Your message draft has been validated and will be ready for direct delivery once the official project mailbox is set.',
 
       'eu.logoText': 'Co-funded by the European Union',
-      'eu.logoSrc': 'assets/logos/eu-cofunded-en.svg',
+      'eu.logoSrc': 'assets/logos/ab-logo.jpg',
       'eu.disclaimer': 'Co-funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Turkish National Agency. Neither the European Union nor the granting authority can be held responsible for them.',
 
-      'eco.on': 'Eco-Mode: On',
-      'eco.off': 'Eco-Mode: Off',
-      'eco.footprintDefault': 'Low-Carbon Web Design · ~0.18g CO₂ (~70% less data)',
-      'eco.footprintActive': 'Eco-Mode Active · Animations & ambient effects disabled',
-
+      'footer.footprint': 'Low-Carbon Web Design · ~0.18g CO₂ (~70% less data)',
       'footer.legalBtn': 'GDPR/KVKK · Cookie-Free & Open Licence',
       'legal.title': 'GDPR/KVKK, Cookie Policy & Open Licence Notice',
       'legal.kvkkTitle': 'GDPR & KVKK (Participant Privacy)',
@@ -303,11 +292,7 @@ const DATA = {
       'legal.cookieTitle': 'Cookie-Free & Low-Carbon Architecture',
       'legal.cookieDesc': 'This website uses zero third-party tracking cookies or external analytics scripts, protecting visitor privacy while minimising data transfer.',
       'legal.licenseTitle': 'Open Educational Resources & Licence (Grant Annex 5 §7.2)',
-      'legal.licenseDesc': 'Educational materials, presentations and reports produced under the project are shared free of charge under an open Creative Commons (CC BY 4.0) licence.',
-
-      'videoModal.title': 'DIGI-GREEN-YW · Short Intro Video Preview',
-      'videoModal.desc': 'You can attach your short intro video here or embed a low-carbon lazy-loaded YouTube player.',
-      'videoModal.euNote': 'Videos must also display "Co-funded by the European Union / Avrupa Birliği tarafından ortak finanse edilmiştir".'
+      'legal.licenseDesc': 'Educational materials, presentations and reports produced under the project are shared free of charge under an open Creative Commons (CC BY 4.0) licence.'
     }
   },
 
@@ -376,7 +361,7 @@ const DATA = {
       role: { tr: 'Koordinatör · Türkiye', en: 'Coordinator · Türkiye' },
       city: 'Samsun',
       oid: 'OID: E10019388',
-      logo: 'assets/logos/partner-samsun.svg',
+      logo: 'assets/logos/samu-logo.png',
       desc: { tr: 'Projeyi yönetir, faaliyetleri planlar ve sonuçları yaygınlaştırır.', en: 'Manages the project, plans the activities and disseminates the results.' },
       url: 'https://samsun.edu.tr',
       accent: 'blue'
@@ -386,7 +371,7 @@ const DATA = {
       role: { tr: 'Ortak · Türkiye', en: 'Partner · Türkiye' },
       city: 'Samsun',
       oid: 'OID: E10175946',
-      logo: 'assets/logos/partner-omu.svg',
+      logo: 'assets/logos/omu-logo.png',
       desc: { tr: 'Akademik deneyimini katar, sonuçları kendi kampüsünde atölyelerle paylaşır.', en: 'Brings academic expertise and shares the results through workshops on campus.' },
       url: 'https://omu.edu.tr',
       accent: 'cyan'
@@ -396,7 +381,7 @@ const DATA = {
       role: { tr: 'Ortak · Türkiye', en: 'Partner · Türkiye' },
       city: 'Mardin',
       oid: 'OID: E10090757',
-      logo: 'assets/logos/partner-mau.svg',
+      logo: 'assets/logos/mardin-logo.png',
       desc: { tr: 'Öğrendiklerini öğretim elemanları ve öğrenci gruplarıyla buluşturur.', en: 'Shares the learning with teaching staff and student groups.' },
       url: 'https://artuklu.edu.tr',
       accent: 'green'
@@ -406,7 +391,7 @@ const DATA = {
       role: { tr: 'Ev sahibi ortak · Almanya', en: 'Host partner · Germany' },
       city: 'Bremen',
       oid: 'OID: E10417180',
-      logo: 'assets/logos/partner-fusionlearnx.svg',
+      logo: 'assets/logos/fusion-learnx-logo.png',
       desc: { tr: "Bremen'deki programı hazırlar, kurum ziyaretlerini ve kolaylaştırmayı yürütür.", en: 'Prepares the programme in Bremen and leads the visits and facilitation.' },
       url: 'https://erasmus-plus.ec.europa.eu/projects',
       accent: 'blue'
@@ -416,7 +401,7 @@ const DATA = {
       role: { tr: 'Ortak · Belçika', en: 'Partner · Belgium' },
       city: 'Brussels',
       oid: 'OID: E10354823',
-      logo: 'assets/logos/partner-teknofamily.svg',
+      logo: 'assets/logos/tekno-family-logo.png',
       desc: { tr: "Brüksel'den sivil toplum bakış açısı getirir, sonuçları Belçika'da yaygınlaştırır.", en: 'Adds a civil-society view from Brussels and spreads the results in Belgium.' },
       url: 'https://erasmus-plus.ec.europa.eu/projects',
       accent: 'green'
@@ -497,7 +482,7 @@ const DATA = {
       num: '4',
       period: { tr: 'Mart – Ağustos 2027', en: 'March – August 2027' },
       title: { tr: 'Yaygınlaştırma ve değerlendirme', en: 'Dissemination and evaluation' },
-      desc: { tr: 'Ortak kurumlarda atölyeler, çevrim içi bir webinar, yerel paydaşlarla toplantılar ve kısa tanıtım videoları. Proje nihai değerlendirmeyle kapanır.', en: 'Workshops at the partner organisations, an online webinar, meetings with local stakeholders and short videos. The project closes with a final evaluation.' },
+      desc: { tr: 'Ortak kurumlarda atölyeler, çevrim içi webinar ve yerel paydaş toplantıları düzenlenir. Proje nihai değerlendirmeyle kapanır.', en: 'Workshops at partner organisations, an online webinar and meetings with local stakeholders are held. The project closes with a final evaluation.' },
       status: 'planned'
     }
   ],
@@ -529,7 +514,7 @@ const DATA = {
       date: { tr: 'Mart–Ağu 2027', en: 'Mar–Aug 2027' },
       place: { tr: 'Samsun, Mardin, Brüksel', en: 'Samsun, Mardin, Brussels' },
       meta: { tr: 'Yerel & Çevrim İçi', en: 'Local & Online' },
-      desc: { tr: 'Yerel atölyeler, webinar, paydaş toplantıları, kısa videolar ve kapanış.', en: 'Local workshops, webinar, stakeholder meetings, short videos & closing.' }
+      desc: { tr: 'Yerel atölyeler, webinar, paydaş toplantıları ve kapanış.', en: 'Local workshops, webinar, stakeholder meetings & closing.' }
     }
   ],
 
@@ -548,7 +533,6 @@ const DATA = {
   projectOutputs: [
     { type: 'PDF / Slides', title: { tr: 'Bremen İyi Uygulama Sunumları', en: 'Bremen Good Practice Presentations' }, desc: { tr: 'Ana faaliyet sonrası açık erişime açılacak sunum dosyaları.', en: 'Slide decks to be published open-access after the main activity.' } },
     { type: 'Briefs', title: { tr: 'Etik & Yeşil AI Uygulama Notları', en: 'Ethical & Green AI Practice Notes' }, desc: { tr: 'Gençlik çalışanları için kısa rehberler ve kontrol listeleri.', en: 'Short practical guides and checklists for youth workers.' } },
-    { type: 'Video', title: { tr: 'Proje Tanıtım ve Yansıtma Videoları', en: 'Project Promo & Reflection Videos' }, desc: { tr: 'AB görünürlük kurallarına uygun kısa videolar.', en: 'Short videos compliant with EU visibility guidelines.' } },
     { type: 'Report', title: { tr: 'Nihai Değerlendirme ve Yaygınlaştırma Raporu', en: 'Final Evaluation & Dissemination Report' }, desc: { tr: 'Ağustos 2027 kapanış değerlendirmesiyle yayımlanır.', en: 'Published upon August 2027 project closing evaluation.' } }
   ],
 
@@ -654,7 +638,6 @@ const DATA = {
     { cat: 'preparatory', label: { tr: 'Hazırlık ziyareti · Kurum görüşmeleri', en: 'Preparatory visit · Host meetings' }, img: 'assets/img/gallery-prep-2.svg' },
     { cat: 'main', label: { tr: 'Ana faaliyet · Uygulamalı AI atölyesi (1–5 Şub 2027)', en: 'Main activity · Hands-on AI workshop (1–5 Feb 2027)' }, img: 'assets/img/gallery-main-1.svg' },
     { cat: 'main', label: { tr: 'Ana faaliyet · Yeşil dönüşüm oturumu', en: 'Main activity · Green transformation session' }, img: 'assets/img/gallery-main-2.svg' },
-    { cat: 'dissemination', label: { tr: 'Yaygınlaştırma · Samsun, Mardin & Brüksel', en: 'Dissemination · Samsun, Mardin & Brussels' }, img: 'assets/img/gallery-dissemination.svg' },
-    { cat: 'video', isVideo: true, label: { tr: 'Tanıtım videosu karesi · Erasmus+ KA153-YOU', en: 'Intro video frame · Erasmus+ KA153-YOU' }, img: 'assets/img/gallery-video.svg' }
+    { cat: 'dissemination', label: { tr: 'Yaygınlaştırma · Samsun, Mardin & Brüksel', en: 'Dissemination · Samsun, Mardin & Brussels' }, img: 'assets/img/gallery-dissemination.svg' }
   ]
 };

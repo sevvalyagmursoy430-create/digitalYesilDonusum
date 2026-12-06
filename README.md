@@ -9,7 +9,7 @@ Gençlik çalışmalarında yapay zekânın etik, kapsayıcı ve çevreye duyarl
 ## Teknolojiler
 
 - **HTML5** (Semantik bölüm yapısı ve erişilebilirlik)
-- **CSS3** (Özel tasarım sistemi değişkenleri, yumuşak kart estetiği, Eko-Mod ve responsive medya sorguları)
+- **CSS3** (Özel tasarım sistemi değişkenleri, yumuşak kart estetiği ve responsive medya sorguları)
 - **Bootstrap 5.3.9** (Yerel dağıtım: `assets/css/bootstrap-5.3.9-dist/`)
 - **Vanilla JavaScript (ES6+)** (Veri/metin ayrıştırması, TR/EN geçişi, interaktif harita, takvim, filtreleme ve Bootstrap modal yönetimi)
 

@@ -27,57 +27,76 @@
   </script>
 </head>
 <body class="is-preloading">
-  <!-- 0. CIRCULAR ENERGY PRELOADER (DIGITAL + SUSTAINABLE + GREEN TRANSFORMATION) -->
+  <!-- 0. 3-SECOND CIRCULAR ENERGY PRELOADER (SPINNING & UNFOLDING RINGS AROUND LEAF) -->
   <div id="sitePreloader" class="site-preloader" role="status" aria-live="polite" aria-label="Sayfa yükleniyor">
     <div class="preloader-orbit-wrap" aria-hidden="true">
       <div class="preloader-aura"></div>
-      <svg class="preloader-svg" viewBox="0 0 132 132" fill="none">
+      <svg class="preloader-svg" viewBox="0 0 148 148" fill="none">
         <defs>
-          <linearGradient id="preTealArc" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="preOuterArc" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#146C94" />
-            <stop offset="55%" stop-color="#168A66" />
-            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.3" />
+            <stop offset="50%" stop-color="#1794A6" />
+            <stop offset="100%" stop-color="#168A66" />
           </linearGradient>
-          <linearGradient id="preGreenArc" x1="1" y1="0" x2="0" y2="1">
+          <linearGradient id="preMidArc" x1="1" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#168A66" />
-            <stop offset="70%" stop-color="#1794A6" stop-opacity="0.75" />
-            <stop offset="100%" stop-color="#168A66" stop-opacity="0" />
+            <stop offset="55%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#146C94" stop-opacity="0.35" />
+          </linearGradient>
+          <linearGradient id="preInnerArc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#168A66" />
+            <stop offset="65%" stop-color="#34D399" />
+            <stop offset="100%" stop-color="#1794A6" />
           </linearGradient>
         </defs>
-        <!-- Subtle circular energy track -->
-        <circle cx="66" cy="66" r="56" stroke="currentColor" stroke-opacity="0.11" stroke-width="2" />
-        <circle cx="66" cy="66" r="42" stroke="currentColor" stroke-opacity="0.09" stroke-width="1.5" stroke-dasharray="4 5" />
 
-        <!-- Outer rotating digital energy stream + orbital nodes -->
-        <g class="orbit-ring-outer">
-          <circle cx="66" cy="66" r="56" stroke="url(#preTealArc)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="145 210" />
-          <circle cx="66" cy="10" r="4.5" fill="#146C94" />
-          <circle cx="114.5" cy="94" r="3.5" fill="#C5872A" />
+        <!-- Expanding Soft Halo Ripple -->
+        <circle class="orbit-ripple" cx="74" cy="74" r="34" stroke="url(#preInnerArc)" stroke-width="1.5" />
+
+        <!-- Ring 1 (Outer): Spirals open & spins clockwise around the leaf -->
+        <g class="orbit-unfold orbit-unfold-1">
+          <g class="orbit-spin orbit-spin-cw">
+            <circle cx="74" cy="74" r="64" stroke="currentColor" stroke-opacity="0.11" stroke-width="1.25" stroke-dasharray="3 6" />
+            <circle class="orbit-arc orbit-arc-1" cx="74" cy="74" r="64" stroke="url(#preOuterArc)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="118 83 84 118" />
+            <circle cx="74" cy="10" r="4.5" fill="#146C94" />
+            <circle cx="74" cy="138" r="3.8" fill="#168A66" />
+            <circle cx="138" cy="74" r="3.2" fill="#C5872A" />
+          </g>
         </g>
 
-        <!-- Inner counter-rotating sustainable green energy stream -->
-        <g class="orbit-ring-inner">
-          <circle cx="66" cy="66" r="42" stroke="url(#preGreenArc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="110 155" />
-          <circle cx="24" cy="66" r="3.5" fill="#168A66" />
+        <!-- Ring 2 (Middle): Unfolds staggered & counter-rotates around the leaf -->
+        <g class="orbit-unfold orbit-unfold-2">
+          <g class="orbit-spin orbit-spin-ccw">
+            <circle cx="74" cy="74" r="50" stroke="currentColor" stroke-opacity="0.14" stroke-width="1.4" stroke-dasharray="5 6" />
+            <circle class="orbit-arc orbit-arc-2" cx="74" cy="74" r="50" stroke="url(#preMidArc)" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="92 65 76 82" />
+            <circle cx="24" cy="74" r="3.6" fill="#1794A6" />
+            <circle cx="124" cy="74" r="3.2" fill="#34D399" />
+          </g>
         </g>
 
-        <!-- Central pulsing Digital-Leaf Core -->
+        <!-- Ring 3 (Inner): Tight luminous orbit spinning smoothly around the leaf -->
+        <g class="orbit-unfold orbit-unfold-3">
+          <g class="orbit-spin orbit-spin-fast">
+            <circle class="orbit-arc orbit-arc-3" cx="74" cy="74" r="36" stroke="url(#preInnerArc)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="78 36 58 55" />
+            <circle cx="74" cy="38" r="3.2" fill="#168A66" />
+            <circle cx="74" cy="110" r="2.6" fill="#C5872A" />
+          </g>
+        </g>
+
+        <!-- Central Digital-Botanical Leaf Core -->
         <g class="orbit-leaf-core">
-          <circle class="preloader-core-disk" cx="66" cy="66" r="24" fill="#FFFFFF" fill-opacity="0.94" stroke="#168A66" stroke-opacity="0.22" stroke-width="1.5" />
-          <!-- Organic botanical leaf + digital circuit vein -->
-          <path d="M55 74C55 61 63 54 77 53C76 66 70 76 58 76C56.5 76 55.6 75.2 55 74Z" fill="#168A66" fill-opacity="0.18" stroke="#168A66" stroke-width="2" stroke-linejoin="round" />
-          <path d="M55 75L71 59" stroke="#146C94" stroke-width="2" stroke-linecap="round" />
-          <circle cx="71" cy="59" r="2.2" fill="#146C94" />
-          <rect x="57" y="61" width="3.5" height="3.5" rx="0.8" fill="#146C94" />
-          <rect x="64" y="69" width="3.5" height="3.5" rx="0.8" fill="#C5872A" />
+          <circle class="preloader-core-disk" cx="74" cy="74" r="25" fill="#FFFFFF" fill-opacity="0.96" stroke="#168A66" stroke-opacity="0.28" stroke-width="1.6" />
+          <!-- Botanical Leaf + Digital Circuit Vein -->
+          <path d="M62 82C62 68.5 70.5 61 85.5 60C84.5 73.5 78 84 65.5 84C63.8 84 62.7 83.2 62 82Z" fill="#168A66" fill-opacity="0.2" stroke="#168A66" stroke-width="2.1" stroke-linejoin="round" />
+          <path d="M62 83L79 66" stroke="#146C94" stroke-width="2.1" stroke-linecap="round" />
+          <circle cx="79" cy="66" r="2.3" fill="#146C94" />
+          <rect x="64.5" y="68" width="3.6" height="3.6" rx="0.9" fill="#146C94" />
+          <rect x="72" y="76.5" width="3.6" height="3.6" rx="0.9" fill="#C5872A" />
         </g>
       </svg>
     </div>
     <div class="preloader-brand">DIGI-GREEN-YW</div>
     <div class="preloader-caption" data-i18n="preloader.text">Dijital &amp; Yeşil Dönüşüm</div>
-    <div class="preloader-energy-bar" aria-hidden="true">
-      <span class="preloader-energy-fill"></span>
-    </div>
   </div>
 
   <a class="visually-hidden-focusable skip-link" href="#mainContent" data-i18n="a11y.skip">İçeriğe atla</a>

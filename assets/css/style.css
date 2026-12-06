@@ -138,7 +138,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ==========================================================================
-   0. 5-SECOND CIRCULAR ENERGY PRELOADER
+   0. 3-SECOND CIRCULAR ENERGY PRELOADER (SPINNING & UNFOLDING ORBITS)
    ========================================================================== */
 .site-preloader {
   position: fixed;
@@ -148,7 +148,7 @@ h1, h2, h3, h4, h5, h6,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.35rem;
+  gap: 1.15rem;
   color: var(--ink-primary);
   background: radial-gradient(circle at 22% 24%, rgba(20, 108, 148, 0.14), transparent 46%),
     radial-gradient(circle at 78% 76%, rgba(22, 138, 102, 0.15), transparent 48%),
@@ -173,8 +173,8 @@ h1, h2, h3, h4, h5, h6,
 
 .preloader-orbit-wrap {
   position: relative;
-  width: 144px;
-  height: 144px;
+  width: 170px;
+  height: 170px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -182,43 +182,81 @@ h1, h2, h3, h4, h5, h6,
 
 .preloader-aura {
   position: absolute;
-  inset: 10px;
+  inset: 14px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(22, 138, 102, 0.22) 0%, rgba(20, 108, 148, 0.11) 54%, transparent 74%);
-  animation: preloaderPulse 2.6s ease-in-out infinite;
+  animation: preloaderPulse 2.4s ease-in-out infinite;
 }
 
 .preloader-svg {
-  width: 144px;
-  height: 144px;
+  width: 170px;
+  height: 170px;
   position: relative;
   z-index: 1;
+  overflow: visible;
 }
 
 [data-theme="dark"] .preloader-core-disk {
   fill: #132645;
   stroke: #34D399;
-  stroke-opacity: 0.36;
+  stroke-opacity: 0.42;
 }
 
-.orbit-ring-outer {
-  transform-origin: 66px 66px;
-  animation: preloaderSpinCW 3s linear infinite;
+/* Concentric SVG Origin: exact center of viewBox 148x148 */
+.orbit-unfold,
+.orbit-spin,
+.orbit-ripple,
+.orbit-leaf-core {
+  transform-box: view-box;
+  transform-origin: 74px 74px;
 }
 
-.orbit-ring-inner {
-  transform-origin: 66px 66px;
-  animation: preloaderSpinCCW 4s linear infinite;
+/* Stage 1: Circles bloom/unfold radially outward from the leaf */
+.orbit-unfold {
+  opacity: 0;
+  animation: preloaderRingOpen 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.orbit-unfold-1 { animation-delay: 0.05s; }
+.orbit-unfold-2 { animation-delay: 0.22s; }
+.orbit-unfold-3 { animation-delay: 0.38s; }
+
+/* Stage 2: Continuous smooth orbital rotation around the leaf */
+.orbit-spin-cw {
+  animation: preloaderSpinCW 2.8s linear infinite;
+}
+
+.orbit-spin-ccw {
+  animation: preloaderSpinCCW 2.2s linear infinite;
+}
+
+.orbit-spin-fast {
+  animation: preloaderSpinCW 1.75s linear infinite;
+}
+
+/* Arc stroke draw-open sweep as each ring spins */
+.orbit-arc {
+  animation: preloaderArcSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.orbit-arc-1 { stroke-dashoffset: 0; animation-delay: 0.05s; }
+.orbit-arc-2 { stroke-dashoffset: 0; animation-delay: 0.22s; }
+.orbit-arc-3 { stroke-dashoffset: 0; animation-delay: 0.38s; }
+
+/* Soft concentric pulse wave expanding from the leaf */
+.orbit-ripple {
+  opacity: 0;
+  animation: preloaderRippleOut 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .orbit-leaf-core {
-  transform-origin: 66px 66px;
-  animation: preloaderBreathe 2.4s ease-in-out infinite;
+  animation: preloaderLeafEnter 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+    preloaderBreathe 2.3s ease-in-out 0.75s infinite;
 }
 
 .preloader-brand {
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   color: var(--ink-primary);
@@ -228,28 +266,22 @@ h1, h2, h3, h4, h5, h6,
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-muted);
-  margin-top: -0.9rem;
+  margin-top: -0.75rem;
 }
 
-.preloader-energy-bar {
-  width: 184px;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(20, 108, 148, 0.14);
-  overflow: hidden;
-}
-
-[data-theme="dark"] .preloader-energy-bar {
-  background: rgba(147, 197, 253, 0.16);
-}
-
-.preloader-energy-fill {
-  display: block;
-  width: 0%;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-aqua), var(--accent-green), var(--accent-amber));
-  animation: preloaderCharge 5s cubic-bezier(0.25, 0.72, 0.35, 1) forwards;
+@keyframes preloaderRingOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.32);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @keyframes preloaderSpinCW {
@@ -262,21 +294,47 @@ h1, h2, h3, h4, h5, h6,
   to { transform: rotate(0deg); }
 }
 
+@keyframes preloaderArcSweep {
+  0% {
+    stroke-dashoffset: 260;
+    opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes preloaderRippleOut {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+}
+
+@keyframes preloaderLeafEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes preloaderPulse {
-  0%, 100% { transform: scale(0.9); opacity: 0.65; }
+  0%, 100% { transform: scale(0.88); opacity: 0.62; }
   50% { transform: scale(1.12); opacity: 1; }
 }
 
 @keyframes preloaderBreathe {
-  0%, 100% { transform: scale(0.95); }
-  50% { transform: scale(1.06); }
-}
-
-@keyframes preloaderCharge {
-  0% { width: 4%; }
-  35% { width: 44%; }
-  75% { width: 82%; }
-  100% { width: 100%; }
+  0%, 100% { transform: scale(0.96); }
+  50% { transform: scale(1.05); }
 }
 
 /* Semantic Color & Utility Helpers */
@@ -2084,14 +2142,11 @@ h1, h2, h3, h4, h5, h6,
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
+  body :not(.site-preloader):not(.site-preloader *),
+  body :not(.site-preloader):not(.site-preloader *)::before,
+  body :not(.site-preloader):not(.site-preloader *)::after {
     animation: none !important;
     transition: none !important;
-  }
-  .preloader-energy-fill {
-    width: 100%;
   }
 }
 

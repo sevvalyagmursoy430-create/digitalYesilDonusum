@@ -56,7 +56,7 @@
   }
 
   /**
-   * Circular Energy Preloader graceful ~5-second lifecycle (with failsafe).
+   * Circular Energy Preloader graceful ~3-second lifecycle (with failsafe).
    */
   function initPreloader() {
     const preloader = document.getElementById('sitePreloader');
@@ -76,7 +76,7 @@
       }, 600);
     };
 
-    const minDelay = 5000;
+    const minDelay = 3000;
     const startTs = performance.now();
     const finishWhenReady = () => {
       const elapsed = performance.now() - startTs;
@@ -89,8 +89,8 @@
     } else {
       window.addEventListener('load', finishWhenReady, { once: true });
     }
-    // Failsafe so slow external iframes or fonts can never block page reveal beyond ~5.6s
-    setTimeout(hidePreloader, 5600);
+    // Failsafe so slow external iframes or fonts can never block page reveal beyond ~3.5s
+    setTimeout(hidePreloader, 3500);
   }
 
   /**

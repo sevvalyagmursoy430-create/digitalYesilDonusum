@@ -662,7 +662,7 @@
       return `
         <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="social-news-item">
           <span class="social-news-icon ${iconCls}">${icons[item.platform] || icons.web}</span>
-          <span class="flex-grow-1 min-w-0">
+          <span class="social-news-text">
             <span class="d-block small fw-bold text-ink text-truncate">${escapeHtml(item.title[state.lang])}</span>
             <span class="d-block text-muted-calm text-truncate" style="font-size: 0.72rem;">${escapeHtml(item.desc[state.lang])}</span>
           </span>

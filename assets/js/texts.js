@@ -117,7 +117,7 @@ const DATA = {
       'news.empty': 'Aramanızla eşleşen haber bulunamadı.',
       'socialNews.title': 'Sosyal Medya Haberleri',
       'socialNews.sub': 'Sosyal medya haberlerine gitmek için bağlantıları ayrı ayrı açabilirsiniz.',
-      'socialNews.cta': 'Habere Git ↗',
+      'socialNews.cta': 'Git ↗',
 
       'cal.done': 'Yapılan / Gerçekleşen',
       'cal.todo': 'Yapılacak / Planlanan',

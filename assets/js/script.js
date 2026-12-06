@@ -1022,11 +1022,8 @@
     // Static Lightbox Triggers (About Image)
     document.querySelectorAll('[data-lightbox-key]').forEach((card) => {
       const openStaticLightbox = () => {
-        const key = card.getAttribute('data-lightbox-key');
         const img = card.querySelector('img');
-        const caption = key === 'aboutVisual'
-          ? DATA.i18n[state.lang]['about.visualCaption']
-          : DATA.i18n[state.lang]['contact.visualCaption'];
+        const caption = DATA.i18n[state.lang]['about.visualCaption'];
         if (img) openLightbox(img.getAttribute('src'), caption);
       };
       card.addEventListener('click', openStaticLightbox);
@@ -1036,32 +1033,6 @@
           openStaticLightbox();
         }
       });
-    });
-
-    // Modern Clipboard Copy with Graceful Fallback
-    document.getElementById('copyPlaceholderBtn').addEventListener('click', async () => {
-      const text = '[proje e-posta adresi]';
-      const feedback = document.getElementById('copyFeedback');
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-        } else {
-          const temp = document.createElement('textarea');
-          temp.value = text;
-          temp.setAttribute('readonly', '');
-          temp.style.position = 'fixed';
-          temp.style.opacity = '0';
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand('copy');
-          document.body.removeChild(temp);
-        }
-        feedback.textContent = DATA.i18n[state.lang]['contact.copied'];
-      } catch (err) {
-        feedback.textContent = text;
-      }
-      feedback.classList.remove('d-none');
-      setTimeout(() => feedback.classList.add('d-none'), 2600);
     });
 
     // Bootstrap Client-Side Validated Contact Form

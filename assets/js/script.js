@@ -274,8 +274,9 @@
   }
 
   function renderTeamByInstitution() {
+    const dict = DATA.i18n[state.lang];
     const filterItems = [
-      { key: 'all', label: DATA.i18n[state.lang]['team.allInst'] },
+      { key: 'all', label: dict['team.allInst'] },
       ...DATA.teamByInstitution.map((inst) => ({
         key: inst.id,
         label: inst.shortLabel[state.lang]
@@ -297,40 +298,84 @@
       ? DATA.teamByInstitution
       : DATA.teamByInstitution.filter((inst) => inst.id === state.activeTeamInst);
 
-    const container = document.getElementById('teamInstitutionsContainer');
-    container.innerHTML = institutions.map((inst) => {
-      const cardsHtml = inst.members.map((m, idx) => {
-        const isRight = idx % 2 === 1;
-        const displayName = typeof m.name === 'string' ? m.name : m.name[state.lang];
-        const fallbackUri = makeAvatarDataUri(m.initials || 'DG', m.tone || 'blue');
-        const imgSrc = m.img || fallbackUri;
+    const mailIconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
+    const academicIconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`;
+    const companyIconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>`;
 
-        return `
-          <div class="col-12 col-lg-6">
-            <div class="team-member-card h-100 rounded-4 p-3 p-sm-4 d-flex flex-column ${isRight ? 'flex-sm-row-reverse text-sm-end' : 'flex-sm-row text-sm-start'} text-center align-items-center gap-3">
-              <img
-                src="${imgSrc}"
-                onerror="this.onerror=null;this.src='${fallbackUri}'"
-                alt="${escapeHtml(displayName)}"
-                class="organic-portrait"
-              />
-              <div class="flex-grow-1">
-                <span class="badge rounded-pill badge-soft-blue px-3 py-1 mb-2">${escapeHtml(m.role[state.lang])}</span>
-                <h4 class="h6 fw-bolder text-brand-navy mb-1">${escapeHtml(displayName)}</h4>
-                <p class="small text-brand-slate mb-0">${escapeHtml(m.note[state.lang])}</p>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+    const flatMembers = institutions.flatMap((inst) =>
+      inst.members.map((m) => ({ ...m, institutionLabel: inst.institution[state.lang] }))
+    );
+
+    const container = document.getElementById('teamInstitutionsContainer');
+    container.innerHTML = flatMembers.map((m) => {
+      const displayName = typeof m.name === 'string' ? m.name : m.name[state.lang];
+      const fallbackUri = makeAvatarDataUri(m.initials || 'DG', m.tone || 'blue');
+      const imgSrc = m.img || fallbackUri;
+      const isCompany = m.profileType === 'company';
+      const profileIcon = isCompany ? companyIconSvg : academicIconSvg;
+      const profileLabel = m.profileType === 'avesis'
+        ? dict['team.avesisLabel']
+        : m.profileType === 'researchgate'
+          ? dict['team.academicLabel']
+          : dict['team.companyLabel'];
 
       return `
-        <div class="soft-card rounded-4 p-4">
-          <h3 class="h6 fw-bolder text-brand-navy pb-3 mb-3 border-bottom d-flex align-items-center gap-2">
-            <span class="status-dot-green flex-shrink-0" aria-hidden="true"></span>
-            <span>${escapeHtml(inst.institution[state.lang])}</span>
-          </h3>
-          <div class="row g-3">${cardsHtml}</div>
+        <div class="col">
+          <article class="team-person-card h-100 d-flex flex-column">
+            <div class="team-portrait-box" tabindex="0">
+              <img
+                src="${escapeHtml(imgSrc)}"
+                onerror="this.onerror=null;this.src='${fallbackUri}'"
+                alt="${escapeHtml(displayName)}"
+                class="team-portrait-img"
+                loading="lazy"
+              />
+              <div class="team-hover-overlay">
+                <a
+                  href="mailto:${escapeHtml(m.email)}"
+                  class="team-action-btn"
+                  title="${escapeHtml(m.email)}"
+                  aria-label="${escapeHtml(displayName)} - ${escapeHtml(dict['team.mailLabel'])}"
+                >
+                  ${mailIconSvg}
+                  <span>${escapeHtml(dict['team.mailLabel'])}</span>
+                </a>
+                <a
+                  href="${escapeHtml(m.profileUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="team-action-btn action-profile"
+                  title="${escapeHtml(profileLabel)}"
+                  aria-label="${escapeHtml(displayName)} - ${escapeHtml(profileLabel)}"
+                >
+                  ${profileIcon}
+                  <span>${escapeHtml(profileLabel)} ↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="p-3 p-sm-4 d-flex flex-column justify-content-between flex-grow-1 gap-3">
+              <div>
+                <span class="badge rounded-pill ${m.tone === 'green' ? 'badge-soft-green' : 'badge-soft-blue'} px-3 py-1 mb-2">
+                  ${escapeHtml(m.role[state.lang])}
+                </span>
+                <h3 class="h6 fw-bold text-ink mb-1 lh-base">${escapeHtml(displayName)}</h3>
+                <p class="small text-muted-calm mb-0">${escapeHtml(m.institutionLabel)}</p>
+              </div>
+
+              <div class="pt-2 border-top d-flex align-items-center justify-content-between gap-2">
+                <span class="small text-muted-calm text-truncate" title="${escapeHtml(m.email)}">${escapeHtml(m.email)}</span>
+                <div class="d-inline-flex align-items-center gap-1 flex-shrink-0">
+                  <a href="mailto:${escapeHtml(m.email)}" class="team-quick-icon" title="${escapeHtml(m.email)}" aria-label="${escapeHtml(displayName)} ${escapeHtml(dict['team.mailLabel'])}">
+                    ${mailIconSvg}
+                  </a>
+                  <a href="${escapeHtml(m.profileUrl)}" target="_blank" rel="noopener noreferrer" class="team-quick-icon" title="${escapeHtml(profileLabel)}" aria-label="${escapeHtml(displayName)} ${escapeHtml(profileLabel)}">
+                    ${profileIcon}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       `;
     }).join('');

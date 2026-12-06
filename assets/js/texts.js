@@ -84,10 +84,14 @@ const DATA = {
       'map.svgSamsun': 'Samsun (TR)',
       'map.svgMardin': 'Mardin (TR)',
 
-      'team.heading': 'Kurumlara Göre Proje Ekibi',
-      'team.sub': 'Beş ortak kurumun ekipleri ayrı bölümlerde, kartlar sağlı-sollu simetrik olacak şekilde listelenmektedir.',
-      'team.consentNote': 'Not: KVKK/GDPR uyarınca onaylı katılımcı görselleri ve bilgileri kullanılmalıdır.',
+      'team.heading': 'Proje Ekibi',
+      'team.sub': 'Beş ortak kurumdan projeyi yürüten ekip üyeleri; fotoğrafların üzerine gelerek e-posta, AVESİS/akademik profil veya kurum sayfalarına ulaşabilirsiniz.',
+      'team.consentNote': 'Görsel üzerine gelin: E-posta & Akademik / Kurum Bağlantısı',
       'team.allInst': 'Tüm Kurumlar',
+      'team.mailLabel': 'E-posta',
+      'team.avesisLabel': 'AVESİS',
+      'team.academicLabel': 'ResearchGate',
+      'team.companyLabel': 'Kurum Sayfası',
 
       'activities.heading': 'Faaliyetler',
       'activities.sub': 'Proje hazırlık, uygulama ve yaygınlaştırma olmak üzere üç aşamada ilerliyor.',
@@ -243,10 +247,14 @@ const DATA = {
       'map.svgSamsun': 'Samsun (TR)',
       'map.svgMardin': 'Mardin (TR)',
 
-      'team.heading': 'Project Team by Institution',
-      'team.sub': 'Teams from the five partner organisations are grouped in dedicated sections with symmetric left-right cards.',
-      'team.consentNote': 'Note: Only participant photos and details with approved consent (GDPR/KVKK) should be used.',
+      'team.heading': 'Project Team',
+      'team.sub': 'Partner team members leading the project across five organisations; hover over any portrait to reach their email, AVESİS/academic profile or company website.',
+      'team.consentNote': 'Hover portrait: Email & Academic / Company Link',
       'team.allInst': 'All Institutions',
+      'team.mailLabel': 'Email',
+      'team.avesisLabel': 'AVESİS',
+      'team.academicLabel': 'ResearchGate',
+      'team.companyLabel': 'Company Site',
 
       'activities.heading': 'Activities',
       'activities.sub': 'The project runs in three phases: preparation, implementation and dissemination.',
@@ -421,7 +429,7 @@ const DATA = {
       oid: 'OID: E10417180',
       logo: 'assets/logos/fusion-learnx-logo.png',
       desc: { tr: "Bremen'deki programı hazırlar, kurum ziyaretlerini ve kolaylaştırmayı yürütür.", en: 'Prepares the programme in Bremen and leads the visits and facilitation.' },
-      url: 'https://erasmus-plus.ec.europa.eu/projects',
+      url: 'https://www.fusionlearnx.de/',
       accent: 'blue'
     },
     {
@@ -431,7 +439,7 @@ const DATA = {
       oid: 'OID: E10354823',
       logo: 'assets/logos/tekno-family-logo.png',
       desc: { tr: "Brüksel'den sivil toplum bakış açısı getirir, sonuçları Belçika'da yaygınlaştırır.", en: 'Adds a civil-society view from Brussels and spreads the results in Belgium.' },
-      url: 'https://erasmus-plus.ec.europa.eu/projects',
+      url: 'https://teknofamily.be/a-propos',
       accent: 'green'
     }
   ],
@@ -440,46 +448,99 @@ const DATA = {
     {
       id: 'su',
       shortLabel: { tr: 'Samsun Üni.', en: 'Samsun Univ.' },
-      institution: { tr: 'Samsun Üniversitesi (Koordinatör · Türkiye)', en: 'Samsun University (Coordinator · Türkiye)' },
+      institution: { tr: 'Samsun Üniversitesi · Türkiye', en: 'Samsun University · Türkiye' },
       members: [
-        { name: 'Zuhal Kardeşler', initials: 'ZK', tone: 'blue', role: { tr: 'Proje Koordinatörü', en: 'Project Coordinator' }, note: { tr: 'Yönetim ve koordinasyon ekibi', en: 'Management & coordination team' } },
-        { name: { tr: 'Ekip Üyesi #2 (Onaylı)', en: 'Team Member #2 (Approved)' }, initials: 'SÜ', tone: 'green', role: { tr: 'Akademik & Dijital Süreçler', en: 'Academic & Digital Leads' }, note: { tr: 'Öğrenme tasarımı ve yaygınlaştırma', en: 'Learning design & dissemination' } }
+        {
+          name: 'Öğr. Gör. Zuhal Kardeşler',
+          initials: 'ZK',
+          tone: 'blue',
+          img: 'assets/img/team/zuhal-kardesler.jpg',
+          role: { tr: 'Proje Koordinatörü', en: 'Project Coordinator' },
+          email: 'zuhal.kardesler@samsun.edu.tr',
+          profileUrl: 'https://avesis.samsun.edu.tr/zuhal.kardesler',
+          profileType: 'avesis'
+        },
+        {
+          name: 'Öğr. Gör. Müberra Genç',
+          initials: 'MG',
+          tone: 'green',
+          img: 'assets/img/team/muberra-genc.jpg',
+          role: { tr: 'Proje Koordinatörü', en: 'Project Coordinator' },
+          email: 'muberra.genc@samsun.edu.tr',
+          profileUrl: 'https://avesis.samsun.edu.tr/muberra.genc',
+          profileType: 'avesis'
+        }
       ]
     },
     {
       id: 'omu',
       shortLabel: { tr: 'OMÜ', en: 'OMU' },
-      institution: { tr: 'Ondokuz Mayıs Üniversitesi (Ortak · Türkiye)', en: 'Ondokuz Mayıs University (Partner · Türkiye)' },
+      institution: { tr: 'Ondokuz Mayıs Üniversitesi · Türkiye', en: 'Ondokuz Mayıs University · Türkiye' },
       members: [
-        { name: { tr: 'OMÜ Ekip Temsilcisi 1', en: 'OMU Team Representative 1' }, initials: 'O1', tone: 'green', role: { tr: 'Akademik Ortak Ekip', en: 'Academic Partner Team' }, note: { tr: 'Kampüs atölyeleri ve mentorluk', en: 'Campus workshops & mentoring' } },
-        { name: { tr: 'OMÜ Ekip Temsilcisi 2', en: 'OMU Team Representative 2' }, initials: 'O2', tone: 'blue', role: { tr: 'Gençlik & Öğrenci Danışmanı', en: 'Youth & Student Adviser' }, note: { tr: 'İyi uygulama paylaşımı', en: 'Good practice sharing' } }
+        {
+          name: 'Prof. Dr. Emrah Ekmekçi',
+          initials: 'EE',
+          tone: 'blue',
+          img: 'assets/img/team/emrah-ekmekci.jpg',
+          role: { tr: 'Proje Ortağı · Akademisyen', en: 'Project Partner · Academic' },
+          email: 'emrah.ekmekci@omu.edu.tr',
+          profileUrl: 'https://avesis.omu.edu.tr/emrah.ekmekci',
+          profileType: 'avesis'
+        }
       ]
     },
     {
       id: 'mau',
       shortLabel: { tr: 'Mardin Artuklu', en: 'Mardin Artuklu' },
-      institution: { tr: 'Mardin Artuklu Üniversitesi (Ortak · Türkiye)', en: 'Mardin Artuklu University (Partner · Türkiye)' },
+      institution: { tr: 'Mardin Artuklu Üniversitesi · Türkiye', en: 'Mardin Artuklu University · Türkiye' },
       members: [
-        { name: { tr: 'MAÜ Ekip Temsilcisi 1', en: 'MAU Team Representative 1' }, initials: 'M1', tone: 'blue', role: { tr: 'Öğretim Elemanı', en: 'Teaching Staff' }, note: { tr: 'Etik AI ve kapsayıcı eğitim', en: 'Ethical AI & inclusive education' } },
-        { name: { tr: 'MAÜ Ekip Temsilcisi 2', en: 'MAU Team Representative 2' }, initials: 'M2', tone: 'green', role: { tr: 'Öğrenci & Gençlik Çalışmaları', en: 'Student & Youth Work' }, note: { tr: 'Yerel yaygınlaştırma oturumları', en: 'Local dissemination sessions' } }
+        {
+          name: 'Öğr. Gör. Hanife Yeşilyurt',
+          initials: 'HY',
+          tone: 'green',
+          img: 'assets/img/team/hanife-yesilyurt.jpg',
+          role: { tr: 'Proje Ortağı · Akademisyen', en: 'Project Partner · Academic' },
+          email: 'hanifeyesilyurt@artuklu.edu.tr',
+          profileUrl: 'https://www.researchgate.net/profile/Hanife-Yesilyurt-2',
+          profileType: 'researchgate'
+        }
       ]
     },
     {
       id: 'flx',
       shortLabel: { tr: 'FusionLearnX', en: 'FusionLearnX' },
-      institution: { tr: 'FusionLearnX (Ev Sahibi Ortak · Almanya)', en: 'FusionLearnX (Host Partner · Germany)' },
+      institution: { tr: 'FusionLearnX · Almanya', en: 'FusionLearnX · Germany' },
       members: [
-        { name: 'Dr. Gökhan Demirdöken', initials: 'GD', tone: 'blue', role: { tr: 'Ev Sahibi Ortak Koordinatörü', en: 'Host Partner Coordinator' }, note: { tr: 'Bremen programı ve kolaylaştırma', en: 'Bremen programme & facilitation' } },
-        { name: { tr: 'FusionLearnX Kolaylaştırıcı', en: 'FusionLearnX Facilitator' }, initials: 'FX', tone: 'green', role: { tr: 'Kurum Ziyaretleri & Atölye', en: 'Site Visits & Workshops' }, note: { tr: 'Bremen STK, üniversite ve şirket ağı', en: 'Bremen NGO, university & enterprise network' } }
+        {
+          name: 'Dr. Gökhan Demirdöken',
+          initials: 'GD',
+          tone: 'blue',
+          img: 'assets/img/team/gokhan-demirdoken.jpg',
+          role: { tr: 'Kolaylaştırıcı Ortak · Kurucu', en: 'Facilitating Partner · Founder' },
+          email: 'info@fusionlearnx.de',
+          profileUrl: 'https://www.fusionlearnx.de/',
+          profileType: 'company'
+        }
       ]
     },
     {
       id: 'tf',
       shortLabel: { tr: 'Tekno-Family', en: 'Tekno-Family' },
-      institution: { tr: 'Tekno-Family (Ortak · Belçika)', en: 'Tekno-Family (Partner · Belgium)' },
+      institution: { tr: 'Tekno-Family · Belçika', en: 'Tekno-Family · Belgium' },
       members: [
-        { name: { tr: 'Tekno-Family Temsilcisi 1', en: 'Tekno-Family Representative 1' }, initials: 'T1', tone: 'green', role: { tr: 'Sivil Toplum & Dijital Kapsayıcılık', en: 'Civil Society & Digital Inclusion' }, note: { tr: 'Brüksel perspektifi ve yaygınlaştırma', en: 'Brussels perspective & dissemination' } },
-        { name: { tr: 'Tekno-Family Temsilcisi 2', en: 'Tekno-Family Representative 2' }, initials: 'T2', tone: 'blue', role: { tr: 'Gençlik Çalışanı', en: 'Youth Worker' }, note: { tr: 'Belçika yerel paydaş buluşmaları', en: 'Local stakeholder meetings in Belgium' } }
+        {
+          name: {
+            tr: 'Nükleer mühendis ve yapay zeka uzmanı İlker Makine',
+            en: 'Nuclear Engineer & AI Specialist İlker Makine'
+          },
+          initials: 'İM',
+          tone: 'green',
+          img: 'assets/img/team/ilker-makine.jpg',
+          role: { tr: 'Proje Ortağı · Belçika', en: 'Project Partner · Belgium' },
+          email: 'contact@teknofamily.be',
+          profileUrl: 'https://teknofamily.be/a-propos',
+          profileType: 'company'
+        }
       ]
     }
   ],

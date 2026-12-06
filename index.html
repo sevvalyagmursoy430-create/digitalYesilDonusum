@@ -17,7 +17,60 @@
   <!-- Project Custom CSS3 -->
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body>
+<body class="is-preloading">
+  <!-- 0. CIRCULAR ENERGY PRELOADER (DIGITAL + SUSTAINABLE + GREEN TRANSFORMATION) -->
+  <div id="sitePreloader" class="site-preloader" role="status" aria-live="polite" aria-label="Sayfa yükleniyor">
+    <div class="preloader-orbit-wrap" aria-hidden="true">
+      <div class="preloader-aura"></div>
+      <svg class="preloader-svg" viewBox="0 0 132 132" fill="none">
+        <defs>
+          <linearGradient id="preTealArc" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0F6B7A" />
+            <stop offset="55%" stop-color="#2A7B5B" />
+            <stop offset="100%" stop-color="#C2883A" stop-opacity="0.2" />
+          </linearGradient>
+          <linearGradient id="preGreenArc" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2A7B5B" />
+            <stop offset="70%" stop-color="#0F6B7A" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#2A7B5B" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- Subtle circular energy track -->
+        <circle cx="66" cy="66" r="56" stroke="#162B24" stroke-opacity="0.08" stroke-width="2" />
+        <circle cx="66" cy="66" r="42" stroke="#162B24" stroke-opacity="0.07" stroke-width="1.5" stroke-dasharray="4 5" />
+
+        <!-- Outer rotating digital energy stream + orbital nodes -->
+        <g class="orbit-ring-outer">
+          <circle cx="66" cy="66" r="56" stroke="url(#preTealArc)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="145 210" />
+          <circle cx="66" cy="10" r="4.5" fill="#0F6B7A" />
+          <circle cx="114.5" cy="94" r="3.5" fill="#C2883A" />
+        </g>
+
+        <!-- Inner counter-rotating sustainable green energy stream -->
+        <g class="orbit-ring-inner">
+          <circle cx="66" cy="66" r="42" stroke="url(#preGreenArc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="110 155" />
+          <circle cx="24" cy="66" r="3.5" fill="#2A7B5B" />
+        </g>
+
+        <!-- Central pulsing Digital-Leaf Core -->
+        <g class="orbit-leaf-core">
+          <circle cx="66" cy="66" r="24" fill="#FFFFFF" fill-opacity="0.92" stroke="#2A7B5B" stroke-opacity="0.18" stroke-width="1.5" />
+          <!-- Organic botanical leaf + digital circuit vein -->
+          <path d="M55 74C55 61 63 54 77 53C76 66 70 76 58 76C56.5 76 55.6 75.2 55 74Z" fill="#2A7B5B" fill-opacity="0.16" stroke="#2A7B5B" stroke-width="2" stroke-linejoin="round" />
+          <path d="M55 75L71 59" stroke="#0F6B7A" stroke-width="2" stroke-linecap="round" />
+          <circle cx="71" cy="59" r="2.2" fill="#0F6B7A" />
+          <rect x="57" y="61" width="3.5" height="3.5" rx="0.8" fill="#0F6B7A" />
+          <rect x="64" y="69" width="3.5" height="3.5" rx="0.8" fill="#C2883A" />
+        </g>
+      </svg>
+    </div>
+    <div class="preloader-brand">DIGI-GREEN-YW</div>
+    <div class="preloader-caption" data-i18n="preloader.text">Dijital &amp; Yeşil Dönüşüm</div>
+    <div class="preloader-energy-bar" aria-hidden="true">
+      <span class="preloader-energy-fill"></span>
+    </div>
+  </div>
+
   <a class="visually-hidden-focusable skip-link" href="#mainContent" data-i18n="a11y.skip">İçeriğe atla</a>
 
   <!-- 1. FIXED ELEGANT GLASS NAVIGATION BAR -->
@@ -26,7 +79,7 @@
       <div class="container-xl nav-shell">
         <!-- Left Corner: Official EU Emblem (Slightly larger than project & partner logos) -->
         <a class="navbar-logo navbar-logo-eu order-1" href="#hero" aria-label="Avrupa Birliği">
-          <img id="navEuLogoImg" src="assets/logos/ab-logo.jpg" alt="Avrupa Birliği tarafından ortak finanse edilmiştir" />
+          <img id="navEuLogoImg" src="assets/logos/ab-logo.png" alt="Avrupa Birliği tarafından ortak finanse edilmiştir" />
         </a>
 
         <!-- Right Corner Controls: Language Switch + Mobile Toggler + Project Logo (Far Right) -->
@@ -353,46 +406,46 @@
             <div class="col-12 col-lg-7">
               <div class="soft-card rounded-4 p-2 p-sm-3">
                 <svg viewBox="0 0 640 270" class="w-100 h-auto d-block" role="img" aria-label="Samsun Mardin Bremen Brussels route map">
-                  <rect x="0" y="0" width="640" height="270" rx="14" fill="#F7FAFC" />
+                  <rect x="0" y="0" width="640" height="270" rx="14" fill="#FAF8F2" />
                   <!-- Subtle coordinate grid -->
-                  <g stroke="#E6EFF4" stroke-width="1">
+                  <g stroke="#E5EDE7" stroke-width="1">
                     <path d="M0 68H640M0 135H640M0 202H640" />
                     <path d="M160 0V270M320 0V270M480 0V270" />
                   </g>
                   <!-- Stylized soft continent silhouette -->
-                  <path d="M75 65 Q 190 38 335 72 T 580 148 L 580 235 Q 370 220 120 185 Z" fill="#EAF3F7" opacity="0.78" />
+                  <path d="M75 65 Q 190 38 335 72 T 580 148 L 580 235 Q 370 220 120 185 Z" fill="#E7F0EA" opacity="0.82" />
 
                   <!-- Corridor Paths -->
-                  <path d="M 150 82 Q 235 58 310 116" fill="none" stroke="#1D63DC" stroke-width="2.2" stroke-dasharray="6 4" />
-                  <path d="M 310 116 Q 410 132 486 150" fill="none" stroke="#169B62" stroke-width="2.2" />
-                  <path d="M 486 150 Q 528 175 554 204" fill="none" stroke="#0EA5C6" stroke-width="2.2" />
+                  <path d="M 150 82 Q 235 58 310 116" fill="none" stroke="#0F6B7A" stroke-width="2.2" stroke-dasharray="6 4" />
+                  <path d="M 310 116 Q 410 132 486 150" fill="none" stroke="#2A7B5B" stroke-width="2.2" />
+                  <path d="M 486 150 Q 528 175 554 204" fill="none" stroke="#C2883A" stroke-width="2.2" />
 
                   <!-- Node 1: Bremen -->
                   <g class="route-node" data-city="bremen" transform="translate(150, 82)" role="button" tabindex="0" aria-label="Bremen">
-                    <circle class="node-halo" r="20" fill="#1D63DC" fill-opacity="0.14" />
-                    <circle class="node-core" r="8.5" fill="#1D63DC" stroke="#FFFFFF" stroke-width="2.5" />
-                    <text id="svgCityBremen" x="0" y="-24" text-anchor="middle" font-size="12" font-weight="700" fill="#10243C">Bremen (DE)</text>
+                    <circle class="node-halo" r="20" fill="#0F6B7A" fill-opacity="0.16" />
+                    <circle class="node-core" r="8.5" fill="#0F6B7A" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svgCityBremen" x="0" y="-24" text-anchor="middle" font-size="12" font-weight="700" fill="#162B24">Bremen (DE)</text>
                   </g>
 
                   <!-- Node 2: Brussels -->
                   <g class="route-node" data-city="brussels" transform="translate(310, 116)" role="button" tabindex="0" aria-label="Brussels">
-                    <circle class="node-halo" r="19" fill="#0EA5C6" fill-opacity="0.16" />
-                    <circle class="node-core" r="8" fill="#0EA5C6" stroke="#FFFFFF" stroke-width="2.5" />
-                    <text id="svgCityBrussels" x="0" y="-23" text-anchor="middle" font-size="12" font-weight="700" fill="#10243C">Brüksel (BE)</text>
+                    <circle class="node-halo" r="19" fill="#2C8C82" fill-opacity="0.18" />
+                    <circle class="node-core" r="8" fill="#2C8C82" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svgCityBrussels" x="0" y="-23" text-anchor="middle" font-size="12" font-weight="700" fill="#162B24">Brüksel (BE)</text>
                   </g>
 
                   <!-- Node 3: Samsun -->
                   <g class="route-node" data-city="samsun" transform="translate(486, 150)" role="button" tabindex="0" aria-label="Samsun">
-                    <circle class="node-halo" r="21" fill="#169B62" fill-opacity="0.16" />
-                    <circle class="node-core" r="9" fill="#169B62" stroke="#FFFFFF" stroke-width="2.5" />
-                    <text id="svgCitySamsun" x="0" y="-25" text-anchor="middle" font-size="12" font-weight="700" fill="#10243C">Samsun (TR)</text>
+                    <circle class="node-halo" r="21" fill="#2A7B5B" fill-opacity="0.18" />
+                    <circle class="node-core" r="9" fill="#2A7B5B" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svgCitySamsun" x="0" y="-25" text-anchor="middle" font-size="12" font-weight="700" fill="#162B24">Samsun (TR)</text>
                   </g>
 
                   <!-- Node 4: Mardin -->
                   <g class="route-node" data-city="mardin" transform="translate(554, 204)" role="button" tabindex="0" aria-label="Mardin">
-                    <circle class="node-halo" r="18" fill="#169B62" fill-opacity="0.14" />
-                    <circle class="node-core" r="8" fill="#0D6B43" stroke="#FFFFFF" stroke-width="2.5" />
-                    <text id="svgCityMardin" x="-14" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#10243C">Mardin (TR)</text>
+                    <circle class="node-halo" r="18" fill="#C2883A" fill-opacity="0.18" />
+                    <circle class="node-core" r="8" fill="#C2883A" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="svgCityMardin" x="-14" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#162B24">Mardin (TR)</text>
                   </g>
                 </svg>
               </div>

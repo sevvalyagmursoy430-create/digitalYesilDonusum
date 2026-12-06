@@ -8,6 +8,7 @@ const DATA = {
     tr: {
       'doc.title': 'DIGI-GREEN-YW · Erasmus+ KA153-YOU',
       'a11y.skip': 'İçeriğe atla',
+      'preloader.text': 'Dijital & Yeşil Dönüşüm',
       'nav.home': 'Ana Sayfa',
       'nav.about': 'Proje',
       'nav.partners': 'Ortaklar',
@@ -153,6 +154,7 @@ const DATA = {
     en: {
       'doc.title': 'DIGI-GREEN-YW · Erasmus+ KA153-YOU',
       'a11y.skip': 'Skip to content',
+      'preloader.text': 'Digital & Green Transformation',
       'nav.home': 'Home',
       'nav.about': 'Project',
       'nav.partners': 'Partners',

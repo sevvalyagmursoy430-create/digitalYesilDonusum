@@ -41,15 +41,59 @@
    * @returns {string}
    */
   function makeAvatarDataUri(initials, tone) {
-    const bg = tone === 'green' ? '#E6F7EF' : '#EAF2FF';
-    const fg = tone === 'green' ? '#0D6B43' : '#10243C';
-    const accent = tone === 'green' ? '#169B62' : '#1D63DC';
+    const bg = tone === 'green' ? '#E7F2EC' : '#E7F2F3';
+    const fg = tone === 'green' ? '#1B553E' : '#162B24';
+    const accent = tone === 'green' ? '#2A7B5B' : '#0F6B7A';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">` +
       `<rect width="160" height="160" fill="${bg}"/>` +
       `<circle cx="132" cy="28" r="18" fill="${accent}" opacity="0.16"/>` +
       `<text x="80" y="92" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-size="44" font-weight="800" fill="${fg}">${escapeHtml(initials)}</text>` +
       `</svg>`;
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  }
+
+  /**
+   * Circular Energy Preloader graceful exit lifecycle (with reduced-motion & failsafe).
+   */
+  function initPreloader() {
+    const preloader = document.getElementById('sitePreloader');
+    if (!preloader) {
+      document.body.classList.remove('is-preloading');
+      return;
+    }
+
+    let dismissed = false;
+    const hidePreloader = () => {
+      if (dismissed) return;
+      dismissed = true;
+      preloader.classList.add('is-hidden');
+      document.body.classList.remove('is-preloading');
+      setTimeout(() => {
+        preloader.setAttribute('aria-hidden', 'true');
+      }, 600);
+    };
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      hidePreloader();
+      return;
+    }
+
+    const minDelay = 650;
+    const startTs = performance.now();
+    const finishWhenReady = () => {
+      const elapsed = performance.now() - startTs;
+      const remaining = Math.max(0, minDelay - elapsed);
+      setTimeout(hidePreloader, remaining);
+    };
+
+    if (document.readyState === 'complete') {
+      finishWhenReady();
+    } else {
+      window.addEventListener('load', finishWhenReady, { once: true });
+    }
+    // Failsafe so slow external iframes or fonts can never block page reveal
+    setTimeout(hidePreloader, 1800);
   }
 
   /**
@@ -901,5 +945,6 @@
     setupScrollNavigation();
     bindEventListeners();
     renderAll();
+    initPreloader();
   });
 })();

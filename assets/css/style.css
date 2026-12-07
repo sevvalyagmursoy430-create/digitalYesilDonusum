@@ -138,7 +138,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ==========================================================================
-   0. 3-SECOND CIRCULAR ENERGY PRELOADER (SPINNING & UNFOLDING ORBITS)
+   0. 2-SECOND CIRCULAR ENERGY PRELOADER (SPINNING & UNFOLDING ORBITS)
    ========================================================================== */
 .site-preloader {
   position: fixed;
@@ -214,34 +214,34 @@ h1, h2, h3, h4, h5, h6,
 /* Stage 1: Circles bloom/unfold radially outward from the leaf */
 .orbit-unfold {
   opacity: 0;
-  animation: preloaderRingOpen 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: preloaderRingOpen 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.orbit-unfold-1 { animation-delay: 0.05s; }
-.orbit-unfold-2 { animation-delay: 0.22s; }
-.orbit-unfold-3 { animation-delay: 0.38s; }
+.orbit-unfold-1 { animation-delay: 0.04s; }
+.orbit-unfold-2 { animation-delay: 0.14s; }
+.orbit-unfold-3 { animation-delay: 0.24s; }
 
 /* Stage 2: Continuous smooth orbital rotation around the leaf */
 .orbit-spin-cw {
-  animation: preloaderSpinCW 2.8s linear infinite;
+  animation: preloaderSpinCW 2.4s linear infinite;
 }
 
 .orbit-spin-ccw {
-  animation: preloaderSpinCCW 2.2s linear infinite;
+  animation: preloaderSpinCCW 1.9s linear infinite;
 }
 
 .orbit-spin-fast {
-  animation: preloaderSpinCW 1.75s linear infinite;
+  animation: preloaderSpinCW 1.5s linear infinite;
 }
 
 /* Arc stroke draw-open sweep as each ring spins */
 .orbit-arc {
-  animation: preloaderArcSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: preloaderArcSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-.orbit-arc-1 { stroke-dashoffset: 0; animation-delay: 0.05s; }
-.orbit-arc-2 { stroke-dashoffset: 0; animation-delay: 0.22s; }
-.orbit-arc-3 { stroke-dashoffset: 0; animation-delay: 0.38s; }
+.orbit-arc-1 { stroke-dashoffset: 0; animation-delay: 0.04s; }
+.orbit-arc-2 { stroke-dashoffset: 0; animation-delay: 0.14s; }
+.orbit-arc-3 { stroke-dashoffset: 0; animation-delay: 0.24s; }
 
 /* Soft concentric pulse wave expanding from the leaf */
 .orbit-ripple {

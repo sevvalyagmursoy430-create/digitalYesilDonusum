@@ -2216,6 +2216,21 @@ h1, h2, h3, h4, h5, h6,
   letter-spacing: 0.01em;
 }
 
+.footer-credit {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.footer-credit-name {
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: 0.01em;
+}
+
 .footer-eco-note {
   color: var(--accent-green-dark);
   font-weight: 600;

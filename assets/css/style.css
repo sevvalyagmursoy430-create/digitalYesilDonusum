@@ -2016,7 +2016,7 @@ h1, h2, h3, h4, h5, h6,
   --bs-aspect-ratio: 62.5%;
 }
 
-/* Refined Footer (Seamless Transparent EU Logo in Light Mode, Sleek Pearl Pill in Dark Mode) */
+/* Minimalist Editorial Footer (Existing Light & Dark Palette Preserved Exactly) */
 .site-footer {
   background: linear-gradient(180deg, #E7F1F4 0%, #DCEAEF 100%);
   color: var(--ink-primary);
@@ -2039,48 +2039,192 @@ h1, h2, h3, h4, h5, h6,
   background: linear-gradient(90deg, var(--accent-blue), var(--accent-aqua), var(--accent-green));
 }
 
-.footer-kicker {
+.footer-top-grid {
+  padding-top: 3.6rem;
+  padding-bottom: 2.65rem;
+}
+
+.footer-brand-link {
+  color: var(--ink-primary);
+  transition: opacity 0.2s ease;
+}
+
+.footer-brand-link:hover {
+  opacity: 0.9;
+  color: var(--ink-primary);
+}
+
+.footer-proj-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.72rem;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, padding 0.25s ease;
+}
+
+[data-theme="dark"] .footer-proj-logo-wrap {
+  background: rgba(243, 248, 252, 0.94);
+  padding: 0.3rem 0.55rem;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.5);
+}
+
+.footer-proj-logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 102px;
+  object-fit: contain;
+}
+
+[data-theme="dark"] .footer-proj-logo {
+  height: 30px;
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.footer-brand-tag {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
   color: var(--accent-blue-dark);
-  letter-spacing: 0.08em;
+  margin-top: 0.15rem;
+}
+
+.footer-brand-desc {
+  font-size: 0.855rem;
+  line-height: 1.68;
+  color: var(--ink-muted);
+  max-width: 34ch;
+}
+
+.footer-meta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding-top: 0.2rem;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.footer-meta-code {
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: var(--ink-body);
+  overflow-wrap: anywhere;
+}
+
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--ink-primary);
+  margin-bottom: 1.05rem;
+}
+
+.footer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.footer-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-nav-link:hover,
+.footer-nav-link:focus-visible {
+  color: var(--ink-primary);
+  transform: translateX(3px);
+}
+
+.footer-nav-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.footer-eu-strip {
+  padding: 1.65rem 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .eu-footer-logo-wrap {
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  border-radius: 0.85rem;
+  border-radius: 0.8rem;
   transition: background-color 0.25s ease, padding 0.25s ease;
 }
 
 [data-theme="dark"] .eu-footer-logo-wrap {
   background: rgba(243, 248, 252, 0.94);
-  padding: 0.45rem 0.85rem;
+  padding: 0.42rem 0.78rem;
   box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.55);
 }
 
 .eu-footer-emblem {
   display: block;
   width: auto;
-  max-width: 280px;
+  max-width: 225px;
   height: auto;
-  max-height: 64px;
+  max-height: 50px;
   object-fit: contain;
 }
 
-.footer-divider {
-  border-color: var(--border-soft) !important;
+.footer-eu-disclaimer {
+  font-size: 0.78rem;
+  line-height: 1.68;
+  color: var(--ink-muted);
 }
 
-.footer-legal-link {
-  color: var(--accent-blue-dark);
+.footer-bottom-bar {
+  padding: 1.35rem 3.75rem 1.65rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
 }
 
-.footer-legal-link:hover {
-  color: var(--accent-green-dark);
+.footer-copyright {
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .footer-eco-note {
   color: var(--accent-green-dark);
+  font-weight: 600;
+  max-width: 100%;
+  min-width: 0;
+  line-height: 1.45;
+}
+
+.footer-eco-note .status-dot-green {
   flex-shrink: 0;
 }
 

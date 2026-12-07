@@ -462,10 +462,10 @@ h1, h2, h3, h4, h5, h6,
   max-width: 210px;
 }
 
-/* Project Logo: Elegant anchor on top-right */
+/* Project Logo: Clear, crisp anchor on top-right (always smaller than EU emblem) */
 .navbar-logo-project img {
   height: 39px;
-  max-width: 114px;
+  max-width: 120px;
 }
 
 /* Dark-mode subtle frosted pearl pill behind dark-text logos for effortless contrast */
@@ -2071,14 +2071,14 @@ h1, h2, h3, h4, h5, h6,
 
 .footer-proj-logo {
   display: block;
-  height: 36px;
+  height: 41px;
   width: auto;
-  max-width: 102px;
+  max-width: 132px;
   object-fit: contain;
 }
 
 [data-theme="dark"] .footer-proj-logo {
-  height: 30px;
+  height: 36px;
 }
 
 .footer-brand-name {
@@ -2305,7 +2305,7 @@ h1, h2, h3, h4, h5, h6,
 
   .navbar-logo-project img {
     height: 35px;
-    max-width: 98px;
+    max-width: 108px;
   }
 
   [data-theme="dark"] .navbar-logo-eu img {
@@ -2333,8 +2333,8 @@ h1, h2, h3, h4, h5, h6,
   }
 
   .navbar-logo-project img {
-    height: 32px;
-    max-width: 92px;
+    height: 33px;
+    max-width: 100px;
   }
 
   [data-theme="dark"] .navbar-logo-eu img {
@@ -2342,7 +2342,7 @@ h1, h2, h3, h4, h5, h6,
   }
 
   [data-theme="dark"] .navbar-logo-project img {
-    height: 28px;
+    height: 29px;
   }
 
   .navbar-collapse .navbar-nav {
@@ -2432,8 +2432,8 @@ h1, h2, h3, h4, h5, h6,
   }
 
   .navbar-logo-project img {
-    height: 22px;
-    max-width: 64px;
+    height: 23px;
+    max-width: 70px;
   }
 
   [data-theme="dark"] .navbar-logo-eu,
@@ -2446,7 +2446,7 @@ h1, h2, h3, h4, h5, h6,
   }
 
   [data-theme="dark"] .navbar-logo-project img {
-    height: 19px;
+    height: 20px;
   }
 
   .theme-toggle-btn {

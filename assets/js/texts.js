@@ -62,7 +62,7 @@ const DATA = {
       'about.g2': 'Teknolojinin etik, kapsayıcı ve toplumsal cinsiyete duyarlı kullanımını tartışmak',
       'about.g3': 'Dijital ve yeşil dönüşümü gençlik çalışmasıyla buluşturmak',
       'about.g4': "Avrupa'daki kurumlarla kalıcı iş birlikleri kurmak",
-      'about.visualCaption': 'DIGI-GREEN-YW · Atölye ve tanıtım görseli (16:9)',
+      'about.visualCaption': 'DIGI-GREEN-YW · Proje Tanıtım Afişi ve Genel Bilgi Görseli',
 
       'budget.badge': 'Erasmus+ KA153-YOU · Onaylanan Hibe',
       'budget.totalLabel': 'Proje Genel Bütçesi',
@@ -114,7 +114,7 @@ const DATA = {
       'news.readMore': 'Detayı görüntüle →',
       'news.empty': 'Aramanızla eşleşen haber bulunamadı.',
       'socialNews.title': 'Sosyal Medya Haberleri',
-      'socialNews.sub': 'Sosyal medya haberlerine gitmek için bağlantıları ayrı ayrı açabilirsiniz.',
+      'socialNews.sub': 'Ortak kurumların basın ve sosyal medya haberlerine ayrı ayrı ulaşabilirsiniz.',
       'socialNews.cta': 'Git ↗',
 
       'cal.done': 'Yapılan / Gerçekleşen',
@@ -246,7 +246,7 @@ const DATA = {
       'about.g2': 'Discuss the ethical, inclusive and gender-sensitive use of technology',
       'about.g3': 'Bring digital and green transformation into youth work',
       'about.g4': 'Build lasting cooperation with organisations across Europe',
-      'about.visualCaption': 'DIGI-GREEN-YW · Workshop and project visual (16:9)',
+      'about.visualCaption': 'DIGI-GREEN-YW · Official Project Poster & Overview Visual',
 
       'budget.badge': 'Erasmus+ KA153-YOU · Approved Grant',
       'budget.totalLabel': 'Total Project Budget',
@@ -298,7 +298,7 @@ const DATA = {
       'news.readMore': 'Read details →',
       'news.empty': 'No matching news items found.',
       'socialNews.title': 'Social Media News',
-      'socialNews.sub': 'Click each link below to open our social media and institutional news separately.',
+      'socialNews.sub': 'Open partner press reports and social media highlights individually.',
       'socialNews.cta': 'Open ↗',
 
       'cal.done': 'Completed / Past',
@@ -647,39 +647,46 @@ const DATA = {
 
   socialNews: [
     {
-      platform: 'web',
-      title: { tr: 'Samsun Üniversitesi · Basın Haberi', en: 'Samsun University · Press Release' },
+      platform: 'press',
+      title: { tr: 'Samsun Üniversitesi', en: 'Samsun University' },
       handle: 'samsun.edu.tr',
-      desc: { tr: 'Bremen hazırlık ziyareti resmi haberi', en: 'Official Bremen preparatory visit report' },
-      url: 'https://samsun.edu.tr/haber/universitemiz-koordinatorlugunde-yurutulen-dijital-ve-yesil-donusum-projesinin-hazirlik-ziyareti-bremende-gerceklestirildi/'
+      desc: { tr: 'Bremen hazırlık ziyareti haberi', en: 'Bremen preparatory visit news' },
+      url: 'https://samsun.edu.tr/universitemiz-koordinatorlugunde-yurutulen-dijital-ve-yesil-donusum-projesinin-hazirlik-ziyareti-bremende-gerceklestirildi/'
+    },
+    {
+      platform: 'press',
+      title: { tr: 'Ondokuz Mayıs Üni. · YDYO', en: 'Ondokuz Mayıs Univ. · SFL' },
+      handle: 'ydyo.omu.edu.tr',
+      desc: { tr: 'Bremen iş birliği çalışmaları', en: 'Bremen international cooperation' },
+      url: 'https://ydyo.omu.edu.tr/tr/haberler/omu-ydyo-digi-green-yw-projesi-kapsaminda-bremendeki-uluslararasi-is-birligi-calismalarina-katildi'
+    },
+    {
+      platform: 'press',
+      title: { tr: 'Mardin Artuklu Üni.', en: 'Mardin Artuklu Univ.' },
+      handle: 'artuklu.edu.tr',
+      desc: { tr: 'Hazırlık ziyareti kurum haberi', en: 'Preparatory visit news report' },
+      url: 'https://www.artuklu.edu.tr/tr/turkpatent-birimi/haberler/digi-green-yw-hazirlik-ziyareti-bremende-gerceklestirildi'
+    },
+    {
+      platform: 'web',
+      title: { tr: 'FusionLearnX · Bremen', en: 'FusionLearnX · Bremen' },
+      handle: 'fusionlearnx.de',
+      desc: { tr: 'Kolaylaştırıcı ortak haber sayfası', en: 'Facilitating partner news page' },
+      url: 'https://www.fusionlearnx.de/?pgid=m2a9bl03-c78e5d58-293b-449f-b842-df797cc8a15a'
     },
     {
       platform: 'instagram',
-      title: { tr: 'Instagram · Samsun Üniversitesi', en: 'Instagram · Samsun University' },
-      handle: '@samsun.univ',
-      desc: { tr: 'Proje ve hazırlık ziyareti paylaşımları', en: 'Project & preparatory visit posts' },
-      url: 'https://www.instagram.com/samsun.univ/'
+      title: { tr: 'Instagram Paylaşımı', en: 'Instagram Post' },
+      handle: 'instagram.com',
+      desc: { tr: 'DIGI-GREEN-YW proje gönderisi', en: 'DIGI-GREEN-YW project highlight' },
+      url: 'https://www.instagram.com/p/DgXqyBQkW93/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA%3D%3D&avpt=MzRlODBiNWFlZA%3D%3D'
     },
     {
       platform: 'linkedin',
-      title: { tr: 'LinkedIn · Samsun Üniversitesi', en: 'LinkedIn · Samsun University' },
-      handle: 'Samsun Üniversitesi',
-      desc: { tr: 'Erasmus+ KA153 ortaklık duyuruları', en: 'Erasmus+ KA153 partnership updates' },
-      url: 'https://www.linkedin.com/school/samsununiversitesi/'
-    },
-    {
-      platform: 'x',
-      title: { tr: 'X · Samsun Üniversitesi', en: 'X · Samsun University' },
-      handle: '@samsun_univ',
-      desc: { tr: 'Güncel proje akışı ve duyurular', en: 'Live project updates and announcements' },
-      url: 'https://x.com/samsun_univ'
-    },
-    {
-      platform: 'instagram',
-      title: { tr: 'Instagram · Tekno-Family', en: 'Instagram · Tekno-Family' },
-      handle: '@tekno.family.off',
-      desc: { tr: 'Belçika ortağı gençlik ve AI haberleri', en: 'Belgian partner youth & AI highlights' },
-      url: 'https://www.instagram.com/tekno.family.off/'
+      title: { tr: 'LinkedIn · Dr. Demirdöken', en: 'LinkedIn · Dr. Demirdöken' },
+      handle: 'linkedin.com',
+      desc: { tr: '#ErasmusPlus #DIGIGREENYW', en: '#ErasmusPlus #DIGIGREENYW' },
+      url: 'https://www.linkedin.com/posts/gdemirdoken_erasmusplus-digigreenyw-ka153you-ugcPost-7533115234769829888-MZb_/?utm_source=share&utm_medium=member_android&rcm=ACoAAFRX7pYB7D308OIXkDXiziA6xQCCfRCjAig'
     }
   ],
 

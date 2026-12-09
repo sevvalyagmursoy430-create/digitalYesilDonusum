@@ -1169,6 +1169,32 @@ h1, h2, h3, h4, h5, h6,
   border-radius: 999px;
 }
 
+/* About Official 4:5 Poster Showcase */
+.about-poster-stage {
+  background: radial-gradient(circle at 18% 15%, rgba(20, 108, 148, 0.14), transparent 52%),
+    radial-gradient(circle at 84% 85%, rgba(22, 138, 102, 0.14), transparent 52%),
+    var(--bg-mist);
+  border: 1px solid var(--border-soft);
+}
+
+[data-theme="dark"] .about-poster-stage {
+  background: radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.12), transparent 52%),
+    radial-gradient(circle at 84% 85%, rgba(52, 211, 153, 0.12), transparent 52%),
+    #0A1830;
+}
+
+.about-poster-card {
+  max-width: 390px;
+  border: 1px solid rgba(15, 36, 61, 0.14);
+  box-shadow: 0 20px 44px -18px rgba(10, 26, 52, 0.34);
+  background-color: #0B1D39;
+}
+
+[data-theme="dark"] .about-poster-card {
+  border-color: rgba(147, 197, 253, 0.2);
+  box-shadow: 0 24px 48px -16px rgba(2, 6, 18, 0.72);
+}
+
 /* Image Zoom Overlay */
 .zoom-card .zoom-overlay {
   opacity: 0;
@@ -1650,6 +1676,16 @@ h1, h2, h3, h4, h5, h6,
   overflow: hidden;
 }
 
+.social-news-title {
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.social-news-desc {
+  font-size: 0.71rem;
+  line-height: 1.35;
+}
+
 .social-news-item:hover {
   transform: translateX(3px);
   background-color: var(--bg-surface);
@@ -1670,10 +1706,12 @@ h1, h2, h3, h4, h5, h6,
 
 .social-icon-instagram { background: rgba(197, 135, 42, 0.15); color: #9C6414; }
 .social-icon-linkedin { background: rgba(20, 108, 148, 0.13); color: var(--accent-blue); }
+.social-icon-press { background: rgba(23, 148, 166, 0.14); color: #0E6B78; }
 .social-icon-x { background: rgba(15, 36, 61, 0.1); color: var(--ink-primary); }
 .social-icon-web { background: rgba(22, 138, 102, 0.14); color: var(--accent-green-dark); }
 
 [data-theme="dark"] .social-icon-instagram { background: rgba(234, 179, 84, 0.18); color: #FCD34D; }
+[data-theme="dark"] .social-icon-press { background: rgba(45, 212, 191, 0.16); color: #5EEAD4; }
 [data-theme="dark"] .social-icon-x { background: rgba(147, 197, 253, 0.14); color: #E2EEF9; }
 
 .social-news-go {

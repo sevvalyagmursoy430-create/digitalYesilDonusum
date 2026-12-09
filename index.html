@@ -359,24 +359,26 @@
                 </p>
               </div>
 
-              <div
-                class="zoom-card ratio ratio-16x9 rounded-4 overflow-hidden border-soft cursor-pointer bg-light"
-                role="button"
-                tabindex="0"
-                data-lightbox-key="aboutVisual"
-                aria-label="Atölye görselini büyüt"
-              >
-                <img
-                  src="assets/img/atolye-tanitim.svg"
-                  alt="DIGI-GREEN-YW atölye anı ve tanıtım görseli"
-                  class="w-100 h-100 object-fit-cover"
-                />
-                <div class="zoom-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
-                  <span class="zoom-circle shadow">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-                    </svg>
-                  </span>
+              <div class="about-poster-stage rounded-4 p-3 p-sm-4">
+                <div
+                  class="zoom-card about-poster-card position-relative rounded-4 overflow-hidden cursor-pointer mx-auto"
+                  role="button"
+                  tabindex="0"
+                  data-lightbox-key="aboutVisual"
+                  aria-label="Proje tanıtım afişini büyüt"
+                >
+                  <img
+                    src="assets/img/proje-hakkinda.jpg"
+                    alt="DIGI-GREEN-YW Proje Hakkında tanıtım afişi"
+                    class="w-100 h-auto d-block"
+                  />
+                  <div class="zoom-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                    <span class="zoom-circle shadow">
+                      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                      </svg>
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -390,28 +392,28 @@
               </h3>
             </div>
 
-            <div class="soft-card goal-card flex-fill rounded-4 p-3 p-sm-4 d-flex align-items-start gap-3">
+            <div class="soft-card goal-card flex-fill rounded-4 p-3 p-sm-4 d-flex align-items-center gap-3">
               <span class="goal-num goal-num-blue">01</span>
               <p class="fw-medium text-ink mb-0 lh-base" data-i18n="about.g1">
                 Gençlik çalışanlarının yapay zekâ ve dijital araçlarda yetkinliğini artırmak
               </p>
             </div>
 
-            <div class="soft-card goal-card flex-fill rounded-4 p-3 p-sm-4 d-flex align-items-start gap-3">
+            <div class="soft-card goal-card flex-fill rounded-4 p-3 p-sm-4 d-flex align-items-center gap-3">
               <span class="goal-num goal-num-aqua">02</span>
               <p class="fw-medium text-ink mb-0 lh-base" data-i18n="about.g2">
                 Teknolojinin etik, kapsayıcı ve toplumsal cinsiyete duyarlı kullanımını tartışmak
               </p>
             </div>
 
-            <div class="soft-card goal-card flex-fill rounded-4 p-3 p-sm-4 d-flex align-items-start gap-3">
+            <div class="soft-card goal-card flex-fill rounded-4 p-3 p-sm-4 d-flex align-items-center gap-3">
               <span class="goal-num goal-num-green">03</span>
               <p class="fw-medium text-ink mb-0 lh-base" data-i18n="about.g3">
                 Dijital ve yeşil dönüşümü gençlik çalışmasıyla buluşturmak
               </p>
             </div>
 
-            <div class="soft-card goal-card flex-fill rounded-4 p-3 p-sm-4 d-flex align-items-start gap-3">
+            <div class="soft-card goal-card flex-fill rounded-4 p-3 p-sm-4 d-flex align-items-center gap-3">
               <span class="goal-num goal-num-slate">04</span>
               <p class="fw-medium text-ink mb-0 lh-base" data-i18n="about.g4">
                 Avrupa'daki kurumlarla kalıcı iş birlikleri kurmak
@@ -731,16 +733,17 @@
                 <div id="newsCategoryBtns" class="d-flex flex-wrap gap-2"></div>
               </div>
 
-              <!-- Social Media News Compact Box -->
+              <!-- Social Media & Press News Compact Box -->
               <div class="social-news-box p-3">
                 <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                   <h3 class="h6 fw-bold text-ink mb-0 d-flex align-items-center gap-2">
                     <span class="status-dot-green" aria-hidden="true"></span>
                     <span data-i18n="socialNews.title">Sosyal Medya Haberleri</span>
                   </h3>
+                  <span id="socialNewsCount" class="badge rounded-pill badge-soft-green px-2 py-1"></span>
                 </div>
                 <p class="small text-muted-calm mb-3" data-i18n="socialNews.sub">
-                  Sosyal medya haberlerine gitmek için bağlantıları ayrı ayrı açabilirsiniz.
+                  Ortak kurumların basın ve sosyal medya haberlerine ayrı ayrı ulaşabilirsiniz.
                 </p>
                 <div id="socialNewsList" class="d-flex flex-column gap-2"></div>
               </div>
